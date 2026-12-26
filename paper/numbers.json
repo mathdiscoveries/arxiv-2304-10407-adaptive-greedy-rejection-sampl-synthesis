@@ -1,0 +1,954 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "rat_lem31_sqrt_e",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_lem31_81_pi_e",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_lem31_upper_8_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_lem31_e_4_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_thm31_D2_gt_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_lem32_33_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_lem32_363_pi_e",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_lem32_484_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_lem33_e3_81_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_thm44_e12_33",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_thm42_e33_262",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rat_thm44_e35_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gammainc_d1_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gammainc_d2_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slopes_strictly_decreasing",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2_centered_contraction_d1_2_3_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_strict_radial_monotonicity_multidim",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_shifted_cdf_midpoint_construction",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_crossover_logstar_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_prior_iterated_log_law",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm4_l1_and_marginal_entropy_lt_4_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm4_ideal_bound_mass_and_total_cost",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm4_four_term_excess_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2_large_shift_slope_1d",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_small_kl_barrier_limit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_ctrl_tail_capacity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "neg_ctrl_noncovering_loses_mass",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "J_I1": {
+      "auxiliary": false,
+      "key": "J_I1",
+      "note": "Crossover index J(t) at I=1.0",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "J_I10": {
+      "auxiliary": false,
+      "key": "J_I10",
+      "note": "Crossover index J(t) at I=10.0",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "J_I2": {
+      "auxiliary": false,
+      "key": "J_I2",
+      "note": "Crossover index J(t) at I=2.0",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "J_I20": {
+      "auxiliary": false,
+      "key": "J_I20",
+      "note": "Crossover index J(t) at I=20.0",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "J_I5": {
+      "auxiliary": false,
+      "key": "J_I5",
+      "note": "Crossover index J(t) at I=5.0",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "J_I50": {
+      "auxiliary": false,
+      "key": "J_I50",
+      "note": "Crossover index J(t) at I=50.0",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "affine_intercept_d1": {
+      "auxiliary": false,
+      "key": "affine_intercept_d1",
+      "note": "1D affine bound intercept 3 + 2(1 + e^-1)/ln 3",
+      "ratio": null,
+      "raw": "5.490195",
+      "tex": "5.49019",
+      "word": null
+    },
+    "barrier_const": {
+      "auxiliary": false,
+      "key": "barrier_const",
+      "note": "Small-KL limit constant sqrt(2/(pi e))",
+      "ratio": null,
+      "raw": "0.483941",
+      "tex": "0.483941",
+      "word": null
+    },
+    "beta_I1": {
+      "auxiliary": false,
+      "key": "beta_I1",
+      "note": "Excess term E[-ln beta_K] at I=1.0",
+      "ratio": null,
+      "raw": "0.1414",
+      "tex": "0.1414",
+      "word": null
+    },
+    "beta_I10": {
+      "auxiliary": false,
+      "key": "beta_I10",
+      "note": "Excess term E[-ln beta_K] at I=10.0",
+      "ratio": null,
+      "raw": "0.1411",
+      "tex": "0.1411",
+      "word": null
+    },
+    "beta_I2": {
+      "auxiliary": false,
+      "key": "beta_I2",
+      "note": "Excess term E[-ln beta_K] at I=2.0",
+      "ratio": null,
+      "raw": "0.1311",
+      "tex": "0.1311",
+      "word": null
+    },
+    "beta_I20": {
+      "auxiliary": false,
+      "key": "beta_I20",
+      "note": "Excess term E[-ln beta_K] at I=20.0",
+      "ratio": null,
+      "raw": "0.1341",
+      "tex": "0.1341",
+      "word": null
+    },
+    "beta_I5": {
+      "auxiliary": false,
+      "key": "beta_I5",
+      "note": "Excess term E[-ln beta_K] at I=5.0",
+      "ratio": null,
+      "raw": "0.1461",
+      "tex": "0.1461",
+      "word": null
+    },
+    "beta_I50": {
+      "auxiliary": false,
+      "key": "beta_I50",
+      "note": "Excess term E[-ln beta_K] at I=50.0",
+      "ratio": null,
+      "raw": "0.1318",
+      "tex": "0.1318",
+      "word": null
+    },
+    "cdf_bound_checks": {
+      "auxiliary": false,
+      "key": "cdf_bound_checks",
+      "note": "1D midpoint shifted-CDF bound steps verified",
+      "ratio": null,
+      "raw": "264",
+      "tex": "264",
+      "word": "two hundred sixty-four"
+    },
+    "cstar_d1_lam3": {
+      "auxiliary": false,
+      "key": "cstar_d1_lam3",
+      "note": "Scaled mass at step 22 for (d, lambda) = (1, 3)",
+      "ratio": null,
+      "raw": "0.841421",
+      "tex": "0.841421",
+      "word": null
+    },
+    "cstar_d2_lam3": {
+      "auxiliary": false,
+      "key": "cstar_d2_lam3",
+      "note": "Scaled mass at step 22 for (d, lambda) = (2, 3)",
+      "ratio": null,
+      "raw": "0.645167",
+      "tex": "0.645167",
+      "word": null
+    },
+    "cstar_d3_lam3": {
+      "auxiliary": false,
+      "key": "cstar_d3_lam3",
+      "note": "Scaled mass at step 22 for (d, lambda) = (3, 3)",
+      "ratio": null,
+      "raw": "0.470455",
+      "tex": "0.470455",
+      "word": null
+    },
+    "cstar_d5_lam3": {
+      "auxiliary": false,
+      "key": "cstar_d5_lam3",
+      "note": "Scaled mass at step 22 for (d, lambda) = (5, 3)",
+      "ratio": null,
+      "raw": "0.229899",
+      "tex": "0.229899",
+      "word": null
+    },
+    "ek_prior_I1": {
+      "auxiliary": false,
+      "key": "ek_prior_I1",
+      "note": "Prior mean runtime E[K] at I=1.0",
+      "ratio": null,
+      "raw": "2.0128",
+      "tex": "2.0128",
+      "word": null
+    },
+    "ek_prior_I10": {
+      "auxiliary": false,
+      "key": "ek_prior_I10",
+      "note": "Prior mean runtime E[K] at I=10.0",
+      "ratio": null,
+      "raw": "3.1645",
+      "tex": "3.1645",
+      "word": null
+    },
+    "ek_prior_I2": {
+      "auxiliary": false,
+      "key": "ek_prior_I2",
+      "note": "Prior mean runtime E[K] at I=2.0",
+      "ratio": null,
+      "raw": "2.4646",
+      "tex": "2.4646",
+      "word": null
+    },
+    "ek_prior_I20": {
+      "auxiliary": false,
+      "key": "ek_prior_I20",
+      "note": "Prior mean runtime E[K] at I=20.0",
+      "ratio": null,
+      "raw": "3.3248",
+      "tex": "3.3248",
+      "word": null
+    },
+    "ek_prior_I5": {
+      "auxiliary": false,
+      "key": "ek_prior_I5",
+      "note": "Prior mean runtime E[K] at I=5.0",
+      "ratio": null,
+      "raw": "2.9555",
+      "tex": "2.9555",
+      "word": null
+    },
+    "ek_prior_I50": {
+      "auxiliary": false,
+      "key": "ek_prior_I50",
+      "note": "Prior mean runtime E[K] at I=50.0",
+      "ratio": null,
+      "raw": "3.4921",
+      "tex": "3.4921",
+      "word": null
+    },
+    "excess_I1": {
+      "auxiliary": false,
+      "key": "excess_I1",
+      "note": "Total ideal excess H[K]+E[-ln P(B_K)]-I at I=1.0",
+      "ratio": null,
+      "raw": "1.1214",
+      "tex": "1.1214",
+      "word": null
+    },
+    "excess_I10": {
+      "auxiliary": false,
+      "key": "excess_I10",
+      "note": "Total ideal excess H[K]+E[-ln P(B_K)]-I at I=10.0",
+      "ratio": null,
+      "raw": "1.1532",
+      "tex": "1.1532",
+      "word": null
+    },
+    "excess_I2": {
+      "auxiliary": false,
+      "key": "excess_I2",
+      "note": "Total ideal excess H[K]+E[-ln P(B_K)]-I at I=2.0",
+      "ratio": null,
+      "raw": "1.1489",
+      "tex": "1.1489",
+      "word": null
+    },
+    "excess_I20": {
+      "auxiliary": false,
+      "key": "excess_I20",
+      "note": "Total ideal excess H[K]+E[-ln P(B_K)]-I at I=20.0",
+      "ratio": null,
+      "raw": "1.1558",
+      "tex": "1.1558",
+      "word": null
+    },
+    "excess_I5": {
+      "auxiliary": false,
+      "key": "excess_I5",
+      "note": "Total ideal excess H[K]+E[-ln P(B_K)]-I at I=5.0",
+      "ratio": null,
+      "raw": "1.141",
+      "tex": "1.1410",
+      "word": null
+    },
+    "excess_I50": {
+      "auxiliary": false,
+      "key": "excess_I50",
+      "note": "Total ideal excess H[K]+E[-ln P(B_K)]-I at I=50.0",
+      "ratio": null,
+      "raw": "1.1512",
+      "tex": "1.1512",
+      "word": null
+    },
+    "gamma_d1": {
+      "auxiliary": false,
+      "key": "gamma_d1",
+      "note": "1D contraction rate gamma_1 = (ln 3)/2",
+      "ratio": null,
+      "raw": "0.549306",
+      "tex": "0.549306",
+      "word": null
+    },
+    "hmarg_I1": {
+      "auxiliary": false,
+      "key": "hmarg_I1",
+      "note": "Marginal index entropy H[K] (nats) at I=1.0",
+      "ratio": null,
+      "raw": "1.3742",
+      "tex": "1.3742",
+      "word": null
+    },
+    "hmarg_I10": {
+      "auxiliary": false,
+      "key": "hmarg_I10",
+      "note": "Marginal index entropy H[K] (nats) at I=10.0",
+      "ratio": null,
+      "raw": "1.4457",
+      "tex": "1.4457",
+      "word": null
+    },
+    "hmarg_I2": {
+      "auxiliary": false,
+      "key": "hmarg_I2",
+      "note": "Marginal index entropy H[K] (nats) at I=2.0",
+      "ratio": null,
+      "raw": "1.4949",
+      "tex": "1.4949",
+      "word": null
+    },
+    "hmarg_I20": {
+      "auxiliary": false,
+      "key": "hmarg_I20",
+      "note": "Marginal index entropy H[K] (nats) at I=20.0",
+      "ratio": null,
+      "raw": "1.4862",
+      "tex": "1.4862",
+      "word": null
+    },
+    "hmarg_I5": {
+      "auxiliary": false,
+      "key": "hmarg_I5",
+      "note": "Marginal index entropy H[K] (nats) at I=5.0",
+      "ratio": null,
+      "raw": "1.4127",
+      "tex": "1.4127",
+      "word": null
+    },
+    "hmarg_I50": {
+      "auxiliary": false,
+      "key": "hmarg_I50",
+      "note": "Marginal index entropy H[K] (nats) at I=50.0",
+      "ratio": null,
+      "raw": "1.4977",
+      "tex": "1.4977",
+      "word": null
+    },
+    "ikmu_I1": {
+      "auxiliary": false,
+      "key": "ikmu_I1",
+      "note": "Excess term I(K;mu) at I=1.0",
+      "ratio": null,
+      "raw": "0.1246",
+      "tex": "0.1246",
+      "word": null
+    },
+    "ikmu_I10": {
+      "auxiliary": false,
+      "key": "ikmu_I10",
+      "note": "Excess term I(K;mu) at I=10.0",
+      "ratio": null,
+      "raw": "0.1443",
+      "tex": "0.1443",
+      "word": null
+    },
+    "ikmu_I2": {
+      "auxiliary": false,
+      "key": "ikmu_I2",
+      "note": "Excess term I(K;mu) at I=2.0",
+      "ratio": null,
+      "raw": "0.1421",
+      "tex": "0.1421",
+      "word": null
+    },
+    "ikmu_I20": {
+      "auxiliary": false,
+      "key": "ikmu_I20",
+      "note": "Excess term I(K;mu) at I=20.0",
+      "ratio": null,
+      "raw": "0.1444",
+      "tex": "0.1444",
+      "word": null
+    },
+    "ikmu_I5": {
+      "auxiliary": false,
+      "key": "ikmu_I5",
+      "note": "Excess term I(K;mu) at I=5.0",
+      "ratio": null,
+      "raw": "0.1454",
+      "tex": "0.1454",
+      "word": null
+    },
+    "ikmu_I50": {
+      "auxiliary": false,
+      "key": "ikmu_I50",
+      "note": "Excess term I(K;mu) at I=50.0",
+      "ratio": null,
+      "raw": "0.145",
+      "tex": "0.1450",
+      "word": null
+    },
+    "ixkk_I1": {
+      "auxiliary": false,
+      "key": "ixkk_I1",
+      "note": "Excess term I(X_K;K|mu) at I=1.0",
+      "ratio": null,
+      "raw": "0.2285",
+      "tex": "0.2285",
+      "word": null
+    },
+    "ixkk_I10": {
+      "auxiliary": false,
+      "key": "ixkk_I10",
+      "note": "Excess term I(X_K;K|mu) at I=10.0",
+      "ratio": null,
+      "raw": "0.2318",
+      "tex": "0.2318",
+      "word": null
+    },
+    "ixkk_I2": {
+      "auxiliary": false,
+      "key": "ixkk_I2",
+      "note": "Excess term I(X_K;K|mu) at I=2.0",
+      "ratio": null,
+      "raw": "0.2405",
+      "tex": "0.2405",
+      "word": null
+    },
+    "ixkk_I20": {
+      "auxiliary": false,
+      "key": "ixkk_I20",
+      "note": "Excess term I(X_K;K|mu) at I=20.0",
+      "ratio": null,
+      "raw": "0.2379",
+      "tex": "0.2379",
+      "word": null
+    },
+    "ixkk_I5": {
+      "auxiliary": false,
+      "key": "ixkk_I5",
+      "note": "Excess term I(X_K;K|mu) at I=5.0",
+      "ratio": null,
+      "raw": "0.2279",
+      "tex": "0.2279",
+      "word": null
+    },
+    "ixkk_I50": {
+      "auxiliary": false,
+      "key": "ixkk_I50",
+      "note": "Excess term I(X_K;K|mu) at I=50.0",
+      "ratio": null,
+      "raw": "0.2401",
+      "tex": "0.2401",
+      "word": null
+    },
+    "l1_prior_I1": {
+      "auxiliary": false,
+      "key": "l1_prior_I1",
+      "note": "Prior L1 deviation E[|K-J|] at I=1.0",
+      "ratio": null,
+      "raw": "1.0128",
+      "tex": "1.0128",
+      "word": null
+    },
+    "l1_prior_I10": {
+      "auxiliary": false,
+      "key": "l1_prior_I10",
+      "note": "Prior L1 deviation E[|K-J|] at I=10.0",
+      "ratio": null,
+      "raw": "1.1647",
+      "tex": "1.1647",
+      "word": null
+    },
+    "l1_prior_I2": {
+      "auxiliary": false,
+      "key": "l1_prior_I2",
+      "note": "Prior L1 deviation E[|K-J|] at I=2.0",
+      "ratio": null,
+      "raw": "0.8481",
+      "tex": "0.8481",
+      "word": null
+    },
+    "l1_prior_I20": {
+      "auxiliary": false,
+      "key": "l1_prior_I20",
+      "note": "Prior L1 deviation E[|K-J|] at I=20.0",
+      "ratio": null,
+      "raw": "1.3248",
+      "tex": "1.3248",
+      "word": null
+    },
+    "l1_prior_I5": {
+      "auxiliary": false,
+      "key": "l1_prior_I5",
+      "note": "Prior L1 deviation E[|K-J|] at I=5.0",
+      "ratio": null,
+      "raw": "0.9823",
+      "tex": "0.9823",
+      "word": null
+    },
+    "l1_prior_I50": {
+      "auxiliary": false,
+      "key": "l1_prior_I50",
+      "note": "Prior L1 deviation E[|K-J|] at I=50.0",
+      "ratio": null,
+      "raw": "0.853",
+      "tex": "0.8530",
+      "word": null
+    },
+    "large_shift_dkl": {
+      "auxiliary": false,
+      "key": "large_shift_dkl",
+      "note": "D_KL at I=2, m=15",
+      "ratio": null,
+      "raw": "114.0092",
+      "tex": "114.009",
+      "word": null
+    },
+    "large_shift_ek": {
+      "auxiliary": false,
+      "key": "large_shift_ek",
+      "note": "E[K|mu] at I=2, m=15",
+      "ratio": null,
+      "raw": "204.6423",
+      "tex": "204.642",
+      "word": null
+    },
+    "large_shift_ratio": {
+      "auxiliary": false,
+      "key": "large_shift_ratio",
+      "note": "E[K|mu]/D_KL at I=2, m=15 approaching 2/ln 3",
+      "ratio": null,
+      "raw": "1.795",
+      "tex": "1.795",
+      "word": null
+    },
+    "logstar_I1": {
+      "auxiliary": false,
+      "key": "logstar_I1",
+      "note": "log*(exp(1.0))",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "logstar_I10": {
+      "auxiliary": false,
+      "key": "logstar_I10",
+      "note": "log*(exp(10.0))",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "logstar_I2": {
+      "auxiliary": false,
+      "key": "logstar_I2",
+      "note": "log*(exp(2.0))",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "logstar_I20": {
+      "auxiliary": false,
+      "key": "logstar_I20",
+      "note": "log*(exp(20.0))",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "logstar_I5": {
+      "auxiliary": false,
+      "key": "logstar_I5",
+      "note": "log*(exp(5.0))",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "logstar_I50": {
+      "auxiliary": false,
+      "key": "logstar_I50",
+      "note": "log*(exp(50.0))",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "mass_cost_I1": {
+      "auxiliary": false,
+      "key": "mass_cost_I1",
+      "note": "Ideal bound-mass cost E[-ln P(B_K)] at I=1.0",
+      "ratio": null,
+      "raw": "0.7471",
+      "tex": "0.7471",
+      "word": null
+    },
+    "mass_cost_I10": {
+      "auxiliary": false,
+      "key": "mass_cost_I10",
+      "note": "Ideal bound-mass cost E[-ln P(B_K)] at I=10.0",
+      "ratio": null,
+      "raw": "9.7076",
+      "tex": "9.7076",
+      "word": null
+    },
+    "mass_cost_I2": {
+      "auxiliary": false,
+      "key": "mass_cost_I2",
+      "note": "Ideal bound-mass cost E[-ln P(B_K)] at I=2.0",
+      "ratio": null,
+      "raw": "1.654",
+      "tex": "1.6540",
+      "word": null
+    },
+    "mass_cost_I20": {
+      "auxiliary": false,
+      "key": "mass_cost_I20",
+      "note": "Ideal bound-mass cost E[-ln P(B_K)] at I=20.0",
+      "ratio": null,
+      "raw": "19.6695",
+      "tex": "19.6695",
+      "word": null
+    },
+    "mass_cost_I5": {
+      "auxiliary": false,
+      "key": "mass_cost_I5",
+      "note": "Ideal bound-mass cost E[-ln P(B_K)] at I=5.0",
+      "ratio": null,
+      "raw": "4.7283",
+      "tex": "4.7283",
+      "word": null
+    },
+    "mass_cost_I50": {
+      "auxiliary": false,
+      "key": "mass_cost_I50",
+      "note": "Ideal bound-mass cost E[-ln P(B_K)] at I=50.0",
+      "ratio": null,
+      "raw": "49.6535",
+      "tex": "49.6535",
+      "word": null
+    },
+    "max_decomp_err": {
+      "auxiliary": false,
+      "key": "max_decomp_err",
+      "note": "Upper bound on the maximum computed quadrature residual",
+      "ratio": null,
+      "raw": "0.00001770",
+      "tex": "0.00001770",
+      "word": null
+    },
+    "max_hmarg_grid": {
+      "auxiliary": false,
+      "key": "max_hmarg_grid",
+      "note": "Maximum observed H[K] across I in [0.5, 50] nats",
+      "ratio": null,
+      "raw": "1.4977",
+      "tex": "1.4977",
+      "word": null
+    },
+    "neg_ctrl_lost_mass": {
+      "auxiliary": false,
+      "key": "neg_ctrl_lost_mass",
+      "note": "Target minus output probability on the omitted annulus",
+      "ratio": null,
+      "raw": "0.1149",
+      "tex": "0.1149",
+      "word": null
+    },
+    "radial_mono_comparisons": {
+      "auxiliary": false,
+      "key": "radial_mono_comparisons",
+      "note": "Strict radial monotonicity pairs verified across d in {1,2,3,5}",
+      "ratio": null,
+      "raw": "96",
+      "tex": "96",
+      "word": "ninety-six"
+    },
+    "rational_cert_count": {
+      "auxiliary": false,
+      "key": "rational_cert_count",
+      "note": "Exact rational proof-constant certificates",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "slope_d1": {
+      "auxiliary": false,
+      "key": "slope_d1",
+      "note": "1D sharp large-shift slope 2/ln 3",
+      "ratio": null,
+      "raw": "1.820478",
+      "tex": "1.82048",
+      "word": null
+    },
+    "slope_d10": {
+      "auxiliary": false,
+      "key": "slope_d10",
+      "note": "10D sharp large-shift slope 1/gamma_10",
+      "ratio": null,
+      "raw": "1.096963",
+      "tex": "1.09696",
+      "word": null
+    },
+    "slope_d100": {
+      "auxiliary": false,
+      "key": "slope_d100",
+      "note": "100D sharp large-shift slope 1/gamma_100",
+      "ratio": null,
+      "raw": "1.009967",
+      "tex": "1.00997",
+      "word": null
+    },
+    "slope_d2": {
+      "auxiliary": false,
+      "key": "slope_d2",
+      "note": "2D sharp large-shift slope 1/ln 2",
+      "ratio": null,
+      "raw": "1.442695",
+      "tex": "1.4427",
+      "word": null
+    },
+    "slope_d3": {
+      "auxiliary": false,
+      "key": "slope_d3",
+      "note": "3D sharp large-shift slope 1/gamma_3",
+      "ratio": null,
+      "raw": "1.305077",
+      "tex": "1.30508",
+      "word": null
+    },
+    "slope_d5": {
+      "auxiliary": false,
+      "key": "slope_d5",
+      "note": "5D sharp large-shift slope 1/gamma_5",
+      "ratio": null,
+      "raw": "1.188805",
+      "tex": "1.1888",
+      "word": null
+    },
+    "small_kl_ratio_t9999": {
+      "auxiliary": false,
+      "key": "small_kl_ratio_t9999",
+      "note": "Lower bound S_2^0/D_KL at t=0.9999",
+      "ratio": null,
+      "raw": "4839.5",
+      "tex": "4839.5",
+      "word": null
+    },
+    "small_kl_rescaled_t9999": {
+      "auxiliary": false,
+      "key": "small_kl_rescaled_t9999",
+      "note": "(1-t) S_2^0/D_KL at t=0.9999",
+      "ratio": null,
+      "raw": "0.48395",
+      "tex": "0.48395",
+      "word": null
+    },
+    "surv_I1": {
+      "auxiliary": false,
+      "key": "surv_I1",
+      "note": "Excess term E[-ln S_K] at I=1.0",
+      "ratio": null,
+      "raw": "0.6269",
+      "tex": "0.6269",
+      "word": null
+    },
+    "surv_I10": {
+      "auxiliary": false,
+      "key": "surv_I10",
+      "note": "Excess term E[-ln S_K] at I=10.0",
+      "ratio": null,
+      "raw": "0.636",
+      "tex": "0.6360",
+      "word": null
+    },
+    "surv_I2": {
+      "auxiliary": false,
+      "key": "surv_I2",
+      "note": "Excess term E[-ln S_K] at I=2.0",
+      "ratio": null,
+      "raw": "0.6351",
+      "tex": "0.6351",
+      "word": null
+    },
+    "surv_I20": {
+      "auxiliary": false,
+      "key": "surv_I20",
+      "note": "Excess term E[-ln S_K] at I=20.0",
+      "ratio": null,
+      "raw": "0.6394",
+      "tex": "0.6394",
+      "word": null
+    },
+    "surv_I5": {
+      "auxiliary": false,
+      "key": "surv_I5",
+      "note": "Excess term E[-ln S_K] at I=5.0",
+      "ratio": null,
+      "raw": "0.6216",
+      "tex": "0.6216",
+      "word": null
+    },
+    "surv_I50": {
+      "auxiliary": false,
+      "key": "surv_I50",
+      "note": "Excess term E[-ln S_K] at I=50.0",
+      "ratio": null,
+      "raw": "0.6344",
+      "tex": "0.6344",
+      "word": null
+    }
+  }
+}
