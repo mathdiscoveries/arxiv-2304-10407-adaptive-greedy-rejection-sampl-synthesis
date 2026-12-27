@@ -17,7 +17,7 @@ The paper's list of its claims ties no statement to a program.
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
 They need Python 3 and matplotlib, numpy.
 
-These files belong to the edition 2026-12-22-v3 of the paper.
+These files belong to the edition 2026-12-26-v4 of the paper.
 
 ## Checksums
 
