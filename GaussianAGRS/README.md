@@ -56,10 +56,11 @@ holds 8 `sorry` specification stubs checked against `Solution.lean` via
   acceptance excesses, and sharpened 1D ideal bound-mass cost enclosures
   `(-2.2, +5.5)` and combined `(0, +9.8)` around `I₁`.
 - **`GaussianAGRS.lemma_5_spherical_mgf_riccati` (L5):** Spherical MGF ODE,
-  `C^∞` smooth Riccati ratio `w(x) = x f₂(x)/f₁(x)` with `w'(0) = 1/d`,
+  Riccati ratio `w(x) = x f₂(x)/f₁(x)` (with `f₂/f₁` real-analytic on
+  `[0, ∞)`) with `w'(0) = 1/d`,
   `w''(0) = -2/(d²(d+2))`, and `w > 0, w' > 0, w'' < 0` on `(0, ∞)`.
 - **`GaussianAGRS.lemma_6_radius_flow_and_concavity` (L6):** Bijective
-  `C^∞` smooth ball mass `u_d(a, R)`, `C^∞` inverse radius flow
+  real-analytic ball mass `u_d(a, R)`, `C^∞` inverse radius flow
   `∂R/∂a = M_d'(a R)/M_d(a R)`, and squared-radius transfer concavity
   `Φ' > 1, Φ'' < 0`.
 - **`GaussianAGRS.lemma_7_post_crossover_mass_bounds` (L7):** Strict

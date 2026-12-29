@@ -61,7 +61,7 @@
     {
       "id": "L5",
       "claim_id": "L5",
-      "informal_statement": "For every integer `d ≥ 1`: (1) the spherical MGF `M_d` satisfies `M_d''(z) + ((d - 1)/z) M_d'(z) = M_d(z)` for all `z > 0`; (2) `w(x) = x · f₂(x) / f₁(x)` satisfies `w(0) = 0`, `w(z²) = z M_d'(z) / M_d(z)`, `C^∞` smoothness of `f₂ / f₁` on `[0, ∞)` with value `1/d` at `0`, `w'(0) = 1/d`, `w''(0) = -2/(d²(d + 2))`, and the Riccati ODE `2 x w'(x) = x - (d - 2) w(x) - w(x)²` for all `x ≥ 0`; and (3) `w(x) > 0`, `w'(x) > 0`, and `w''(x) < 0` for all `x > 0`.",
+      "informal_statement": "For every integer `d ≥ 1`: (1) the spherical MGF `M_d` satisfies `M_d''(z) + ((d - 1)/z) M_d'(z) = M_d(z)` for all `z > 0`; (2) `w(x) = x · f₂(x) / f₁(x)` satisfies `w(0) = 0`, `w(z²) = z M_d'(z) / M_d(z)`, real-analyticity of `f₂ / f₁` on `[0, ∞)` with value `1/d` at `0`, `w'(0) = 1/d`, `w''(0) = -2/(d²(d + 2))`, and the Riccati ODE `2 x w'(x) = x - (d - 2) w(x) - w(x)²` for all `x ≥ 0`; and (3) `w(x) > 0`, `w'(x) > 0`, and `w''(x) < 0` for all `x > 0`.",
       "lean_theorem": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
       "lean_statement_sha256": "b830816d19a97286f1a597eacb75e9f50e68059ea8b28287cb722a13c48f323a",
       "is_main": false,
@@ -73,7 +73,7 @@
     {
       "id": "L6",
       "claim_id": "L6",
-      "informal_statement": "For every integer `d ≥ 1`: (1) for every `a ∈ ℝ`, `R ↦ u_d(a, R)` is a strictly increasing `C^∞` smooth bijection `(0, ∞) → (0, 1)`, its inverse `(a, u) ↦ R(a, u)` is `C^∞` on `ℝ × (0, 1)`, and `∂R/∂a (a, u) = M_d'(a R(a, u)) / M_d(a R(a, u))`; and (2) for any `0 ≤ a₁ < a₂`, the squared-radius transfer map `Φ_{a₂, a₁}(y₁) = R(a₂, u_d(a₁, √y₁))²` is `C^∞` smooth on `(0, ∞)` with `Φ'_{a₂, a₁}(y₁) > 1` and `Φ''_{a₂, a₁}(y₁) < 0` for all `y₁ > 0`.",
+      "informal_statement": "For every integer `d ≥ 1`: (1) for every `a ∈ ℝ`, `R ↦ u_d(a, R)` is a strictly increasing real-analytic bijection `(0, ∞) → (0, 1)`, its inverse `(a, u) ↦ R(a, u)` is `C^∞` on `ℝ × (0, 1)`, and `∂R/∂a (a, u) = M_d'(a R(a, u)) / M_d(a R(a, u))`; and (2) for any `0 ≤ a₁ < a₂`, the squared-radius transfer map `Φ_{a₂, a₁}(y₁) = R(a₂, u_d(a₁, √y₁))²` is real-analytic on `(0, ∞)` with `Φ'_{a₂, a₁}(y₁) > 1` and `Φ''_{a₂, a₁}(y₁) < 0` for all `y₁ > 0`.",
       "lean_theorem": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
       "lean_statement_sha256": "a2c2ba04fc16e68571b232d1b763baeaa57d56c091d6d7930a3b8c6193a2e751",
       "is_main": false,

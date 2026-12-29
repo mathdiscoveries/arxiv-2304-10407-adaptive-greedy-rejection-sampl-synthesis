@@ -381,7 +381,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -390,14 +390,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems (statement-fidelity audit)"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud API"
       prompting_notes: "Automated statement-fidelity review mapped all 8 formal Lean 4 theorem/lemma statements and all 66 project-local definitions in Challenge.lean against their informal claims, paired with definition calibrations and hypothesis-satisfiability witnesses in GaussianAGRS/Sanity.lean."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed cloud mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 8 compared declarations (C1-C4 and L5-L8); zero external hypotheses."
@@ -430,9 +430,9 @@ alignment:
     - name: "theorem_4_entropy_and_excess_decomposition"
       informal: "Explicit inner/outer integrability and uniform 1D L^1 concentration of K around J(t), uniform marginal Shannon entropy bound sup_{sigma, rho > 0} H[K] < 4.3 nats, exact three-term fixed-mean excess decomposition (subtracting pointwise KL divergence D_KL[Q_mu || P]) and exact four-term Gaussian-prior excess decomposition (subtracting channel mutual information I[X; mu] and adding I(K; mu)) in every dimension d >= 1 with explicit summability and integrability, and sharpened 1D ideal bound-mass cost bounds yielding I < H[K] + E[-ln P(B_K)] < I + 9.8."
     - name: "lemma_5_spherical_mgf_riccati"
-      informal: "For every d >= 1: spherical MGF ODE M_d''(z) + ((d-1)/z) M_d'(z) = M_d(z) for z > 0; C^infinity smooth ratio w(x) = x f_2(x)/f_1(x) (with f_2/f_1 smooth on [0, infinity)) satisfying w(0) = 0, w(z^2) = z M_d'(z)/M_d(z), w'(0) = 1/d, w''(0) = -2/(d^2(d+2)), and Riccati ODE 2 x w'(x) = x - (d-2) w(x) - w(x)^2; and w > 0, w' > 0, w'' < 0 on (0, infinity)."
+      informal: "For every d >= 1: spherical MGF ODE M_d''(z) + ((d-1)/z) M_d'(z) = M_d(z) for z > 0; ratio w(x) = x f_2(x)/f_1(x) (with f_2/f_1 real-analytic on [0, infinity)) satisfying w(0) = 0, w(z^2) = z M_d'(z)/M_d(z), w'(0) = 1/d, w''(0) = -2/(d^2(d+2)), and Riccati ODE 2 x w'(x) = x - (d-2) w(x) - w(x)^2; and w > 0, w' > 0, w'' < 0 on (0, infinity)."
     - name: "lemma_6_radius_flow_and_concavity"
-      informal: "For every d >= 1: R |-> u_d(a, R) is a strictly increasing C^infinity smooth bijection (0, infinity) -> (0, 1) with C^infinity inverse R(a, u) obeying dR/da = M_d'(a R)/M_d(a R); and for 0 <= a_1 < a_2, the squared-radius transfer map Phi_{a_2, a_1} is C^infinity smooth on (0, infinity) with Phi' > 1 and Phi'' < 0."
+      informal: "For every d >= 1: R |-> u_d(a, R) is a strictly increasing real-analytic bijection (0, infinity) -> (0, 1) with C^infinity inverse R(a, u) obeying dR/da = M_d'(a R)/M_d(a R); and for 0 <= a_1 < a_2, the squared-radius transfer map Phi_{a_2, a_1} is real-analytic on (0, infinity) with Phi' > 1 and Phi'' < 0."
     - name: "lemma_7_post_crossover_mass_bounds"
       informal: "For 1D Gaussian AGRS: strict monotonicity and quadratic lower bound G_t(y)^2 >= (y^2/3)(1 - (2/3) y^2) of the scaled step map G_t; scaled recursion y_{k+1} = G_t(y_k); crossover radius y_{J(t)} in (1/sqrt(2), 2]; and uniform post-crossover mass bounds (3/20) t 3^{-n/2} < w_{J(t)+n} < (8/5) t 3^{-n/2}."
     - name: "lemma_8_coupling_and_level_bounds"
