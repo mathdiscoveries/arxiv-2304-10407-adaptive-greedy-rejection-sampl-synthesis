@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it using the metadata below."
-title: "Correctness, Multivariate Runtime Scaling, Iterated-Logarithm Law, and Bounded Index Entropy for Gaussian Adaptive Greedy Rejection Sampling (Lean 4 Formalization)"
+title: "Gaussian AGRS: Correctness, log* Law & Entropy"
 type: software
 authors:
   - family-names: Hughes

@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds"
+  name: "Gaussian AGRS: Correctness, log* Law & Entropy"
   description: "Unconditional pure-kernel Lean 4 formalization proving 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian Adaptive Greedy Rejection Sampling (AGRS) across all dimensions d >= 1, addressing the two Sections IV-V questions of Flamich and Theis (arXiv:2304.10407v1, IEEE ISIT 2023). C1 and L5-L6 prove smooth spherical MGF Riccati concavity, exact radius flow, rearrangement transfer convexity, strict radial monotonicity, nested equal-mass spherical bounds in R^d, existence of continuous covering equal-mass 1D shifted-CDF bounds (midpoint witness in library proof), and exact sampling. C2 proves contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds (uniform multiplicative KL bounds on {D_KL >= D_0} and at fixed (sigma, rho)), and sharp slope 1/gamma_d. C3 and L7-L8 prove the uniform 1D iterated-log runtime law and the small-KL obstruction ruling out a uniform 1 + C D_KL bound. C4 proves uniform L^1 concentration, sup H[K] < 4.3 nats, three-term fixed-mean and four-term Gaussian-prior excess decompositions, and 1D cost bounds. https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["94A15", "65C05", "60E15"]
 
 sources:
-  - title: "Exact-Mass Gaussian Adaptive Greedy Rejection Sampling: Multivariate Runtime and One-Dimensional Iterated-Logarithm and Entropy Bounds"
+  - title: "Gaussian AGRS: Correctness, log* Law & Entropy"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25517408"
@@ -363,15 +363,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: >-
-    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
-    sorry in Solution.lean and the GaussianAGRS library, zero native_decide;
-    Challenge.lean intentionally holds 8 Palomar Comparator sorry placeholders).
-    Coverage by this package's Palomar comparison: all 8 compared declarations
-    (C1-C4 main theorems and L5-L8 core lemmas) in Challenge.lean are proved in
-    Solution.lean and backed by GaussianAGRS/*.lean and GaussianAGRS/Verify.lean
-    across all explicitly listed #print axioms queries, with zero external
-    hypotheses.
+  scope: "Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero sorry in Solution.lean and the GaussianAGRS library, zero native_decide; Challenge.lean intentionally holds 8 Palomar Comparator sorry placeholders). Coverage by this package's Palomar comparison: all 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) in Challenge.lean are proved in Solution.lean and backed by GaussianAGRS/*.lean and GaussianAGRS/Verify.lean across all explicitly listed #print axioms queries, with zero external hypotheses. GaussianAGRS/Verify.lean lists the axioms of 341 declarations; 139 theorems in GaussianAGRS/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
