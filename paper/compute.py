@@ -8,6 +8,7 @@ excess decomposition, and sharpened ideal bound-mass cost bounds) using only
 Python's standard library.
 """
 
+from bisect import bisect_right
 from fractions import Fraction
 import math
 
@@ -311,22 +312,42 @@ def verify_1d_midpoint_cdf(i_val: float, m_val: float, w_list, steps: int = 18):
     return ok, checked
 
 
-def pointwise_excess_1d(i_val: float, m_val: float, w_list, max_k: int = 55):
-    """Compute pointwise Theorem 4(3) terms at (I, m) via exact layer quadrature."""
+def layer_nodes(center, radii, t, resolution):
+    """Tanh-sinh nodes in target coordinates, split at every level."""
+    # x = |m| + t*z, so x = a +/- R_k gives z = a*t +/- R_k/t.
+    cuts = {-9.0, 0.0, 9.0}
+    for radius in radii[1:]:
+        for z in (center - radius / t, center + radius / t):
+            if -9.0 < z < 9.0:
+                cuts.add(z)
+    edges = sorted(cuts)
+    rule = []
+    for j in range(-3 * resolution, 3 * resolution + 1):
+        u = j / resolution
+        v = math.pi / 2 * math.sinh(u)
+        weight = math.pi / 2 * math.cosh(u) / math.cosh(v)**2
+        rule.append((math.tanh(v), weight / resolution))
+    for left, right in zip(edges, edges[1:]):
+        mid = (left + right) / 2
+        half = (right - left) / 2
+        for node, weight in rule:
+            z = mid + half * node
+            yield z, half * weight * math.exp(-z*z/2) / math.sqrt(2*math.pi)
+
+
+def pointwise_excess_1d(i_val, m_val, w_list, max_k=55, resolution=16):
+    """Compute the two logarithmic integrals on each smooth interval."""
     t = math.exp(-i_val)
     one_m_t2 = -math.expm1(-2.0 * i_val)
-    lam = one_m_t2 / (t * t)
     dkl = i_val + 0.5 * (m_val * m_val - one_m_t2)
-    l_list, u_list, s_list, r_list, a, r_max_log = shifted_1d_sequence(
+    l_list, _, s_list, r_list, a, _ = shifted_1d_sequence(
         i_val, m_val, w_list, max_k=max_k
     )
-    nu = a  # by symmetry take m >= 0
     k_max = len(s_list) - 1
     p_list = []
     for k in range(1, k_max + 1):
         pk = max(0.0, s_list[k - 1] - s_list[k])
         p_list.append(pk)
-    # Normalize any tiny truncation residual < 1e-14
     p_sum = sum(p_list)
     h_cond = 0.0
     neg_log_mass = 0.0
@@ -339,58 +360,33 @@ def pointwise_excess_1d(i_val: float, m_val: float, w_list, max_k: int = 55):
         neg_log_mass += pk * (-math.log(w_list[k - 1]))
         neg_log_surv += pk * (-math.log(s_list[k - 1]))
 
-    # Compute I(X_K; K | mu) and E[-ln beta_K(X_K) | mu] by high-accuracy
-    # quadrature over x = m + t * z, z in [-9, 9] (281 uniform nodes)
-    n_quad = 281
-    z_max = 9.0
-    dz = 2.0 * z_max / (n_quad - 1)
+    # At r in [L_j, L_{j+1}), layers 1 through j have beta = 1.
+    # Cache sum(alpha) and sum(alpha log(alpha/p)) for those layers.
+    # Only the next layer can contribute to the beta integral.
+    mass = [0.0]
+    moment = [0.0]
+    slopes = []
+    for k, pk in enumerate(p_list):
+        slope = s_list[k] / w_list[k]
+        slopes.append(slope)
+        alpha = slope if pk > 1e-300 else 0.0
+        term = alpha * math.log(alpha / pk) if alpha else 0.0
+        mass.append(mass[-1] + alpha)
+        moment.append(moment[-1] + term)
+
     i_xk_k = 0.0
     neg_log_beta = 0.0
-    # Precompute layer constants
-    for iz in range(n_quad):
-        z = -z_max + iz * dz
-        weight_q = (
-            math.exp(-0.5 * z * z) / math.sqrt(2.0 * math.pi)
-        ) * dz
-        if iz == 0 or iz == n_quad - 1:
-            weight_q *= 0.5
+    for z, weight_q in layer_nodes(a * t, r_list, t, resolution):
         x = abs(m_val) + t * z
-        # Cancellation-free log r_mu(x) = I + x^2/2 - z^2/2
         log_r = i_val + 0.5 * x * x - 0.5 * z * z
-        if log_r > 700.0:
-            r_val = None
-        else:
-            r_val = math.exp(log_r)
-        # Sum over active layers where r(x) > L_{k-1}
-        for idx, pk in enumerate(p_list):
-            if pk <= 1e-300:
-                continue
-            k = idx + 1
-            l_prev = l_list[k - 1]
-            s_cur = s_list[k - 1]
-            w_prev = w_list[k - 1]
-            slope = s_cur / w_prev
-            if r_val is not None:
-                if r_val <= l_prev:
-                    break
-                diff = r_val - l_prev
-                alpha = diff if diff < slope else slope
-                beta = 1.0 if diff >= slope else (diff / slope)
-                # alpha / r_val = h_k * p_k
-                frac = alpha / r_val
-            else:
-                # r_val >> l_prev and r_val >> slope
-                alpha = slope
-                beta = 1.0
-                frac = math.exp(math.log(slope) - log_r)
-            if frac <= 0.0:
-                continue
-            hk = frac / pk
-            # Integrand for I(X_K; K | mu) = sum_k p_k int h_k ln(h_k) dQ
-            if hk > 0.0:
-                i_xk_k += weight_q * frac * math.log(hk)
-            if 0.0 < beta < 1.0:
-                neg_log_beta += weight_q * frac * (-math.log(beta))
+        r = math.exp(log_r) if log_r <= 700.0 else math.inf
+        j = bisect_right(l_list, r) - 1
+        weight_p = weight_q * math.exp(-log_r)
+        i_xk_k += weight_p * (moment[j] - mass[j] * log_r)
+        if j < k_max and p_list[j] > 1e-300 and r > l_list[j]:
+            alpha = min(r - l_list[j], slopes[j])
+            i_xk_k += weight_p * alpha * (math.log(alpha / p_list[j]) - log_r)
+            neg_log_beta -= weight_p * alpha * math.log(alpha / slopes[j])
 
     lhs = h_cond + neg_log_mass - dkl
     rhs = i_xk_k + neg_log_surv + neg_log_beta
@@ -410,8 +406,9 @@ def pointwise_excess_1d(i_val: float, m_val: float, w_list, max_k: int = 55):
     }
 
 
-def prior_summary_1d(i_val: float, max_k: int = 60, n_z: int = 121):
-    """Gaussian-prior averages (mu ~ N(0, sigma^2)) via spectral quadrature."""
+def prior_summary_1d(i_val: float, max_k: int = 60, n_z: int = 121,
+                     resolution: int = 16):
+    """Gaussian-prior averages (mu ~ N(0, sigma^2)) by trapezoidal quadrature."""
     t = math.exp(-i_val)
     s_m = math.sqrt(-math.expm1(-2.0 * i_val))
     w_list, y_list = centered_1d_sequence(i_val, max_k=max_k)
@@ -441,7 +438,7 @@ def prior_summary_1d(i_val: float, max_k: int = 60, n_z: int = 121):
         else:
             w_q *= 2.0
         m_val = s_m * z
-        res = pointwise_excess_1d(i_val, m_val, w_list, max_k=max_k)
+        res = pointwise_excess_1d(i_val, m_val, w_list, max_k, resolution)
         max_pt_err = max(max_pt_err, res['err'])
         ek_prior += w_q * res['ek']
         l1_val = sum(
@@ -552,7 +549,7 @@ def main() -> None:
     e.emit('slope_d100', round(slopes[100], 6), note='100D sharp large-shift slope 1/gamma_100')
 
     c1_intercept = 3.0 + 2.0 * (1.0 + math.exp(-1.0)) / LN3
-    e.emit('affine_intercept_d1', round(c1_intercept, 6), note='1D affine bound intercept 3 + 2(1 + e^-1)/ln 3')
+    e.emit('affine_intercept_d1', c1_intercept, fmt='.5f', note='1D affine bound intercept 3 + 2(1 + e^-1)/ln 3')
 
     # Verify Theorem 2(1) centered contraction and C_*(d, lambda) convergence
     cstar_checks = True
@@ -640,9 +637,19 @@ def main() -> None:
     mass_bounds_ok = True
     decomp_ok = True
 
+    columns = ('ek_prior', 'l1_prior', 'h_marg', 'neg_log_mass_prior',
+               'i_k_mu', 'i_xk_k', 'neg_log_surv', 'neg_log_beta')
+    changes = {key: 0.0 for key in columns}
     summaries = {}
     for i_val in i_grid:
-        s = prior_summary_1d(i_val, max_k=65, n_z=91)
+        coarse = prior_summary_1d(i_val, max_k=65, n_z=91, resolution=8)
+        s = prior_summary_1d(i_val, max_k=65, n_z=181, resolution=16)
+        for key in columns:
+            delta = abs(s[key] - coarse[key])
+            changes[key] = max(changes[key], delta)
+            e.check(f'refine_{key}_I{i_val:g}',
+                    delta < 1e-8 and round(s[key], 4) == round(coarse[key], 4),
+                    detail=f'Absolute change {delta:.3g}')
         summaries[i_val] = s
         if not (s['log_star'] - 2 <= s['J'] <= s['log_star'] + 1):
             j_bounds_ok = False
@@ -689,7 +696,10 @@ def main() -> None:
     max_hmarg_grid = max(summaries[i]['h_marg'] for i in i_grid)
     max_decomp_err = max(summaries[i]['decomp_err'] for i in i_grid)
     e.emit('max_hmarg_grid', round(max_hmarg_grid, 4), note='Maximum observed H[K] across I in [0.5, 50] nats')
-    # The text promises an upper bound on the computed residual.
+    # Round both observed maxima upwards, before any table rounding.
+    change = math.ceil(Fraction(max(changes.values())) * 10**9)
+    e.emit('max_column_change', f'{change / 10**9:.9f}',
+           note='Upper bound on the largest absolute change on refinement')
     units = math.ceil(Fraction(max_decomp_err) * 10**8)
     e.emit('max_decomp_err', f'{units / 10**8:.8f}',
            note='Upper bound on the maximum computed quadrature residual')

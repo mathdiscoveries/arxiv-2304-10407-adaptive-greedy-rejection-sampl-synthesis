@@ -91,6 +91,286 @@
       "ok": true
     },
     {
+      "detail": "Absolute change 1.02e-10",
+      "name": "refine_ek_prior_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 9.73e-11",
+      "name": "refine_l1_prior_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 6.22e-11",
+      "name": "refine_h_marg_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 5.37e-11",
+      "name": "refine_neg_log_mass_prior_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 4.72e-11",
+      "name": "refine_i_k_mu_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.45e-11",
+      "name": "refine_i_xk_k_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 4.09e-12",
+      "name": "refine_neg_log_surv_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 2.41e-10",
+      "name": "refine_neg_log_beta_I0.5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.39e-10",
+      "name": "refine_ek_prior_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.35e-10",
+      "name": "refine_l1_prior_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 8.24e-11",
+      "name": "refine_h_marg_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 7.58e-11",
+      "name": "refine_neg_log_mass_prior_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 6.87e-11",
+      "name": "refine_i_k_mu_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.02e-11",
+      "name": "refine_i_xk_k_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 3.97e-12",
+      "name": "refine_neg_log_surv_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 3.86e-11",
+      "name": "refine_neg_log_beta_I1",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.58e-10",
+      "name": "refine_ek_prior_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.49e-10",
+      "name": "refine_l1_prior_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 9.18e-11",
+      "name": "refine_h_marg_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 8.96e-11",
+      "name": "refine_neg_log_mass_prior_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 7.99e-11",
+      "name": "refine_i_k_mu_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 3.05e-12",
+      "name": "refine_i_xk_k_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 4.34e-12",
+      "name": "refine_neg_log_surv_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 3.19e-12",
+      "name": "refine_neg_log_beta_I2",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.63e-10",
+      "name": "refine_ek_prior_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.54e-10",
+      "name": "refine_l1_prior_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 9.31e-11",
+      "name": "refine_h_marg_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.04e-10",
+      "name": "refine_neg_log_mass_prior_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 8.15e-11",
+      "name": "refine_i_k_mu_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.59e-12",
+      "name": "refine_i_xk_k_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 4.58e-12",
+      "name": "refine_neg_log_surv_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 2.35e-14",
+      "name": "refine_neg_log_beta_I5",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.64e-10",
+      "name": "refine_ek_prior_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.55e-10",
+      "name": "refine_l1_prior_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 9.32e-11",
+      "name": "refine_h_marg_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.27e-10",
+      "name": "refine_neg_log_mass_prior_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 8.3e-11",
+      "name": "refine_i_k_mu_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.17e-12",
+      "name": "refine_i_xk_k_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 3.05e-12",
+      "name": "refine_neg_log_surv_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 6.73e-13",
+      "name": "refine_neg_log_beta_I10",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.65e-10",
+      "name": "refine_ek_prior_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.56e-10",
+      "name": "refine_l1_prior_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 9.32e-11",
+      "name": "refine_h_marg_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.71e-10",
+      "name": "refine_neg_log_mass_prior_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 8.37e-11",
+      "name": "refine_i_k_mu_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.07e-12",
+      "name": "refine_i_xk_k_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 2.44e-12",
+      "name": "refine_neg_log_surv_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 7.08e-13",
+      "name": "refine_neg_log_beta_I20",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.65e-10",
+      "name": "refine_ek_prior_I50",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.52e-10",
+      "name": "refine_l1_prior_I50",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 9.31e-11",
+      "name": "refine_h_marg_I50",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 3.05e-10",
+      "name": "refine_neg_log_mass_prior_I50",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 8.32e-11",
+      "name": "refine_i_k_mu_I50",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 1.76e-12",
+      "name": "refine_i_xk_k_I50",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 2.95e-12",
+      "name": "refine_neg_log_surv_I50",
+      "ok": true
+    },
+    {
+      "detail": "Absolute change 3.43e-12",
+      "name": "refine_neg_log_beta_I50",
+      "ok": true
+    },
+    {
       "detail": "",
       "name": "thm3_crossover_logstar_bounds",
       "ok": true
@@ -199,8 +479,8 @@
       "key": "affine_intercept_d1",
       "note": "1D affine bound intercept 3 + 2(1 + e^-1)/ln 3",
       "ratio": null,
-      "raw": "5.490195",
-      "tex": "5.49019",
+      "raw": "5.490195049301288",
+      "tex": "5.49020",
       "word": null
     },
     "barrier_const": {
@@ -217,8 +497,8 @@
       "key": "beta_I1",
       "note": "Excess term E[-ln beta_K] at I=1.0",
       "ratio": null,
-      "raw": "0.1414",
-      "tex": "0.1414",
+      "raw": "0.1415",
+      "tex": "0.1415",
       "word": null
     },
     "beta_I10": {
@@ -235,8 +515,8 @@
       "key": "beta_I2",
       "note": "Excess term E[-ln beta_K] at I=2.0",
       "ratio": null,
-      "raw": "0.1311",
-      "tex": "0.1311",
+      "raw": "0.1312",
+      "tex": "0.1312",
       "word": null
     },
     "beta_I20": {
@@ -244,8 +524,8 @@
       "key": "beta_I20",
       "note": "Excess term E[-ln beta_K] at I=20.0",
       "ratio": null,
-      "raw": "0.1341",
-      "tex": "0.1341",
+      "raw": "0.134",
+      "tex": "0.1340",
       "word": null
     },
     "beta_I5": {
@@ -262,8 +542,8 @@
       "key": "beta_I50",
       "note": "Excess term E[-ln beta_K] at I=50.0",
       "ratio": null,
-      "raw": "0.1318",
-      "tex": "0.1318",
+      "raw": "0.1319",
+      "tex": "0.1319",
       "word": null
     },
     "cdf_bound_checks": {
@@ -568,8 +848,8 @@
       "key": "ixkk_I20",
       "note": "Excess term I(X_K;K|mu) at I=20.0",
       "ratio": null,
-      "raw": "0.2379",
-      "tex": "0.2379",
+      "raw": "0.238",
+      "tex": "0.2380",
       "word": null
     },
     "ixkk_I5": {
@@ -586,8 +866,8 @@
       "key": "ixkk_I50",
       "note": "Excess term I(X_K;K|mu) at I=50.0",
       "ratio": null,
-      "raw": "0.2401",
-      "tex": "0.2401",
+      "raw": "0.24",
+      "tex": "0.2400",
       "word": null
     },
     "l1_prior_I1": {
@@ -779,13 +1059,22 @@
       "tex": "49.6535",
       "word": null
     },
+    "max_column_change": {
+      "auxiliary": false,
+      "key": "max_column_change",
+      "note": "Upper bound on the largest absolute change on refinement",
+      "ratio": null,
+      "raw": "0.000000001",
+      "tex": "0.000000001",
+      "word": null
+    },
     "max_decomp_err": {
       "auxiliary": false,
       "key": "max_decomp_err",
       "note": "Upper bound on the maximum computed quadrature residual",
       "ratio": null,
-      "raw": "0.00001770",
-      "tex": "0.00001770",
+      "raw": "0.00000001",
+      "tex": "0.00000001",
       "word": null
     },
     "max_hmarg_grid": {
