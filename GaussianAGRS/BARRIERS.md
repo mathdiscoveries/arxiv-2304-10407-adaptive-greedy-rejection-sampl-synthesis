@@ -2,10 +2,11 @@
 
 **Remaining barriers: 0.**
 
-All 8 of 8 named results have exact comparison statements in `Challenge.lean`,
-`Solution.lean` and `comparator.json`. The proof library uses Lean 4
-`v4.35.0` with no `sorry`, `admit`, `native_decide`, custom axioms or external
-theorem hypotheses. Its axioms are limited to `propext`, `Classical.choice`
+`Challenge.lean` states all eight results. `Solution.lean` re-exports the
+matching declarations proved in `GaussianAGRS/Main.lean`. `comparator.json`
+lists the eight names, the two modules and the permitted axioms. The proof
+library uses Lean 4 `v4.35.0` with no `sorry`, `admit`, `native_decide`,
+custom axioms or external theorem hypotheses. Its axioms are limited to `propext`, `Classical.choice`
 and `Quot.sound`. Only the specification in `Challenge.lean` has placeholders.
 
 ## Main theorems (4 of 4)

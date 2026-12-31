@@ -11,8 +11,10 @@ public import GaussianAGRS
 # Kernel Verification and Axiom Audit for `GaussianAGRS`
 
 Checks all eight compared declarations (`C1`–`C4` main theorems and `L5`–`L8`
-core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
-341 public theorems across `GaussianAGRS`.
+core structural lemmas) and prints the axiom dependencies of each declaration
+explicitly listed below. These are the 363 theorems and lemmas that the library
+modules other than `Sanity.lean` declare without `private`. Instances and the
+declarations that Lean generates are not queried here.
 -/
 
 #check @GaussianAGRS.theorem_1_rearrangement_and_correctness
@@ -35,11 +37,13 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.agrsSurvival_le_one
 #print axioms GaussianAGRS.agrsSurvival_pos
 #print axioms GaussianAGRS.agrsSurvival_two_and_kl_scale_inv
+#print axioms GaussianAGRS.agrsSurvival_two_div_tendsto
 #print axioms GaussianAGRS.agrs_large_shift_lower_bound
 #print axioms GaussianAGRS.algoLevel_eq_agrsLevel
 #print axioms GaussianAGRS.algoSurvival_eq_agrsSurvival
 #print axioms GaussianAGRS.alphaDensity_eq_acceptProb
 #print axioms GaussianAGRS.alphaDensity_nonneg
+#print axioms GaussianAGRS.averaged_runtime_diverges
 #print axioms GaussianAGRS.ballConst_pos
 #print axioms GaussianAGRS.ballMass_eq_stdBallMass
 #print axioms GaussianAGRS.ballMass_eq_stdBallMass_normShift
@@ -53,7 +57,10 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.canonBeta_eq_acceptProb_of_pos
 #print axioms GaussianAGRS.closedBallE_isClosed
 #print axioms GaussianAGRS.closedBallE_measurableSet
+#print axioms GaussianAGRS.condMutualInfoXK_le_condEntropyK
+#print axioms GaussianAGRS.condOutputLaw_ac_and_integrable_log
 #print axioms GaussianAGRS.condOutputLaw_eq_withDensity
+#print axioms GaussianAGRS.condOutputLaw_rnDeriv_le
 #print axioms GaussianAGRS.contDiffAt_partial1
 #print axioms GaussianAGRS.contDiffAt_partial1_infty
 #print axioms GaussianAGRS.contDiffAt_partial2
@@ -77,6 +84,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.contDiff_stdBallMassSmooth
 #print axioms GaussianAGRS.continuous_agrsLevel_and_survival
 #print axioms GaussianAGRS.continuous_densityRatio_joint
+#print axioms GaussianAGRS.continuous_expectedRuntime
 #print axioms GaussianAGRS.continuous_normShift
 #print axioms GaussianAGRS.coupleMeasure_isProb
 #print axioms GaussianAGRS.coupleMeasure_tildeK_eq
@@ -102,6 +110,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.entropy_le_log_mean_add_one
 #print axioms GaussianAGRS.exists_agrsLevel_exp_upper
 #print axioms GaussianAGRS.exists_iterLog_le_one
+#print axioms GaussianAGRS.exists_le_logStar
 #print axioms GaussianAGRS.exists_refMass_exp_lower
 #print axioms GaussianAGRS.exists_stdBallMass_eq
 #print axioms GaussianAGRS.exp_mutualInfo_one
@@ -141,13 +150,17 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.integral_neg_log_Icc_zero_one
 #print axioms GaussianAGRS.integral_normSq_priorMeasure
 #print axioms GaussianAGRS.integral_pow_four_stdGaussian
+#print axioms GaussianAGRS.integral_sphere_coord_pow_even
+#print axioms GaussianAGRS.integral_sphere_coord_pow_odd
 #print axioms GaussianAGRS.integral_sq_sub_gaussianReal
+#print axioms GaussianAGRS.isGreatest_densityPeak
 #print axioms GaussianAGRS.isOpen_posF1
 #print axioms GaussianAGRS.klGauss_eq
 #print axioms GaussianAGRS.klGauss_eq_mutualInfo_add
 #print axioms GaussianAGRS.klGauss_ge_zero_mean
 #print axioms GaussianAGRS.klGauss_one_eq_noiseRatio
 #print axioms GaussianAGRS.klGauss_pos
+#print axioms GaussianAGRS.klGauss_zero_div_sq_tendsto
 #print axioms GaussianAGRS.layerCake_superlevel
 #print axioms GaussianAGRS.lemma_3_3_concentration
 #print axioms GaussianAGRS.lemma_5_spherical_mgf_riccati
@@ -161,6 +174,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.lintegral_alphaDensity_eq
 #print axioms GaussianAGRS.lintegral_comp_stopTime_eq_couple
 #print axioms GaussianAGRS.lintegral_gammaPDF_Ioo_conv
+#print axioms GaussianAGRS.lintegral_targetMeasure_prior
 #print axioms GaussianAGRS.logStar_eight
 #print axioms GaussianAGRS.logStar_eq_succ_log
 #print axioms GaussianAGRS.logStar_eq_zero_iff
@@ -186,6 +200,8 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.measurable_outputX
 #print axioms GaussianAGRS.mul_log_ge_neg_exp_neg_one
 #print axioms GaussianAGRS.mutualInfoKMu_eq_sub
+#print axioms GaussianAGRS.mutualInfoKMu_le_margEntropyK
+#print axioms GaussianAGRS.mutualInfoKMu_series_summable
 #print axioms GaussianAGRS.mutualInfo_one_eq_log_inv_noiseRatio
 #print axioms GaussianAGRS.neg_mul_log_le_cross
 #print axioms GaussianAGRS.neg_sum_pmf_mul_log_survival_le_one
@@ -205,6 +221,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.numInt_pos
 #print axioms GaussianAGRS.one_add_snrRatio
 #print axioms GaussianAGRS.one_add_snrRatio_eq_inv_noiseRatio_sq
+#print axioms GaussianAGRS.one_lt_densityPeak
 #print axioms GaussianAGRS.one_sub_noiseRatio_sq
 #print axioms GaussianAGRS.partial1_eq_deriv
 #print axioms GaussianAGRS.partial1_partial2_eq_partial2_partial1
@@ -218,6 +235,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.priorMeasure_eq_pi
 #print axioms GaussianAGRS.priorMeasure_eq_targetMeasure
 #print axioms GaussianAGRS.priorVar_ne_zero
+#print axioms GaussianAGRS.prior_prod_target_map_add
 #print axioms GaussianAGRS.proposalCDF1D_continuous
 #print axioms GaussianAGRS.proposalCDF1D_eq_gaussianReal
 #print axioms GaussianAGRS.proposalCDF1D_mem_Ioo
@@ -277,6 +295,8 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.scaledStep_sq_ge
 #print axioms GaussianAGRS.scaledStep_strictMonoOn
 #print axioms GaussianAGRS.second_central_moment_log_densityRatio
+#print axioms GaussianAGRS.shiftedCDFSet_centered_forces_zero
+#print axioms GaussianAGRS.smallKL_asymptotics
 #print axioms GaussianAGRS.snrRatio_eq_noiseRatio
 #print axioms GaussianAGRS.snrRatio_pos
 #print axioms GaussianAGRS.sphCoeff_eq_gamma_ratio
@@ -293,6 +313,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.sphF2_ode
 #print axioms GaussianAGRS.sphF2_pos
 #print axioms GaussianAGRS.sphMGFC_ofReal_eq
+#print axioms GaussianAGRS.sphMGF_eq_average_sphere
 #print axioms GaussianAGRS.sphMGF_eq_betaIntegral
 #print axioms GaussianAGRS.sphMGF_eq_sphF1_sq
 #print axioms GaussianAGRS.sphMGF_ge_one
@@ -332,6 +353,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.superlevelSet_zero
 #print axioms GaussianAGRS.targetMeasure_apply_eq_lintegral
 #print axioms GaussianAGRS.targetMeasure_closedBallE_eq_stdBallMass
+#print axioms GaussianAGRS.targetMeasure_eq_map_add
 #print axioms GaussianAGRS.targetMeasure_eq_pi
 #print axioms GaussianAGRS.targetMeasure_eq_withDensity_proposalMeasure
 #print axioms GaussianAGRS.targetMeasure_refSuperlevel_eq_integral
@@ -363,5 +385,7 @@ core structural lemmas) and prints the Lean 4 kernel axiom dependencies of all
 #print axioms GaussianAGRS.tildeK_eq_one_iff
 #print axioms GaussianAGRS.tildeK_eq_succ_iff
 #print axioms GaussianAGRS.tildeK_eq_succ_succ_iff
+#print axioms GaussianAGRS.toSphere_real_univ_pos
+#print axioms GaussianAGRS.transferMap_range_and_comp
 #print axioms GaussianAGRS.transferMap_rearrangement
 #print axioms GaussianAGRS.tsum_alphaDensity_ae_eq

@@ -32,11 +32,32 @@ open GaussianAGRS MeasureTheory
 
 theorem hyp_satisfiable_theorem_1_rearrangement_and_correctness :
     ∃ (d : ℕ) (_ : 1 ≤ d) (σ : ℝ) (ρ : ℝ) (_ : 0 < σ) (_ : 0 < ρ), True :=
-  ⟨1, le_rfl, 1, 1, zero_lt_one, zero_lt_one, trivial⟩
+  ⟨2, one_le_two, 1, 1, zero_lt_one, zero_lt_one, trivial⟩
 
 theorem hyp_satisfiable_theorem_2_contraction_and_slope :
     ∃ (d : ℕ) (_ : 1 ≤ d) (σ : ℝ) (ρ : ℝ) (_ : 0 < σ) (_ : 0 < ρ), True :=
-  ⟨1, le_rfl, 1, 1, zero_lt_one, zero_lt_one, trivial⟩
+  ⟨2, one_le_two, 1, 1, zero_lt_one, zero_lt_one, trivial⟩
+
+/-- The hypotheses inside C1 hold together at `d = 2` with two means of different length and a
+covering equal-mass sequence. -/
+theorem inner_hyp_satisfiable_theorem_1 :
+    ∃ (d : ℕ) (_ : 1 ≤ d) (σ : ℝ) (ρ : ℝ) (_ : 0 < σ) (_ : 0 < ρ)
+      (μ₁ μ₂ : Fin d → ℝ) (_ : normSq μ₁ < normSq μ₂) (B : ℕ → Set (Fin d → ℝ))
+      (_ : IsCoveringEqualMass d σ ρ μ₂ B), True := by
+  obtain ⟨_, Bball, _, _, hball⟩ :=
+    (theorem_1_rearrangement_and_correctness 2 one_le_two 1 1 zero_lt_one zero_lt_one).2.2.1
+  exact ⟨2, one_le_two, 1, 1, zero_lt_one, zero_lt_one, 0, fun _ => 1, by simp [normSq],
+    Bball fun _ => 1, (hball fun _ => 1).2.1, trivial⟩
+
+/-- The hypotheses inside C2 hold together at `d = 2` with a nonzero mean and a covering equal-mass
+sequence. -/
+theorem inner_hyp_satisfiable_theorem_2 :
+    ∃ (d : ℕ) (_ : 1 ≤ d) (σ : ℝ) (ρ : ℝ) (_ : 0 < σ) (_ : 0 < ρ)
+      (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)) (_ : IsCoveringEqualMass d σ ρ μ B), True := by
+  obtain ⟨_, Bball, _, _, hball⟩ :=
+    (theorem_1_rearrangement_and_correctness 2 one_le_two 1 1 zero_lt_one zero_lt_one).2.2.1
+  exact ⟨2, one_le_two, 1, 1, zero_lt_one, zero_lt_one, fun _ => 1, Bball fun _ => 1,
+    (hball fun _ => 1).2.1, trivial⟩
 
 theorem hyp_satisfiable_theorem_3_iterated_log_law :
     ∃ (σ ρ : ℝ) (_ : 0 < σ) (_ : 0 < ρ) (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ))
@@ -227,7 +248,7 @@ theorem pos_transferMap_strictMono :
     StrictMonoOn (transferMap 1 1 1 (fun _ => 1) 0) (Set.Ioo 0 (densityPeak 1 1 1 0)) := by
   have hμ : normSq (0 : Fin 1 → ℝ) < normSq (fun _ : Fin 1 => (1 : ℝ)) := by
     simp [normSq]
-  exact ((theorem_1_rearrangement_and_correctness 1 le_rfl 1 1 zero_lt_one zero_lt_one).1
+  exact ((theorem_1_rearrangement_and_correctness 1 le_rfl 1 1 zero_lt_one zero_lt_one).1.1
     0 (fun _ => 1) hμ).2.1
 
 /-- 17. `transferMap` negative: second derivative is everywhere nonzero on `(0, r_0^*)`. -/
@@ -237,7 +258,7 @@ theorem neg_transferMap_deriv2_ne_zero :
   have hμ : normSq (0 : Fin 1 → ℝ) < normSq (fun _ : Fin 1 => (1 : ℝ)) := by
     simp [normSq]
   intro x hx
-  exact (((theorem_1_rearrangement_and_correctness 1 le_rfl 1 1 zero_lt_one zero_lt_one).1
+  exact (((theorem_1_rearrangement_and_correctness 1 le_rfl 1 1 zero_lt_one zero_lt_one).1.1
     0 (fun _ => 1) hμ).2.2.2 x hx).ne'
 
 /-- 18. `superlevelSet` affirmative: `0 ∈ superlevelSet 1 1 1 0 0`. -/
@@ -411,13 +432,13 @@ theorem neg_stopTime_ne_zero (B : ℕ → Set (Fin 1 → ℝ)) (ω : ℕ → (Fi
 theorem pos_outputX_law_univ (B : ℕ → Set (Fin 1 → ℝ)) (hB : IsCoveringEqualMass 1 1 1 0 B) :
     agrsLaw 1 1 1 B { ω | outputX 1 1 1 0 B ω ∈ Set.univ } = 1 := by
   rw [((theorem_1_rearrangement_and_correctness 1 le_rfl 1 1 zero_lt_one zero_lt_one).2.2.2.2
-    0 B hB).2.2 Set.univ MeasurableSet.univ, pos_targetMeasure_univ]
+    0 B hB).2.2.1 Set.univ MeasurableSet.univ, pos_targetMeasure_univ]
 
 /-- 33. `outputX` negative: `outputX` hits `∅` with probability `≠ 1`. -/
 theorem neg_outputX_law_empty_ne_one (B : ℕ → Set (Fin 1 → ℝ)) (hB : IsCoveringEqualMass 1 1 1 0 B) :
     agrsLaw 1 1 1 B { ω | outputX 1 1 1 0 B ω ∈ (∅ : Set (Fin 1 → ℝ)) } ≠ 1 := by
   rw [((theorem_1_rearrangement_and_correctness 1 le_rfl 1 1 zero_lt_one zero_lt_one).2.2.2.2
-    0 B hB).2.2 ∅ MeasurableSet.empty, measure_empty]
+    0 B hB).2.2.1 ∅ MeasurableSet.empty, measure_empty]
   exact zero_ne_one
 
 /-- 34. `expectedRuntime` affirmative: `1 ≤ expectedRuntime 1 1 1 0 B`. -/
@@ -519,7 +540,7 @@ theorem neg_pmfK_ne_zero (B : ℕ → Set (Fin 1 → ℝ)) (hB : IsCoveringEqual
     pmfK 1 1 1 0 B 1 ≠ 0 :=
   (pos_pmfK_pos B hB).ne'
 
-/-- 42. `condEntropyK` affirmative: exact four-term pointwise decomposition identity. -/
+/-- 42. `condEntropyK` affirmative: exact three-term decomposition identity at the fixed mean `μ = 0`. -/
 theorem pos_condEntropyK_decomp (B : ℕ → Set (Fin 1 → ℝ)) (hB : IsCoveringEqualMass 1 1 1 0 B) :
     condEntropyK 1 1 1 0 B + expectedNegLogMass 1 1 1 0 B - klGauss 1 1 1 0 =
       condMutualInfoXK 1 1 1 0 B + expectedNegLogSurv 1 1 1 0 B +
@@ -527,7 +548,7 @@ theorem pos_condEntropyK_decomp (B : ℕ → Set (Fin 1 → ℝ)) (hB : IsCoveri
   ((theorem_4_entropy_and_excess_decomposition.2.2.1 1 le_rfl 1 1 zero_lt_one zero_lt_one).1
     0 B hB).2.2.2.2.2.2.2.2.2.2
 
-/-- 42. `condEntropyK` negative: total coding cost strictly exceeds `klGauss`. -/
+/-- 42. `condEntropyK` negative: total coding cost is not equal to `klGauss`. -/
 theorem neg_condEntropyK_plus_mass_ne_kl (B : ℕ → Set (Fin 1 → ℝ))
     (hB : IsCoveringEqualMass 1 1 1 0 B) :
     condEntropyK 1 1 1 0 B + expectedNegLogMass 1 1 1 0 B ≠ klGauss 1 1 1 0 := by
@@ -540,7 +561,7 @@ theorem pos_margPmfK_summable (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → �
     (hBF : IsBorelFamily 1 B) (hB : ∀ μ, IsCoveringEqualMass 1 1 1 μ (B μ)) :
     Summable (fun j : ℕ =>
       let p := margPmfK 1 1 1 B (j + 1); if p ≤ 0 then 0 else -p * Real.log p) :=
-  ((theorem_4_entropy_and_excess_decomposition.2.2.1 1 le_rfl 1 1 zero_lt_one zero_lt_one).2
+  ((theorem_4_entropy_and_excess_decomposition.2.2.1 1 le_rfl 1 1 zero_lt_one zero_lt_one).2.1
     B hBF hB).1
 
 /-- 43. `margPmfK` negative: `margPmfK 1 1 1 B 1 ≠ 0`. -/
@@ -565,7 +586,7 @@ theorem neg_margEntropyK_ne_five (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 →
 theorem pos_mutualInfoKMu_nonneg (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ))
     (hBF : IsBorelFamily 1 B) (hB : ∀ μ, IsCoveringEqualMass 1 1 1 μ (B μ)) :
     0 ≤ mutualInfoKMu 1 1 1 B :=
-  ((theorem_4_entropy_and_excess_decomposition.2.2.1 1 le_rfl 1 1 zero_lt_one zero_lt_one).2
+  ((theorem_4_entropy_and_excess_decomposition.2.2.1 1 le_rfl 1 1 zero_lt_one zero_lt_one).2.1
     B hBF hB).2.2.2.2.2.2.1
 
 /-- 45. `mutualInfoKMu` negative: `¬ (mutualInfoKMu 1 1 1 B < 0)`. -/
@@ -721,7 +742,7 @@ theorem neg_sphF2_ne_zero : sphF2 1 0 ≠ 0 :=
 
 /-- 58. `sphW` affirmative: `0 < sphW 1 1`. -/
 theorem pos_sphW_pos : 0 < sphW 1 1 :=
-  ((lemma_5_spherical_mgf_riccati 1 le_rfl).2.2 1 zero_lt_one).1
+  ((lemma_5_spherical_mgf_riccati 1 le_rfl).2.2.2 1 zero_lt_one).1
 
 /-- 58. `sphW` negative: `sphW 1 1 ≠ 0`. -/
 theorem neg_sphW_ne_zero : sphW 1 1 ≠ 0 :=

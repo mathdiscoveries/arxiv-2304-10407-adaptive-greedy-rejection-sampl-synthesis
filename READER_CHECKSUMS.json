@@ -1,46 +1,834 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": "GaussianAGRS/AlgorithmCore.lean",
+      "source_sha256": "f4db81d275b9f6aa974b8688491695b13ed6643a7fe8743199b203d144008e5e",
+      "source_lines": 2449,
+      "reader_sha256": "f4db81d275b9f6aa974b8688491695b13ed6643a7fe8743199b203d144008e5e",
+      "reader_lines": 2449,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4ee7c9af007b6a10d557192d3e58b3d4af69427c530b9f83f19ee686f26302a3",
+      "dossier_code_sha256": "146c3e635e786015a0e419fdc68c4cf8336a4bb1209976fb51e991e050ad00b6",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          515,
+          false,
+          "decl_doc"
+        ],
+        [
+          857,
+          false,
+          "mod_doc"
+        ],
+        [
+          1035,
+          false,
+          "mod_doc"
+        ],
+        [
+          1035,
+          false,
+          "decl_doc"
+        ],
+        [
+          1109,
+          false,
+          "decl_doc"
+        ],
+        [
+          1592,
+          false,
+          "mod_doc"
+        ],
+        [
+          1592,
+          false,
+          "decl_doc"
+        ],
+        [
+          1656,
+          false,
+          "decl_doc"
+        ],
+        [
+          1715,
+          false,
+          "decl_doc"
+        ],
+        [
+          1952,
+          false,
+          "decl_doc"
+        ],
+        [
+          2181,
+          false,
+          "decl_doc"
+        ],
+        [
+          2259,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GaussianAGRS/Defs.lean",
+      "source_sha256": "912510dcd936446a3f72d93c8f475dc34a8acfe4c45bb63a1a42c179302ec02b",
+      "source_lines": 374,
+      "reader_sha256": "912510dcd936446a3f72d93c8f475dc34a8acfe4c45bb63a1a42c179302ec02b",
+      "reader_lines": 374,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ca85e1a093dabf28c49c31556774ac09478c0b42fffe902ff205057bda39371e",
+      "dossier_code_sha256": "8244ebc06aeab002f4c5b5fef6c0414d2d265b8a51e911ca408ffcfa3c52f97f",
+      "dossier_doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GaussianAGRS/EntropyExcess.lean",
+      "source_sha256": "8a4f513a84c3c3f2d6b819b06a2b16519fa63ae7c4c35c4f6ee84147b3c3ce15",
+      "source_lines": 2899,
+      "reader_sha256": "8a4f513a84c3c3f2d6b819b06a2b16519fa63ae7c4c35c4f6ee84147b3c3ce15",
+      "reader_lines": 2899,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "808cde7b2c6214e7d4203e50b098b9928acea633fceb7eab45f4b0c51b298c1f",
+      "dossier_code_sha256": "c04e3685e7e11b575a38828de2cea11efc8e48c943a1371763756690ff0a6a9c",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "mod_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          432,
+          false,
+          "decl_doc"
+        ],
+        [
+          692,
+          false,
+          "decl_doc"
+        ],
+        [
+          710,
+          false,
+          "mod_doc"
+        ],
+        [
+          760,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "decl_doc"
+        ],
+        [
+          854,
+          false,
+          "decl_doc"
+        ],
+        [
+          955,
+          false,
+          "decl_doc"
+        ],
+        [
+          1832,
+          false,
+          "decl_doc"
+        ],
+        [
+          1855,
+          false,
+          "decl_doc"
+        ],
+        [
+          2088,
+          false,
+          "decl_doc"
+        ],
+        [
+          2194,
+          false,
+          "decl_doc"
+        ],
+        [
+          2446,
+          false,
+          "mod_doc"
+        ],
+        [
+          2446,
+          false,
+          "decl_doc"
+        ],
+        [
+          2664,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "GaussianAGRS/SphericalMGF.lean",
+      "source_sha256": "d1fe4958aeb89fd7876a9f6e2fb39ad234a4ae5c741b9410e2e77147d63abd41",
+      "source_lines": 1922,
+      "reader_sha256": "d1fe4958aeb89fd7876a9f6e2fb39ad234a4ae5c741b9410e2e77147d63abd41",
+      "reader_lines": 1922,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "851a42d1581c54a801e6581657bffb938818b2fdf7a7532b2ec94e15788ecf3f",
+      "dossier_code_sha256": "7644581d1e3a77470781a391a4a07830897663f8542c7c6b8d8be9984cb79946",
+      "dossier_doc_slots": [
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "mod_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          585,
+          false,
+          "decl_doc"
+        ],
+        [
+          587,
+          false,
+          "decl_doc"
+        ],
+        [
+          619,
+          false,
+          "decl_doc"
+        ],
+        [
+          634,
+          false,
+          "decl_doc"
+        ],
+        [
+          735,
+          false,
+          "decl_doc"
+        ],
+        [
+          759,
+          false,
+          "mod_doc"
+        ],
+        [
+          759,
+          false,
+          "decl_doc"
+        ],
+        [
+          765,
+          false,
+          "decl_doc"
+        ],
+        [
+          767,
+          false,
+          "decl_doc"
+        ],
+        [
+          802,
+          false,
+          "decl_doc"
+        ],
+        [
+          914,
+          false,
+          "decl_doc"
+        ],
+        [
+          1042,
+          false,
+          "decl_doc"
+        ],
+        [
+          1153,
+          false,
+          "decl_doc"
+        ],
+        [
+          1183,
+          false,
+          "decl_doc"
+        ],
+        [
+          1238,
+          false,
+          "decl_doc"
+        ],
+        [
+          1296,
+          false,
+          "decl_doc"
+        ],
+        [
+          1545,
+          false,
+          "mod_doc"
+        ],
+        [
+          1545,
+          false,
+          "decl_doc"
+        ],
+        [
+          1673,
+          false,
+          "decl_doc"
+        ],
+        [
+          1702,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "GaussianAGRS/fidelity-packet-record.json",
-      "source_sha256": "cd665939fac1eee400c0dce8f5cd7aaddc544259737ce01627670bc96e7c9566",
+      "source_sha256": "ceff13c9bb5381646cb6cd35136f7ae9a76182fa31d8da77c45a393385a2cbca",
       "source_lines": 613,
-      "reader_sha256": "cab5bbed0b1e9a4a99ea37e17de86af18b9add0ecfab1493fa02fb1a4d1d102e",
+      "reader_sha256": "b30dfbec5b2aaae9d1a23a1f73f92bb4948474194e5034b5ee24c77f61944985",
       "reader_lines": 608,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "GaussianAGRS/fidelity.json",
-      "source_sha256": "9ebf43abf0511d753c90504cabc956576236169a4c4002320bcd757a37f42a6e",
-      "source_lines": 1186,
-      "reader_sha256": "3b4006fc15eeb4be5716a5a8a7ff3db60f91bba4b203d489645ccb5161cc9191",
-      "reader_lines": 1157,
+      "source_sha256": "5e4895e5ec9bfb41aec83ba67b4cc19a8430c041259507ca624f221d958cbf45",
+      "source_lines": 1175,
+      "reader_sha256": "5e1b1497040ea37f46227594e88e72746b993107eaba0d030782198bed1e46af",
+      "reader_lines": 1152,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "GaussianAGRS/receipt.json",
-      "source_sha256": "fa740e54994b6e209402a52675cdbca4d04f0e7344460445c9cc467bc1016c40",
-      "source_lines": 7728,
-      "reader_sha256": "80d69d83ff04cb0469847368b824d7bce6d3f9390816b0ea89141ccd6f387641",
-      "reader_lines": 7101,
+      "source_sha256": "135bcd90020ae387b48061f1a4dac8c9f550d7eac39ab9dc3f571386d8146256",
+      "source_lines": 8085,
+      "reader_sha256": "5cbc1f5bae03f9608b3a3790635b9b6de6d345525f24ce88f92d93e9d53d4334",
+      "reader_lines": 7363,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "3568cf6b36b207bea43c94660a7e62464de4a525a3f8ff1829779d0997f628a5",
-      "source_lines": 86,
-      "reader_sha256": "60ad07bff7bc1955db9c16604532724dab80c68e5063be01cc587e7b1a651c27",
-      "reader_lines": 88,
+      "source_sha256": "bb6e0a6318efd50014e851dbeb5aff605530c6f8a23b07ca37d9c0140feb2e9e",
+      "source_lines": 88,
+      "reader_sha256": "9c21c061d29b351890be8eccd9f7928ed993795260e51bc5a046235b70484f2a",
+      "reader_lines": 90,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "c18e8af7b286cf89a6f5869aac00a968c9ce2e35ea2e665b3f3e6a60dcb70c67",
+      "source_sha256": "03626d0549e2134ebe8b417d1425847a503f86194a5c8bead44db75c0da11727",
       "source_lines": 441,
-      "reader_sha256": "c29667b1c08e44cb85bf2fe707a96ed34432ed8b8fb47aa5a5197c6834b25eb5",
-      "reader_lines": 433,
-      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
+      "reader_sha256": "4ea6bc822996095c2913289251c9787eef1ae181f96330d46d6f7873b489d1f0",
+      "reader_lines": 441,
+      "summary": "standalone reader metadata export"
     }
   ]
 }

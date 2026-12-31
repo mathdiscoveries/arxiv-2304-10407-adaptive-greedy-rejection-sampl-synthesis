@@ -45,7 +45,7 @@ noncomputable def proposalStd (σ ρ : ℝ) : ℝ :=
 noncomputable def snrRatio (σ ρ : ℝ) : ℝ :=
   σ ^ 2 / ρ ^ 2
 
-/-- Noise scale ratio `t = ρ / √(σ² + ρ²) ∈ (0, 1)`. -/
+/-- Noise scale ratio `t = ρ / √(σ² + ρ²)`, which lies in `(0, 1)` for `σ, ρ > 0`. -/
 noncomputable def noiseRatio (σ ρ : ℝ) : ℝ :=
   ρ / proposalStd σ ρ
 
@@ -136,7 +136,9 @@ noncomputable def agrsLevel (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) : ℕ �
       let L := agrsLevel d σ ρ μ k
       L + survivalAt d σ ρ μ L / refMass d σ ρ k
 
-/-- Equal-mass deterministic survival sequence `S_k^μ` (`S_1^μ = 1`, `S_{k+1}^μ = Q_μ(H_k^μ) - L_k^μ P(H_k^μ)`). -/
+/-- Equal-mass deterministic survival sequence `S_k^μ`, one-based as in Algorithm 1: the value at
+index `k + 1` is `S_{k+1}^μ = Q_μ(H_k^μ) - L_k^μ P(H_k^μ)`, so `S_1^μ = 1` is the value at index `1`.
+The value `1` at index `0` is a placeholder: Algorithm 1 has no `S_0`. -/
 noncomputable def agrsSurvival (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) : ℕ → ℝ
   | 0 => 1
   | k + 1 => survivalAt d σ ρ μ (agrsLevel d σ ρ μ k)
@@ -158,7 +160,8 @@ noncomputable def algoLevel (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ)
       let L := algoLevel d σ ρ μ B k
       L + survivalAt d σ ρ μ L / (proposalMeasure d σ ρ (B (k + 1))).toReal
 
-/-- Algorithm 1 survival sequence `S_k` for a general bound sequence `B`. -/
+/-- Algorithm 1 survival sequence `S_k` for a general bound sequence `B`, one-based: the value at
+index `k + 1` is `S_{k+1}`, and the value `1` at index `0` is a placeholder. -/
 noncomputable def algoSurvival (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ)
     (B : ℕ → Set (Fin d → ℝ)) : ℕ → ℝ
   | 0 => 1
@@ -317,7 +320,8 @@ noncomputable def stdBallMass (d : ℕ) (a R : ℝ) : ℝ :=
 noncomputable def sphCoeff (d : ℕ) (n : ℕ) : ℝ :=
   ∏ j ∈ Finset.range n, (2 * (j : ℝ) + 1) / ((d : ℝ) + 2 * (j : ℝ))
 
-/-- Unified spherical MGF `M_d(z) = ∑_{n=0}^∞ (c_n(d) / (2n)!) z^{2n}` (`d ≥ 1`). -/
+/-- Unified spherical MGF `M_d(z) = ∑_{n=0}^∞ (c_n(d) / (2n)!) z^{2n}` (`d ≥ 1`). `L5` states that it is the
+mean `E[e^{zT}]` for the first coordinate `T` of a uniform point on the unit sphere of `ℝ^d`. -/
 noncomputable def sphMGF (d : ℕ) (z : ℝ) : ℝ :=
   ∑' n : ℕ, sphCoeff d n / (Nat.factorial (2 * n) : ℝ) * z ^ (2 * n)
 

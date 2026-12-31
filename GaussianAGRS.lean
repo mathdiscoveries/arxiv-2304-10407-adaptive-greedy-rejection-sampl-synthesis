@@ -9,9 +9,11 @@ public import GaussianAGRS.Defs
 public import GaussianAGRS.GaussianSetup
 public import GaussianAGRS.RadialIntegral
 public import GaussianAGRS.SphericalMGF
+public import GaussianAGRS.SphereMean
 public import GaussianAGRS.RadialMonotonicity
 public import GaussianAGRS.Contraction
 public import GaussianAGRS.AlgorithmCore
 public import GaussianAGRS.IteratedLog
 public import GaussianAGRS.EntropyExcess
+public import GaussianAGRS.ChannelFacts
 public import GaussianAGRS.Main

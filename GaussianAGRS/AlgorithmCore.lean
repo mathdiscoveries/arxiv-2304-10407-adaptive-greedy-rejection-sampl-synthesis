@@ -1475,7 +1475,7 @@ theorem theorem_2_part2 {d : ℕ} (hd : 1 ≤ d) {σ ρ : ℝ} (hσ : 0 < σ) (h
     have htsum_le : ∑' j : ℕ, agrsSurvival d' σ' ρ' μ (j + 1) ≤
         (1 / gammaRate d') * klGauss d' σ' ρ' μ + 3 +
           (1 + Real.exp (-1) + max (Real.log (ballConst d')) 0) / gammaRate d' := by
-      -- For every M ≥ 3, ∑_{j ∈ range M} S_{j+1} ≤ 3 + ∑_{j ∈ Ico 2 (M+3)} p_{j+1} (j - 2) + (M + 1) S_{M+4}
+      -- For every M ≥ 3, ∑_{j ∈ range M} S_{j+1} ≤ 3 + ∑_{j ∈ Ico 2 M} p_{j+1} (j - 2) + M * S_{M+1}
       have hpart_bound : ∀ M : ℕ, 3 ≤ M →
           ∑ j ∈ Finset.range M, agrsSurvival d' σ' ρ' μ (j + 1) ≤
             3 + ∑ j ∈ Finset.Ico 2 M, pmfK d' σ' ρ' μ B (j + 1) * ((j - 2 : ℕ) : ℝ) +
@@ -1685,7 +1685,8 @@ theorem theorem_2_part2 {d : ℕ} (hd : 1 ≤ d) {σ ρ : ℝ} (hσ : 0 < σ) (h
 
 /-! ### Theorem 2(3): Sharp Large-Shift Asymptotic Slope `1 / γ_d` and Monotonicity of `1 / γ_d` -/
 
-/-- Uniform positive lower bound `c_* = inf_{n ≥ 0} e^{γ_d n} w_n > 0` and level growth bound (Eq. 2.7). -/
+/-- Level growth bound (Eq. 2.7), with one constant for all `μ` and `k`. The proof uses a positive lower
+bound of `e^{γ_d n} w_n` over `n ≥ 0`, which `exists_refMass_exp_lower` states in logarithmic form. -/
 lemma exists_agrsLevel_exp_upper {d : ℕ} (hd : 1 ≤ d) {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 < ρ) :
     ∃ C' : ℝ, 0 < C' ∧ ∀ (μ : Fin d → ℝ) (k : ℕ),
       agrsLevel d σ ρ μ k ≤ C' * Real.exp (gammaRate d * (k : ℝ)) := by

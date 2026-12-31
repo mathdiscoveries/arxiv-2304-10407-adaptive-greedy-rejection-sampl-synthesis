@@ -12,10 +12,13 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.ENat.Lattice
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.Probability.Distributions.Gaussian.Real
@@ -25,11 +28,11 @@ public import Mathlib.Probability.ProductMeasure
 # Gaussian Adaptive Greedy Rejection Sampling (`GaussianAGRS`)
 
 Formal specification and all 8 compared results (`C1`–`C4` main theorems and
-`L5`–`L8` core structural lemmas) resolving both open problems of Gergely
+`L5`–`L8` core structural lemmas) addressing both open problems of Gergely
 Flamich and Lucas Theis (*Adaptive Greedy Rejection Sampling*,
 `arXiv:2304.10407v1`, IEEE ISIT 2023, Sections IV–V) for exact-mass Gaussian
 AGRS, together with the multivariate `d`-dimensional theory, uniform 1D
-iterated-logarithm runtime law, uniformly bounded marginal index entropy, exact
+iterated-logarithm runtime law, uniformly bounded 1D marginal index entropy, exact
 four-term excess decomposition, and sharpened ideal bound-mass cost.
 -/
 
@@ -51,7 +54,7 @@ noncomputable def proposalStd (σ ρ : ℝ) : ℝ :=
 noncomputable def snrRatio (σ ρ : ℝ) : ℝ :=
   σ ^ 2 / ρ ^ 2
 
-/-- Noise scale ratio `t = ρ / √(σ² + ρ²) ∈ (0, 1)`. -/
+/-- Noise scale ratio `t = ρ / √(σ² + ρ²)`, which lies in `(0, 1)` for `σ, ρ > 0`. -/
 noncomputable def noiseRatio (σ ρ : ℝ) : ℝ :=
   ρ / proposalStd σ ρ
 
@@ -142,7 +145,9 @@ noncomputable def agrsLevel (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) : ℕ �
       let L := agrsLevel d σ ρ μ k
       L + survivalAt d σ ρ μ L / refMass d σ ρ k
 
-/-- Equal-mass deterministic survival sequence `S_k^μ` (`S_1^μ = 1`, `S_{k+1}^μ = Q_μ(H_k^μ) - L_k^μ P(H_k^μ)`). -/
+/-- Equal-mass deterministic survival sequence `S_k^μ`, one-based as in Algorithm 1: the value at
+index `k + 1` is `S_{k+1}^μ = Q_μ(H_k^μ) - L_k^μ P(H_k^μ)`, so `S_1^μ = 1` is the value at index `1`.
+The value `1` at index `0` is a placeholder: Algorithm 1 has no `S_0`. -/
 noncomputable def agrsSurvival (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) : ℕ → ℝ
   | 0 => 1
   | k + 1 => survivalAt d σ ρ μ (agrsLevel d σ ρ μ k)
@@ -164,7 +169,8 @@ noncomputable def algoLevel (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ)
       let L := algoLevel d σ ρ μ B k
       L + survivalAt d σ ρ μ L / (proposalMeasure d σ ρ (B (k + 1))).toReal
 
-/-- Algorithm 1 survival sequence `S_k` for a general bound sequence `B`. -/
+/-- Algorithm 1 survival sequence `S_k` for a general bound sequence `B`, one-based: the value at
+index `k + 1` is `S_{k+1}`, and the value `1` at index `0` is a placeholder. -/
 noncomputable def algoSurvival (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ)
     (B : ℕ → Set (Fin d → ℝ)) : ℕ → ℝ
   | 0 => 1
@@ -323,7 +329,8 @@ noncomputable def stdBallMass (d : ℕ) (a R : ℝ) : ℝ :=
 noncomputable def sphCoeff (d : ℕ) (n : ℕ) : ℝ :=
   ∏ j ∈ Finset.range n, (2 * (j : ℝ) + 1) / ((d : ℝ) + 2 * (j : ℝ))
 
-/-- Unified spherical MGF `M_d(z) = ∑_{n=0}^∞ (c_n(d) / (2n)!) z^{2n}` (`d ≥ 1`). -/
+/-- Unified spherical MGF `M_d(z) = ∑_{n=0}^∞ (c_n(d) / (2n)!) z^{2n}` (`d ≥ 1`). `L5` states that it is the
+mean `E[e^{zT}]` for the first coordinate `T` of a uniform point on the unit sphere of `ℝ^d`. -/
 noncomputable def sphMGF (d : ℕ) (z : ℝ) : ℝ :=
   ∑' n : ℕ, sphCoeff d n / (Nat.factorial (2 * n) : ℝ) * z ^ (2 * n)
 
@@ -375,15 +382,25 @@ noncomputable def tildeK (d : ℕ) (σ ρ : ℝ) (μ : Fin d → ℝ) (p : (Fin 
 
 /-- **C1 (Theorem 1 — Multivariate Rearrangement Convexity, Strict Radial
 Monotonicity, Valid Equal-Mass Spherical & 1D Shifted-CDF AGRS, and Exact
-Almost-Sure Sampling).** -/
+Almost-Sure Sampling).**
+Part 1 also states that `r_μ^↓` maps `(0, 1)` bijectively onto `(0, r_μ^*)` and that `ψ_{μ₂, μ₁}`
+is `r_{μ₂}^↓ ∘ (r_{μ₁}^↓)⁻¹` with values in `(0, r_{μ₂}^*)`. Part 4 also states that for the centered
+target a covering translate of `H_j^0` has shift `0`. Part 5 also states that the levels and
+survival masses of Algorithm 1 under covering equal-mass bounds are `L_k^μ` and `S_k^μ`. -/
 theorem theorem_1_rearrangement_and_correctness
     (d : ℕ) (hd : 1 ≤ d) (σ ρ : ℝ) (hσ : 0 < σ) (hρ : 0 < ρ) :
-    (∀ μ₁ μ₂ : Fin d → ℝ, normSq μ₁ < normSq μ₂ →
+    ((∀ μ₁ μ₂ : Fin d → ℝ, normSq μ₁ < normSq μ₂ →
       ContDiffOn ℝ ⊤ (transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (densityPeak d σ ρ μ₁)) ∧
       StrictMonoOn (transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (densityPeak d σ ρ μ₁)) ∧
       StrictConvexOn ℝ (Set.Ioo 0 (densityPeak d σ ρ μ₁)) (transferMap d σ ρ μ₂ μ₁) ∧
       ∀ x ∈ Set.Ioo 0 (densityPeak d σ ρ μ₁),
         0 < deriv (deriv (transferMap d σ ρ μ₂ μ₁)) x) ∧
+      (∀ μ₁ μ₂ : Fin d → ℝ,
+        Set.BijOn (rearrangement d σ ρ μ₁) (Set.Ioo 0 1) (Set.Ioo 0 (densityPeak d σ ρ μ₁)) ∧
+        Set.MapsTo (transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (densityPeak d σ ρ μ₁))
+          (Set.Ioo 0 (densityPeak d σ ρ μ₂)) ∧
+        ∀ u ∈ Set.Ioo (0 : ℝ) 1,
+          transferMap d σ ρ μ₂ μ₁ (rearrangement d σ ρ μ₁ u) = rearrangement d σ ρ μ₂ u)) ∧
     ((∀ k : ℕ, refLevel d σ ρ k < refLevel d σ ρ (k + 1) ∧
         refLevel d σ ρ (k + 1) < densityPeak d σ ρ 0 ∧
         0 < refMass d σ ρ (k + 1) ∧ refMass d σ ρ (k + 1) < refMass d σ ρ k ∧
@@ -411,7 +428,7 @@ theorem theorem_1_rearrangement_and_correctness
         (∀ j : ℕ, Bball μ (j + 2) ⊂ Bball μ (j + 1)) ∧
         (μ ≠ 0 → ∀ j : ℕ, 1 ≤ j →
           superlevelSet d σ ρ μ (agrsLevel d σ ρ μ j) ⊂ Bball μ (j + 1))) ∧
-    (∃ (c : (Fin 1 → ℝ) → ℕ → ℝ) (Bcdf : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+    ((∃ (c : (Fin 1 → ℝ) → ℕ → ℝ) (Bcdf : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
       IsBorelFamily 1 Bcdf ∧
       (∀ j : ℕ, Continuous (fun μ => c μ (j + 1))) ∧
       ∀ μ : Fin 1 → ℝ,
@@ -423,17 +440,26 @@ theorem theorem_1_rearrangement_and_correctness
           shiftedCDFSet σ ρ (c μ (j + 1)) (superlevelSet 1 σ ρ 0 (refLevel 1 σ ρ j))) ∧
         IsCoveringEqualMass 1 σ ρ μ (Bcdf μ) ∧
         (∀ j : ℕ, Bcdf μ (j + 2) ⊆ Bcdf μ (j + 1))) ∧
+      (∀ (j : ℕ) (c : ℝ),
+        superlevelSet 1 σ ρ 0 (refLevel 1 σ ρ j) ⊆
+          shiftedCDFSet σ ρ c (superlevelSet 1 σ ρ 0 (refLevel 1 σ ρ j)) →
+        c = 0 ∧ shiftedCDFSet σ ρ c (superlevelSet 1 σ ρ 0 (refLevel 1 σ ρ j)) =
+          superlevelSet 1 σ ρ 0 (refLevel 1 σ ρ j))) ∧
     (∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), IsCoveringEqualMass d σ ρ μ B →
       agrsLaw d σ ρ B { ω | stopTime d σ ρ μ B ω < ⊤ } = 1 ∧
       (∀ j : ℕ, (agrsLaw d σ ρ B
         { ω | ((j + 1 : ℕ) : ℕ∞) ≤ stopTime d σ ρ μ B ω }).toReal =
         agrsSurvival d σ ρ μ (j + 1)) ∧
       (∀ A : Set (Fin d → ℝ), MeasurableSet A →
-        agrsLaw d σ ρ B { ω | outputX d σ ρ μ B ω ∈ A } = targetMeasure d μ ρ A)) := by
+        agrsLaw d σ ρ B { ω | outputX d σ ρ μ B ω ∈ A } = targetMeasure d μ ρ A) ∧
+      (∀ j : ℕ, algoLevel d σ ρ μ B j = agrsLevel d σ ρ μ j ∧
+        algoSurvival d σ ρ μ B (j + 1) = agrsSurvival d σ ρ μ (j + 1))) := by
   sorry
 
 /-- **C2 (Theorem 2 — Exact `d`-Dimensional Geometric Contraction Rate `γ_d`,
-Global Affine Runtime Upper Bound, and Sharp Large-Shift Asymptotic Slope `1 / γ_d`).** -/
+Global Affine Runtime Upper Bound, and Sharp Large-Shift Asymptotic Slope `1 / γ_d`).**
+Every bound of Part 2 comes with the integrability of `K`, so `expectedRuntime` is the finite
+mean `E[K | μ]` there and in Part 3. -/
 theorem theorem_2_contraction_and_slope
     (d : ℕ) (hd : 1 ≤ d) (σ ρ : ℝ) (hσ : 0 < σ) (hρ : 0 < ρ) :
     ((∀ k : ℕ, 1 ≤ k →
@@ -456,18 +482,26 @@ theorem theorem_2_contraction_and_slope
           Filter.Tendsto (fun k : ℕ => Real.exp (gammaRate d * (k : ℝ)) * refMass d σ' ρ' k)
             Filter.atTop (nhds Cstar)) ∧
     ((∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), IsCoveringEqualMass d σ ρ μ B →
+        MeasureTheory.Integrable
+            (fun ω => ((stopTime d σ ρ μ B ω).toNat : ℝ)) (agrsLaw d σ ρ B) ∧
         expectedRuntime d σ ρ μ B ≤
           (1 / gammaRate d) * klGauss d σ ρ μ + 3 +
             (1 + Real.exp (-1) + max (Real.log (ballConst d)) 0) / gammaRate d) ∧
       (∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)), IsCoveringEqualMass 1 σ ρ μ B →
+        MeasureTheory.Integrable
+            (fun ω => ((stopTime 1 σ ρ μ B ω).toNat : ℝ)) (agrsLaw 1 σ ρ B) ∧
         expectedRuntime 1 σ ρ μ B ≤
           (2 / Real.log 3) * klGauss 1 σ ρ μ + 3 + 2 * (1 + Real.exp (-1)) / Real.log 3) ∧
       (∀ D₀ : ℝ, 0 < D₀ → ∃ C : ℝ, 0 < C ∧
         ∀ (σ' ρ' : ℝ), 0 < σ' → 0 < ρ' → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
           IsCoveringEqualMass 1 σ' ρ' μ B → D₀ ≤ klGauss 1 σ' ρ' μ →
+          MeasureTheory.Integrable
+              (fun ω => ((stopTime 1 σ' ρ' μ B ω).toNat : ℝ)) (agrsLaw 1 σ' ρ' B) ∧
           expectedRuntime 1 σ' ρ' μ B ≤ C * klGauss 1 σ' ρ' μ) ∧
       (∃ C : ℝ, 0 < C ∧ ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
         IsCoveringEqualMass 1 σ ρ μ B →
+        MeasureTheory.Integrable
+            (fun ω => ((stopTime 1 σ ρ μ B ω).toNat : ℝ)) (agrsLaw 1 σ ρ B) ∧
         expectedRuntime 1 σ ρ μ B ≤ C * klGauss 1 σ ρ μ)) ∧
     ((∀ ε : ℝ, 0 < ε → ∃ M : ℝ, ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
         IsCoveringEqualMass d σ ρ μ B → M ≤ normSq μ →
@@ -478,8 +512,11 @@ theorem theorem_2_contraction_and_slope
   sorry
 
 /-- **C3 (Theorem 3 — Uniform Two-Sided Iterated-Logarithm Runtime Law in 1D
-Gaussian AGRS, Average-Case RCC Runtime Divergence, Ratio Classification, and
-Small-KL Lower Barrier).** -/
+Gaussian AGRS, Average-Case RCC Runtime Bounds, Ratio Classification, and
+Small-KL Lower Barrier).**
+Part 3 includes the divergence of the prior-averaged runtime as `I[X; μ] → ∞`, uniformly in the
+scales and the bound families. Part 4 ends with the asymptotics of `D_KL[Q₀ ‖ P]` and `S_2^0` as
+`t ↑ 1`. -/
 theorem theorem_3_iterated_log_law :
     (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ →
       (logStar (1 / noiseRatio σ ρ) : ℤ) - 2 ≤ (crossoverIndex σ ρ : ℤ) ∧
@@ -492,7 +529,7 @@ theorem theorem_3_iterated_log_law :
         expectedRuntime 1 σ ρ μ B ∧
       expectedRuntime 1 σ ρ μ B <
         (logStar (1 / noiseRatio σ ρ) : ℝ) + normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) + 7) ∧
-    (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ),
+    ((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ),
       IsBorelFamily 1 B → (∀ μ, IsCoveringEqualMass 1 σ ρ μ (B μ)) →
       MeasureTheory.Integrable
         (fun μ => expectedRuntime 1 σ ρ μ (B μ)) (priorMeasure 1 σ) ∧
@@ -500,6 +537,11 @@ theorem theorem_3_iterated_log_law :
         ∫ μ, expectedRuntime 1 σ ρ μ (B μ) ∂(priorMeasure 1 σ) ∧
       ∫ μ, expectedRuntime 1 σ ρ μ (B μ) ∂(priorMeasure 1 σ) <
         (logStar (Real.exp (mutualInfo 1 σ ρ)) : ℝ) + 8) ∧
+      (∀ M : ℝ, ∃ I₀ : ℝ, ∀ (σ ρ : ℝ), 0 < σ → 0 < ρ →
+        ∀ B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ),
+          IsBorelFamily 1 B → (∀ μ, IsCoveringEqualMass 1 σ ρ μ (B μ)) →
+          I₀ ≤ mutualInfo 1 σ ρ →
+          M < ∫ μ, expectedRuntime 1 σ ρ μ (B μ) ∂(priorMeasure 1 σ))) ∧
     ((∀ (σ ρ : ℕ → ℝ) (μ : ℕ → Fin 1 → ℝ) (B : ℕ → ℕ → Set (Fin 1 → ℝ)),
         (∀ n, 0 < σ n ∧ 0 < ρ n ∧ IsCoveringEqualMass 1 (σ n) (ρ n) (μ n) (B n)) →
         Filter.Tendsto (fun n => klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop Filter.atTop →
@@ -534,12 +576,23 @@ theorem theorem_3_iterated_log_law :
             Real.sqrt (2 / (Real.pi * Real.exp 1))| < ε) ∧
       (∀ C : ℝ, ∃ σ ρ : ℝ, 0 < σ ∧ 0 < ρ ∧ ∀ B : ℕ → Set (Fin 1 → ℝ),
         IsCoveringEqualMass 1 σ ρ 0 B →
-        1 + C * klGauss 1 σ ρ 0 < expectedRuntime 1 σ ρ 0 B)) := by
+        1 + C * klGauss 1 σ ρ 0 < expectedRuntime 1 σ ρ 0 B) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
+        ∀ σ ρ : ℝ, 0 < σ → 0 < ρ → 1 - δ < noiseRatio σ ρ →
+          |klGauss 1 σ ρ 0 / ((1 / 4) * (1 - noiseRatio σ ρ ^ 2) ^ 2) - 1| < ε ∧
+          |klGauss 1 σ ρ 0 / (1 - noiseRatio σ ρ) ^ 2 - 1| < ε ∧
+          |agrsSurvival 1 σ ρ 0 2 / (1 - noiseRatio σ ρ) -
+            Real.sqrt (2 / (Real.pi * Real.exp 1))| < ε)) := by
   sorry
 
-/-- **C4 (Theorem 4 — Uniform Concentration Around `J(t)`, Uniformly Bounded
-Marginal Index Entropy `sup H[K] < 4.3` Nats, Exact Four-Term Excess
-Decomposition in All Dimensions `d ≥ 1`, and Sharpened Ideal Bound-Mass Cost).** -/
+/-- **C4 (Theorem 4 — Concentration Around `J(t)`, Uniform After Averaging Over
+the Prior, Uniformly Bounded
+1D Marginal Index Entropy `sup H[K] < 4.3` Nats, Exact Four-Term Excess
+Decomposition in All Dimensions `d ≥ 1`, and Sharpened Ideal Bound-Mass Cost).**
+Part 3 ends with the facts on the Gaussian channel that its quantities rest on: `r_μ = dQ_μ/dP` with
+maximum `r_μ^* > 1`, the closed form of `D_KL[Q_μ ‖ P]`, the marginal law `X ~ P`, the prior mean
+`I_d` of `D_KL[Q_μ ‖ P]`, and the convergence of the integrals and sums that define
+`D_KL[Q_{μ, k} ‖ Q_μ]` and `I(K; μ)`. -/
 theorem theorem_4_entropy_and_excess_decomposition :
     ((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
         IsCoveringEqualMass 1 σ ρ μ B →
@@ -624,7 +677,35 @@ theorem theorem_4_entropy_and_excess_decomposition :
           mutualInfoKMu d σ ρ B +
             (∫ μ, condMutualInfoXK d σ ρ μ (B μ) ∂(priorMeasure d σ)) +
             (∫ μ, expectedNegLogSurv d σ ρ μ (B μ) ∂(priorMeasure d σ)) +
-            (∫ μ, expectedNegLogBeta d σ ρ μ (B μ) ∂(priorMeasure d σ)))) ∧
+            (∫ μ, expectedNegLogBeta d σ ρ μ (B μ) ∂(priorMeasure d σ))) ∧
+      ((∀ μ : Fin d → ℝ,
+          targetMeasure d μ ρ = (proposalMeasure d σ ρ).withDensity
+            (fun x => ENNReal.ofReal (densityRatio σ ρ μ x)) ∧
+          MeasureTheory.Integrable
+            (fun x => Real.log (densityRatio σ ρ μ x)) (targetMeasure d μ ρ) ∧
+          klGauss d σ ρ μ = mutualInfo d σ ρ +
+            (normSq μ - (d : ℝ) * σ ^ 2) / (2 * (σ ^ 2 + ρ ^ 2)) ∧
+          1 < densityPeak d σ ρ μ ∧
+          IsGreatest (Set.range (densityRatio σ ρ μ)) (densityPeak d σ ρ μ)) ∧
+        (∀ A : Set (Fin d → ℝ), MeasurableSet A →
+          ∫⁻ μ, targetMeasure d μ ρ A ∂(priorMeasure d σ) = proposalMeasure d σ ρ A) ∧
+        MeasureTheory.Integrable (fun μ => klGauss d σ ρ μ) (priorMeasure d σ) ∧
+        ∫ μ, klGauss d σ ρ μ ∂(priorMeasure d σ) = mutualInfo d σ ρ ∧
+        (∀ (μ₀ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)), IsCoveringEqualMass d σ ρ μ₀ B →
+          ∀ j : ℕ,
+            (condOutputLaw d σ ρ μ₀ B (j + 1)).AbsolutelyContinuous (targetMeasure d μ₀ ρ) ∧
+            MeasureTheory.Integrable
+              (fun x => Real.log (((condOutputLaw d σ ρ μ₀ B (j + 1)).rnDeriv
+                (targetMeasure d μ₀ ρ) x).toReal))
+              (condOutputLaw d σ ρ μ₀ B (j + 1))) ∧
+        (∀ B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ),
+          IsBorelFamily d B → (∀ μ, IsCoveringEqualMass d σ ρ μ (B μ)) →
+          (∀ j : ℕ, MeasureTheory.Integrable
+            (fun μ => pmfK d σ ρ μ (B μ) (j + 1)) (priorMeasure d σ)) ∧
+          ∀ᵐ μ ∂(priorMeasure d σ), Summable (fun j : ℕ =>
+            let p := pmfK d σ ρ μ (B μ) (j + 1)
+            let q := margPmfK d σ ρ B (j + 1)
+            if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q))))) ∧
     ((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
         IsCoveringEqualMass 1 σ ρ μ B →
         klGauss 1 σ ρ μ - 22 / 10 < expectedNegLogMass 1 σ ρ μ B ∧
@@ -641,9 +722,21 @@ theorem theorem_4_entropy_and_excess_decomposition :
           mutualInfo 1 σ ρ + 98 / 10)) := by
   sorry
 
-/-- **L5 (Lemma 5 — Spherical MGF Differential Equation and Riccati Concavity).** -/
+/-- **L5 (Lemma 5 — Spherical MGF Differential Equation and Riccati Concavity).**
+For `d ≥ 1`, `M_d(z) = E[e^{zT}]` for every real `z`, where `T` is the first coordinate of a point of
+the unit sphere of `ℝ^d` drawn from the normalized surface measure; the mean is the average `⨍` for
+the surface measure `volume.toSphere`, and `e^{zT}` is integrable. Then the differential equation of
+`M_d` for `z > 0`, the ratio `w` with its values at `0` and its Riccati equation for `x ≥ 0`, and the
+signs of `w`, `w'` and `w''` for `x > 0`. -/
 theorem lemma_5_spherical_mgf_riccati
     (d : ℕ) (hd : 1 ≤ d) :
+    (∀ z : ℝ,
+      MeasureTheory.Integrable
+          (fun s : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 => Real.exp (z * s.1 ⟨0, hd⟩))
+          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).toSphere ∧
+        sphMGF d z =
+          ⨍ s : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1, Real.exp (z * s.1 ⟨0, hd⟩)
+            ∂(MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).toSphere) ∧
     (∀ z : ℝ, 0 < z →
       deriv (deriv (sphMGF d)) z + ((d : ℝ) - 1) / z * deriv (sphMGF d) z = sphMGF d z) ∧
     (sphW d 0 = 0 ∧

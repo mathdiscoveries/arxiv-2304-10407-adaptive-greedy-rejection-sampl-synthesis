@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Gaussian AGRS: Correctness, log* Law & Entropy"
-  description: "Unconditional pure-kernel Lean 4 formalization proving 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian Adaptive Greedy Rejection Sampling (AGRS) across all dimensions d >= 1, addressing the two Sections IV-V questions of Flamich and Theis (arXiv:2304.10407v1, IEEE ISIT 2023). C1 and L5-L6 prove smooth spherical MGF Riccati concavity, exact radius flow, rearrangement transfer convexity, strict radial monotonicity, nested equal-mass spherical bounds in R^d, existence of continuous covering equal-mass 1D shifted-CDF bounds (midpoint witness in library proof), and exact sampling. C2 proves contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds (uniform multiplicative KL bounds on {D_KL >= D_0} and at fixed (sigma, rho)), and sharp slope 1/gamma_d. C3 and L7-L8 prove the uniform 1D iterated-log runtime law and the small-KL obstruction ruling out a uniform 1 + C D_KL bound. C4 proves uniform L^1 concentration, sup H[K] < 4.3 nats, three-term fixed-mean and four-term Gaussian-prior excess decompositions, and 1D cost bounds. https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
+  description: "Unconditional pure-kernel Lean 4 formalization proving 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian Adaptive Greedy Rejection Sampling (AGRS) across all dimensions d >= 1, addressing the two Sections IV-V questions of Flamich and Theis (arXiv:2304.10407v1, IEEE ISIT 2023). C1 and L5-L6 prove smooth spherical MGF Riccati concavity, exact radius flow, rearrangement transfer convexity (||mu_1|| < ||mu_2||), strict radial monotonicity, nested equal-mass spherical bounds in R^d, existence of continuous covering equal-mass 1D shifted-CDF bounds (midpoint witness in library proof), and exact sampling. C2 proves contraction rate gamma_d = (d/2) ln(1 + 2/d), global affine runtime bounds (in dimension one, multiplicative KL bounds uniform on {D_KL >= D_0} for each fixed D_0 > 0, and bounds at each fixed positive pair (sigma, rho)), and sharp slope 1/gamma_d. C3 and L7-L8 prove the uniform 1D iterated-log runtime law and the small-KL obstruction ruling out a uniform 1 + C D_KL bound. C4 proves 1D uniform prior-averaged L^1 concentration, 1D Gaussian-prior sup H[K] < 4.3 nats, three-term fixed-mean and four-term Gaussian-prior excess decompositions, and 1D cost bounds. https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25517408"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing all 8 unconditional compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian AGRS addressing the Sections IV-V coverage and runtime questions of arXiv:2304.10407v1 (existence of continuous covering 1D shifted-CDF bounds in C1(4), global affine and cutoff-uniform multiplicative KL bounds in C2(2), and small-KL obstruction to 1 + C D_KL in C3(4)), together with multivariate runtime scaling, 1D iterated-logarithm law, bounded marginal index entropy, and fixed-mean three-term / Gaussian-prior four-term excess decompositions. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis."
+    note: "Companion research destination formalizing all 8 unconditional compared declarations (C1-C4 main theorems and L5-L8 core lemmas) for exact-mass Gaussian AGRS addressing the Sections IV-V coverage and runtime questions of arXiv:2304.10407v1 (existence of continuous covering 1D shifted-CDF bounds in C1(4), global affine and, in dimension one, cutoff-uniform multiplicative KL bounds in C2(2), and small-KL obstruction to 1 + C D_KL in C3(4)), together with multivariate runtime scaling, 1D iterated-logarithm law, uniformly bounded 1D marginal index entropy, and fixed-mean three-term / Gaussian-prior four-term excess decompositions in every dimension d >= 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2304-10407-adaptive-greedy-rejection-sampl-synthesis."
   - title: "Adaptive Greedy Rejection Sampling"
     authors:
       - "Gergely Flamich"
@@ -33,7 +33,7 @@ sources:
     location: "arXiv:2304.10407v1 (2023), IEEE International Symposium on Information Theory (ISIT 2023), Sections IV-V"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "Primary open-access source introducing Adaptive Greedy Rejection Sampling (Algorithm 1), proposing the 1D shifted-CDF Gaussian AGRS variant, and posing two open questions in Sections IV-V on (i) coverage/correctness of shifted-CDF bounds and (ii) O(D_KL[Q || P]) runtime. This exact-mass Gaussian specialization adapts Algorithm 1 and proves existence of continuous covering 1D shifted-CDF bounds (C1(4), midpoint witness in the library proof), exact sampling (C1(5)), global affine and cutoff-uniform multiplicative KL bounds (C2(2)), and the small-KL obstruction ruling out a uniform 1 + C D_KL bound (C3(4))."
+    note: "Primary open-access source introducing Adaptive Greedy Rejection Sampling (Algorithm 1), proposing the 1D shifted-CDF Gaussian AGRS variant, and posing two open questions in Sections IV-V on (i) coverage/correctness of shifted-CDF bounds and (ii) O(D_KL[Q || P]) runtime. This exact-mass Gaussian specialization adapts Algorithm 1 and proves existence of continuous covering 1D shifted-CDF bounds (C1(4), midpoint witness in the library proof), exact sampling (C1(5)), global affine and, in dimension one, cutoff-uniform multiplicative KL bounds (C2(2)), and the small-KL obstruction ruling out a uniform 1 + C D_KL bound (C3(4))."
   - title: "Communication Requirements for Generating Correlated Random Variables"
     authors:
       - "P. Cuff"
@@ -283,9 +283,9 @@ sources:
     id: "arXiv:2607.05538"
     type: paper
     location: "https://arxiv.org/abs/2607.05538"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "The canonical product for modified Bessel functions gives a second explanation of the spherical concavity calculation."
+    note: "Part 3 of L5 (lemma_5_spherical_mgf_riccati: w > 0, w' > 0 and w'' < 0 on (0, infinity), for every d >= 1) independently proves, for d >= 3, a consequence of Proposition 3.1 of this paper. For nu > -1, W_nu(z) = z I_nu(z)/I_{nu+1}(z) and the positive zeros j_{nu+1,n} of J_{nu+1}, that proposition obtains from the canonical product for modified Bessel functions the partial fraction W_nu(sqrt(s)) = 2(nu + 1) + 2 sum_n s/(s + j_{nu+1,n}^2) for s > 0, a Bernstein function of s; with nu = d/2 - 2 the left side equals d - 2 + w(s). The Lean proof uses the Riccati equation for w instead, and also covers d = 1 and d = 2, which lie outside the range nu > -1. The link between w and the Bessel functions is not formalized."
   - title: "Data Compression with Relative Entropy Coding"
     authors:
       - "Gergely Flamich"
@@ -363,7 +363,15 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero sorry in Solution.lean and the GaussianAGRS library, zero native_decide; Challenge.lean intentionally holds 8 Palomar Comparator sorry placeholders). Coverage by this package's Palomar comparison: all 8 compared declarations (C1-C4 main theorems and L5-L8 core lemmas) in Challenge.lean are proved in Solution.lean and backed by GaussianAGRS/*.lean and GaussianAGRS/Verify.lean across all explicitly listed #print axioms queries, with zero external hypotheses. GaussianAGRS/Verify.lean lists the axioms of 341 declarations; 139 theorems in GaussianAGRS/Sanity.lean are tests outside that list."
+  scope: >-
+    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
+    sorry in Solution.lean and the GaussianAGRS library, zero native_decide;
+    Challenge.lean intentionally holds 8 Palomar Comparator sorry placeholders).
+    Coverage by this package's Palomar comparison: all 8 compared declarations
+    (C1-C4 main theorems and L5-L8 core lemmas) in Challenge.lean are proved in
+    Solution.lean and backed by GaussianAGRS/*.lean and GaussianAGRS/Verify.lean
+    across all explicitly listed #print axioms queries, with zero external
+    hypotheses.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -414,19 +422,19 @@ alignment:
   namespace: "GaussianAGRS"
   theorems:
     - name: "theorem_1_rearrangement_and_correctness"
-      informal: "For every d >= 1 and sigma, rho > 0: strict convexity of the d-dimensional rearrangement transfer map; strict radial monotonicity of superlevel measures; explicit nested Borel-measurable equal-mass spherical bounds in R^d and 1D shifted-CDF bounds; and almost-sure termination with exact survival probabilities and target law Q_mu under any covering equal-mass Borel sequence."
+      informal: "For every d >= 1 and sigma, rho > 0: strict convexity of the d-dimensional rearrangement transfer map psi_{mu_2, mu_1} whenever ||mu_1|| < ||mu_2||; strict radial monotonicity of superlevel measures; explicit nested Borel-measurable equal-mass spherical bounds in R^d and 1D shifted-CDF bounds; and almost-sure termination with exact survival probabilities and target law Q_mu under any covering equal-mass Borel sequence. Also: the transfer map is the composition of one rearrangement with the inverse of the other, with values in (0, r_{mu_2}^*), and a covering translate of a centered set has shift 0."
     - name: "theorem_2_contraction_and_slope"
-      informal: "For every d >= 1 and sigma, rho > 0: centered ball characterization, strict geometric squared-radius contraction R_{k+1}^2 < (d/(d+2)) R_k^2, exponential mass bound with rate gamma_d = (d/2) ln(1 + 2/d) and positive rescaled limit C_*, global affine runtime upper bounds in R^d and R, and sharp large-shift slope lim E[K|mu]/D_KL = 1/gamma_d strictly decreasing from 2/ln 3 to 1."
+      informal: "For every d >= 1 and sigma, rho > 0: centered ball characterization, strict geometric squared-radius contraction R_{k+1}^2 < (d/(d+2)) R_k^2, exponential mass bound with rate gamma_d = (d/2) ln(1 + 2/d) and positive rescaled limit C_*, global affine runtime upper bounds in R^d and R with the integrability of K, and sharp large-shift slope lim E[K|mu]/D_KL = 1/gamma_d strictly decreasing from 2/ln 3 to 1."
     - name: "theorem_3_iterated_log_law"
-      informal: "In 1D exact-mass Gaussian AGRS: crossover index bounds log*(1/t) - 2 <= J(t) <= log*(1/t) + 1, explicit integrability and uniform two-sided pointwise runtime law around log*(1/t) + m^2/ln 3, explicit prior-average integrability and average-case RCC runtime bounds around log*(exp(I)), complete asymptotic runtime-to-KL ratio classification as D_KL -> infinity, and small-KL lower barrier ruling out uniform 1 + C D_KL bounds."
+      informal: "In 1D exact-mass Gaussian AGRS: crossover index bounds log*(1/t) - 2 <= J(t) <= log*(1/t) + 1, explicit integrability and uniform two-sided pointwise runtime law around log*(1/t) + m^2/ln 3, explicit prior-average integrability and average-case RCC runtime bounds around log*(exp(I)), divergence of this average as I -> infinity, complete asymptotic runtime-to-KL ratio classification as D_KL -> infinity, and small-KL lower barrier ruling out uniform 1 + C D_KL bounds, with D_KL ~ (1 - t)^2 and S_2 ~ sqrt(2/(pi e)) (1 - t) at mu = 0 as t -> 1."
     - name: "theorem_4_entropy_and_excess_decomposition"
-      informal: "Explicit inner/outer integrability and uniform 1D L^1 concentration of K around J(t), uniform marginal Shannon entropy bound sup_{sigma, rho > 0} H[K] < 4.3 nats, exact three-term fixed-mean excess decomposition (subtracting pointwise KL divergence D_KL[Q_mu || P]) and exact four-term Gaussian-prior excess decomposition (subtracting channel mutual information I[X; mu] and adding I(K; mu)) in every dimension d >= 1 with explicit summability and integrability, and sharpened 1D ideal bound-mass cost bounds yielding I < H[K] + E[-ln P(B_K)] < I + 9.8."
+      informal: "Explicit inner/outer integrability and uniform prior-averaged 1D L^1 concentration of K around J(t), uniform 1D marginal Shannon entropy bound sup_{sigma, rho > 0} H[K] < 4.3 nats under the prior mu ~ N(0, sigma^2), exact three-term fixed-mean excess decomposition (subtracting pointwise KL divergence D_KL[Q_mu || P]) and exact four-term Gaussian-prior excess decomposition (subtracting channel mutual information I[X; mu] and adding I(K; mu)) in every dimension d >= 1 with explicit summability and integrability, the marginal law X ~ P and the closed form of D_KL[Q_mu || P], and sharpened 1D ideal bound-mass cost bounds yielding I < H[K] + E[-ln P(B_K)] < I + 9.8."
     - name: "lemma_5_spherical_mgf_riccati"
-      informal: "For every d >= 1: spherical MGF ODE M_d''(z) + ((d-1)/z) M_d'(z) = M_d(z) for z > 0; ratio w(x) = x f_2(x)/f_1(x) (with f_2/f_1 real-analytic on [0, infinity)) satisfying w(0) = 0, w(z^2) = z M_d'(z)/M_d(z), w'(0) = 1/d, w''(0) = -2/(d^2(d+2)), and Riccati ODE 2 x w'(x) = x - (d-2) w(x) - w(x)^2; and w > 0, w' > 0, w'' < 0 on (0, infinity)."
+      informal: "For every d >= 1: the spherical MGF M_d(z) = E[e^{zT}], with T the first coordinate of a uniform point on the unit sphere of R^d, equals its defining power series for every real z; its ODE M_d''(z) + ((d-1)/z) M_d'(z) = M_d(z) for z > 0; ratio w(x) = x f_2(x)/f_1(x) (with f_2/f_1 real-analytic on [0, infinity)) satisfying w(0) = 0, w(z^2) = z M_d'(z)/M_d(z), w'(0) = 1/d, w''(0) = -2/(d^2(d+2)), and Riccati ODE 2 x w'(x) = x - (d-2) w(x) - w(x)^2; and w > 0, w' > 0, w'' < 0 on (0, infinity)."
     - name: "lemma_6_radius_flow_and_concavity"
       informal: "For every d >= 1: R |-> u_d(a, R) is a strictly increasing real-analytic bijection (0, infinity) -> (0, 1) with C^infinity inverse R(a, u) obeying dR/da = M_d'(a R)/M_d(a R); and for 0 <= a_1 < a_2, the squared-radius transfer map Phi_{a_2, a_1} is real-analytic on (0, infinity) with Phi' > 1 and Phi'' < 0."
     - name: "lemma_7_post_crossover_mass_bounds"
-      informal: "For 1D Gaussian AGRS: strict monotonicity and quadratic lower bound G_t(y)^2 >= (y^2/3)(1 - (2/3) y^2) of the scaled step map G_t; scaled recursion y_{k+1} = G_t(y_k); crossover radius y_{J(t)} in (1/sqrt(2), 2]; and uniform post-crossover mass bounds (3/20) t 3^{-n/2} < w_{J(t)+n} < (8/5) t 3^{-n/2}."
+      informal: "For 1D Gaussian AGRS: for t in (0, 1), strict monotonicity on (0, infinity) of the scaled step map G_t and the quadratic lower bound G_t(y)^2 >= (y^2/3)(1 - (2/3) y^2) for 0 < y <= 1; scaled recursion y_{k+1} = G_t(y_k); crossover radius y_{J(t)} in (1/sqrt(2), 2]; and uniform post-crossover mass bounds (3/20) t 3^{-n/2} < w_{J(t)+n} < (8/5) t 3^{-n/2}."
     - name: "lemma_8_coupling_and_level_bounds"
       informal: "Exact joint-distribution coupling (K_tilde, X) =_d (K, X_K) under Q_mu x Unif([0, 1]) in every dimension d >= 1; universal 1D level bound L_k^mu < (33/10)/w_{k-1}; and scaled pre-/post-crossover level bounds t L_k^mu <= 6 * 3^{-(J-k)/2} for 1 <= k <= J and t L_k^mu <= 13 * 3^{(k-J)_+/2} for all k >= 1."
 

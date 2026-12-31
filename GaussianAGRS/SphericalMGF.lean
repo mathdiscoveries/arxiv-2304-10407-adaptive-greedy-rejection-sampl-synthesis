@@ -34,9 +34,9 @@ Proves:
    `M_d''(z) + ((d - 1)/z) M_d'(z) = M_d(z)`, and Lemma 1.1 (`w' > 0`, `w'' < 0` on `[0, ∞)`).
 2. Lemma 1.2: 1D real-analyticity (`ContDiffAt ℝ ⊤`) and 2D `C^∞` smoothness (`ContDiffAt ℝ ∞`)
    of `stdBallMass` and `stdBallRadius`, exact radius flow `∂R/∂a = M_d'(a R) / M_d(a R)`, and
-   strict concavity `Φ'_{a₂, a₁} > 1`, `Φ''_{a₂, a₁} < 0`.
-3. Theorem 1(1): `transferMap d σ ρ μ₂ μ₁` is `ContDiffOn ℝ ⊤` (real-analytic), strictly
-   increasing, and strictly convex with strictly positive second derivative on `(0, r_{μ₁}^*)`.
+   strict concavity `Φ'_{a₂, a₁} > 1`, `Φ''_{a₂, a₁} < 0` for `0 ≤ a₁ < a₂`.
+3. Theorem 1(1): for `‖μ₁‖ < ‖μ₂‖`, `transferMap d σ ρ μ₂ μ₁` is `ContDiffOn ℝ ⊤`
+   (real-analytic), strictly increasing, and strictly convex with strictly positive second derivative on `(0, r_{μ₁}^*)`.
 -/
 
 @[expose] public section
@@ -1849,7 +1849,8 @@ theorem theorem_1_part1 {d : ℕ} (hd : 1 ≤ d) {σ ρ : ℝ} (hσ : 0 < σ) (h
     strictConvexOn_of_deriv2_pos' (convex_Ioo 0 r₁) hcd.continuousOn hderiv2_pos
   exact ⟨hcd, hmono, hconv, hderiv2_pos⟩
 
-/-- **L5 (Lemma 5):** Complete assembly of the spherical MGF ODE and Riccati concavity. -/
+/-- **L5 (Lemma 5):** Complete assembly of the spherical MGF ODE and Riccati concavity. The formula
+`M_d(z) = E[e^{zT}]` in L5 is `sphMGF_eq_average_sphere`. -/
 theorem lemma_5_spherical_mgf_riccati_proved
     (d : ℕ) (hd : 1 ≤ d) :
     (∀ z : ℝ, 0 < z →

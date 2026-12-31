@@ -3,14 +3,24 @@ GaussianAGRS.theorem_1_rearrangement_and_correctness : ∀ (d : ℕ),
     ∀ (σ ρ : ℝ),
       0 < σ →
         0 < ρ →
-          (∀ (μ₁ μ₂ : Fin d → ℝ),
-              GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ →
-                ContDiffOn ℝ ⊤ (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧
-                  StrictMonoOn (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧
-                    StrictConvexOn ℝ (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁))
-                        (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) ∧
-                      ∀ x ∈ Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁),
-                        0 < deriv (deriv (GaussianAGRS.transferMap d σ ρ μ₂ μ₁)) x) ∧
+          ((∀ (μ₁ μ₂ : Fin d → ℝ),
+                GaussianAGRS.normSq μ₁ < GaussianAGRS.normSq μ₂ →
+                  ContDiffOn ℝ ⊤ (GaussianAGRS.transferMap d σ ρ μ₂ μ₁)
+                      (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧
+                    StrictMonoOn (GaussianAGRS.transferMap d σ ρ μ₂ μ₁)
+                        (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧
+                      StrictConvexOn ℝ (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁))
+                          (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) ∧
+                        ∀ x ∈ Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁),
+                          0 < deriv (deriv (GaussianAGRS.transferMap d σ ρ μ₂ μ₁)) x) ∧
+              ∀ (μ₁ μ₂ : Fin d → ℝ),
+                Set.BijOn (GaussianAGRS.rearrangement d σ ρ μ₁) (Set.Ioo 0 1)
+                    (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁)) ∧
+                  Set.MapsTo (GaussianAGRS.transferMap d σ ρ μ₂ μ₁) (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₁))
+                      (Set.Ioo 0 (GaussianAGRS.densityPeak d σ ρ μ₂)) ∧
+                    ∀ u ∈ Set.Ioo 0 1,
+                      GaussianAGRS.transferMap d σ ρ μ₂ μ₁ (GaussianAGRS.rearrangement d σ ρ μ₁ u) =
+                        GaussianAGRS.rearrangement d σ ρ μ₂ u) ∧
             ((∀ (k : ℕ),
                   GaussianAGRS.refLevel d σ ρ k < GaussianAGRS.refLevel d σ ρ (k + 1) ∧
                     GaussianAGRS.refLevel d σ ρ (k + 1) < GaussianAGRS.densityPeak d σ ρ 0 ∧
@@ -59,32 +69,43 @@ GaussianAGRS.theorem_1_rearrangement_and_correctness : ∀ (d : ℕ),
                                     1 ≤ j →
                                       GaussianAGRS.superlevelSet d σ ρ μ (GaussianAGRS.agrsLevel d σ ρ μ j) ⊂
                                         Bball μ (j + 1))) ∧
-                (∃ c Bcdf,
-                    GaussianAGRS.IsBorelFamily 1 Bcdf ∧
-                      (∀ (j : ℕ), Continuous fun μ => c μ (j + 1)) ∧
-                        ∀ (μ : Fin 1 → ℝ),
-                          c μ 1 = 0 ∧
-                            (∀ (j : ℕ), c 0 (j + 1) = 0) ∧
-                              (∀ (j : ℕ),
-                                  1 ≤ j →
-                                    ∀ y ∈ GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j),
-                                      c μ (j + 1) + GaussianAGRS.proposalCDF1D σ ρ (y 0) ∈ Set.Ioo 0 1) ∧
+                ((∃ c Bcdf,
+                      GaussianAGRS.IsBorelFamily 1 Bcdf ∧
+                        (∀ (j : ℕ), Continuous fun μ => c μ (j + 1)) ∧
+                          ∀ (μ : Fin 1 → ℝ),
+                            c μ 1 = 0 ∧
+                              (∀ (j : ℕ), c 0 (j + 1) = 0) ∧
                                 (∀ (j : ℕ),
-                                    Bcdf μ (j + 1) =
-                                      GaussianAGRS.shiftedCDFSet σ ρ (c μ (j + 1))
-                                        (GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j))) ∧
-                                  GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (Bcdf μ) ∧
-                                    ∀ (j : ℕ), Bcdf μ (j + 2) ⊆ Bcdf μ (j + 1)) ∧
+                                    1 ≤ j →
+                                      ∀ y ∈ GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j),
+                                        c μ (j + 1) + GaussianAGRS.proposalCDF1D σ ρ (y 0) ∈ Set.Ioo 0 1) ∧
+                                  (∀ (j : ℕ),
+                                      Bcdf μ (j + 1) =
+                                        GaussianAGRS.shiftedCDFSet σ ρ (c μ (j + 1))
+                                          (GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j))) ∧
+                                    GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (Bcdf μ) ∧
+                                      ∀ (j : ℕ), Bcdf μ (j + 2) ⊆ Bcdf μ (j + 1)) ∧
+                    ∀ (j : ℕ) (c : ℝ),
+                      GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j) ⊆
+                          GaussianAGRS.shiftedCDFSet σ ρ c
+                            (GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j)) →
+                        c = 0 ∧
+                          GaussianAGRS.shiftedCDFSet σ ρ c
+                              (GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j)) =
+                            GaussianAGRS.superlevelSet 1 σ ρ 0 (GaussianAGRS.refLevel 1 σ ρ j)) ∧
                   ∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
                     GaussianAGRS.IsCoveringEqualMass d σ ρ μ B →
                       (GaussianAGRS.agrsLaw d σ ρ B) {ω | GaussianAGRS.stopTime d σ ρ μ B ω < ⊤} = 1 ∧
                         (∀ (j : ℕ),
                             ((GaussianAGRS.agrsLaw d σ ρ B) {ω | ↑(j + 1) ≤ GaussianAGRS.stopTime d σ ρ μ B ω}).toReal =
                               GaussianAGRS.agrsSurvival d σ ρ μ (j + 1)) ∧
-                          ∀ (A : Set (Fin d → ℝ)),
-                            MeasurableSet A →
-                              (GaussianAGRS.agrsLaw d σ ρ B) {ω | GaussianAGRS.outputX d σ ρ μ B ω ∈ A} =
-                                (GaussianAGRS.targetMeasure d μ ρ) A
+                          (∀ (A : Set (Fin d → ℝ)),
+                              MeasurableSet A →
+                                (GaussianAGRS.agrsLaw d σ ρ B) {ω | GaussianAGRS.outputX d σ ρ μ B ω ∈ A} =
+                                  (GaussianAGRS.targetMeasure d μ ρ) A) ∧
+                            ∀ (j : ℕ),
+                              GaussianAGRS.algoLevel d σ ρ μ B j = GaussianAGRS.agrsLevel d σ ρ μ j ∧
+                                GaussianAGRS.algoSurvival d σ ρ μ B (j + 1) = GaussianAGRS.agrsSurvival d σ ρ μ (j + 1)
 GaussianAGRS.theorem_2_contraction_and_slope : ∀ (d : ℕ),
   1 ≤ d →
     ∀ (σ ρ : ℝ),
@@ -121,13 +142,18 @@ GaussianAGRS.theorem_2_contraction_and_slope : ∀ (d : ℕ),
                                     Filter.atTop (nhds Cstar)) ∧
             ((∀ (μ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
                   GaussianAGRS.IsCoveringEqualMass d σ ρ μ B →
-                    GaussianAGRS.expectedRuntime d σ ρ μ B ≤
-                      1 / GaussianAGRS.gammaRate d * GaussianAGRS.klGauss d σ ρ μ + 3 +
-                        (1 + Real.exp (-1) + max (Real.log (GaussianAGRS.ballConst d)) 0) / GaussianAGRS.gammaRate d) ∧
+                    MeasureTheory.Integrable (fun ω => ↑(GaussianAGRS.stopTime d σ ρ μ B ω).toNat)
+                        (GaussianAGRS.agrsLaw d σ ρ B) ∧
+                      GaussianAGRS.expectedRuntime d σ ρ μ B ≤
+                        1 / GaussianAGRS.gammaRate d * GaussianAGRS.klGauss d σ ρ μ + 3 +
+                          (1 + Real.exp (-1) + max (Real.log (GaussianAGRS.ballConst d)) 0) /
+                            GaussianAGRS.gammaRate d) ∧
                 (∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
                     GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B →
-                      GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤
-                        2 / Real.log 3 * GaussianAGRS.klGauss 1 σ ρ μ + 3 + 2 * (1 + Real.exp (-1)) / Real.log 3) ∧
+                      MeasureTheory.Integrable (fun ω => ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat)
+                          (GaussianAGRS.agrsLaw 1 σ ρ B) ∧
+                        GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤
+                          2 / Real.log 3 * GaussianAGRS.klGauss 1 σ ρ μ + 3 + 2 * (1 + Real.exp (-1)) / Real.log 3) ∧
                   (∀ (D₀ : ℝ),
                       0 < D₀ →
                         ∃ C,
@@ -138,12 +164,17 @@ GaussianAGRS.theorem_2_contraction_and_slope : ∀ (d : ℕ),
                                   ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
                                     GaussianAGRS.IsCoveringEqualMass 1 σ' ρ' μ B →
                                       D₀ ≤ GaussianAGRS.klGauss 1 σ' ρ' μ →
-                                        GaussianAGRS.expectedRuntime 1 σ' ρ' μ B ≤ C * GaussianAGRS.klGauss 1 σ' ρ' μ) ∧
+                                        MeasureTheory.Integrable (fun ω => ↑(GaussianAGRS.stopTime 1 σ' ρ' μ B ω).toNat)
+                                            (GaussianAGRS.agrsLaw 1 σ' ρ' B) ∧
+                                          GaussianAGRS.expectedRuntime 1 σ' ρ' μ B ≤
+                                            C * GaussianAGRS.klGauss 1 σ' ρ' μ) ∧
                     ∃ C,
                       0 < C ∧
                         ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
                           GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ B →
-                            GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤ C * GaussianAGRS.klGauss 1 σ ρ μ) ∧
+                            MeasureTheory.Integrable (fun ω => ↑(GaussianAGRS.stopTime 1 σ ρ μ B ω).toNat)
+                                (GaussianAGRS.agrsLaw 1 σ ρ B) ∧
+                              GaussianAGRS.expectedRuntime 1 σ ρ μ B ≤ C * GaussianAGRS.klGauss 1 σ ρ μ) ∧
               (∀ (ε : ℝ),
                   0 < ε →
                     ∃ M,
@@ -176,18 +207,30 @@ GaussianAGRS.theorem_3_iterated_log_law : (∀ (σ ρ : ℝ),
                     ↑(GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio σ ρ)) +
                         GaussianAGRS.normSq μ / ((σ ^ 2 + ρ ^ 2) * Real.log 3) +
                       7) ∧
-    (∀ (σ ρ : ℝ),
-        0 < σ →
-          0 < ρ →
-            ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
-              GaussianAGRS.IsBorelFamily 1 B →
-                (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) →
-                  MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ))
-                      (GaussianAGRS.priorMeasure 1 σ) ∧
-                    ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) - 16 <
-                        ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧
-                      ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ <
-                        ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) + 8) ∧
+    ((∀ (σ ρ : ℝ),
+          0 < σ →
+            0 < ρ →
+              ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+                GaussianAGRS.IsBorelFamily 1 B →
+                  (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) →
+                    MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ))
+                        (GaussianAGRS.priorMeasure 1 σ) ∧
+                      ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) - 16 <
+                          ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ ∧
+                        ∫ (μ : Fin 1 → ℝ), GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ <
+                          ↑(GaussianAGRS.logStar (Real.exp (GaussianAGRS.mutualInfo 1 σ ρ))) + 8) ∧
+        ∀ (M : ℝ),
+          ∃ I₀,
+            ∀ (σ ρ : ℝ),
+              0 < σ →
+                0 < ρ →
+                  ∀ (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)),
+                    GaussianAGRS.IsBorelFamily 1 B →
+                      (∀ (μ : Fin 1 → ℝ), GaussianAGRS.IsCoveringEqualMass 1 σ ρ μ (B μ)) →
+                        I₀ ≤ GaussianAGRS.mutualInfo 1 σ ρ →
+                          M <
+                            ∫ (μ : Fin 1 → ℝ),
+                              GaussianAGRS.expectedRuntime 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ) ∧
       (∀ (σ ρ : ℕ → ℝ) (μ : ℕ → Fin 1 → ℝ) (B : ℕ → ℕ → Set (Fin 1 → ℝ)),
           (∀ (n : ℕ), 0 < σ n ∧ 0 < ρ n ∧ GaussianAGRS.IsCoveringEqualMass 1 (σ n) (ρ n) (μ n) (B n)) →
             Filter.Tendsto (fun n => GaussianAGRS.klGauss 1 (σ n) (ρ n) (μ n)) Filter.atTop Filter.atTop →
@@ -236,13 +279,27 @@ GaussianAGRS.theorem_3_iterated_log_law : (∀ (σ ρ : ℝ),
                                       (GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / GaussianAGRS.klGauss 1 σ ρ 0) -
                                     √(2 / (Real.pi * Real.exp 1))| <
                                 ε) ∧
-            ∀ (C : ℝ),
-              ∃ σ ρ,
-                0 < σ ∧
-                  0 < ρ ∧
-                    ∀ (B : ℕ → Set (Fin 1 → ℝ)),
-                      GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B →
-                        1 + C * GaussianAGRS.klGauss 1 σ ρ 0 < GaussianAGRS.expectedRuntime 1 σ ρ 0 B
+            (∀ (C : ℝ),
+                ∃ σ ρ,
+                  0 < σ ∧
+                    0 < ρ ∧
+                      ∀ (B : ℕ → Set (Fin 1 → ℝ)),
+                        GaussianAGRS.IsCoveringEqualMass 1 σ ρ 0 B →
+                          1 + C * GaussianAGRS.klGauss 1 σ ρ 0 < GaussianAGRS.expectedRuntime 1 σ ρ 0 B) ∧
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ δ,
+                    0 < δ ∧
+                      ∀ (σ ρ : ℝ),
+                        0 < σ →
+                          0 < ρ →
+                            1 - δ < GaussianAGRS.noiseRatio σ ρ →
+                              |GaussianAGRS.klGauss 1 σ ρ 0 / (1 / 4 * (1 - GaussianAGRS.noiseRatio σ ρ ^ 2) ^ 2) - 1| <
+                                  ε ∧
+                                |GaussianAGRS.klGauss 1 σ ρ 0 / (1 - GaussianAGRS.noiseRatio σ ρ) ^ 2 - 1| < ε ∧
+                                  |GaussianAGRS.agrsSurvival 1 σ ρ 0 2 / (1 - GaussianAGRS.noiseRatio σ ρ) -
+                                        √(2 / (Real.pi * Real.exp 1))| <
+                                    ε
 GaussianAGRS.theorem_4_entropy_and_excess_decomposition : ((∀ (σ ρ : ℝ),
       0 < σ →
         0 < ρ →
@@ -350,54 +407,97 @@ GaussianAGRS.theorem_4_entropy_and_excess_decomposition : ((∀ (σ ρ : ℝ),
                                             GaussianAGRS.condMutualInfoXK d σ ρ μ₀ B +
                                                 GaussianAGRS.expectedNegLogSurv d σ ρ μ₀ B +
                                               GaussianAGRS.expectedNegLogBeta d σ ρ μ₀ B) ∧
-                  ∀ (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)),
-                    GaussianAGRS.IsBorelFamily d B →
-                      (∀ (μ : Fin d → ℝ), GaussianAGRS.IsCoveringEqualMass d σ ρ μ (B μ)) →
-                        (Summable fun j =>
-                            have p := GaussianAGRS.margPmfK d σ ρ B (j + 1);
-                            if p ≤ 0 then 0 else -p * Real.log p) ∧
-                          MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogMass d σ ρ μ (B μ))
-                              (GaussianAGRS.priorMeasure d σ) ∧
-                            MeasureTheory.Integrable
-                                (fun μ =>
-                                  ∑' (j : ℕ),
-                                    have p := GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1);
-                                    have q := GaussianAGRS.margPmfK d σ ρ B (j + 1);
-                                    if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q))
+                  (∀ (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)),
+                      GaussianAGRS.IsBorelFamily d B →
+                        (∀ (μ : Fin d → ℝ), GaussianAGRS.IsCoveringEqualMass d σ ρ μ (B μ)) →
+                          (Summable fun j =>
+                              have p := GaussianAGRS.margPmfK d σ ρ B (j + 1);
+                              if p ≤ 0 then 0 else -p * Real.log p) ∧
+                            MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogMass d σ ρ μ (B μ))
                                 (GaussianAGRS.priorMeasure d σ) ∧
-                              MeasureTheory.Integrable (fun μ => GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ))
+                              MeasureTheory.Integrable
+                                  (fun μ =>
+                                    ∑' (j : ℕ),
+                                      have p := GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1);
+                                      have q := GaussianAGRS.margPmfK d σ ρ B (j + 1);
+                                      if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q))
                                   (GaussianAGRS.priorMeasure d σ) ∧
-                                MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ))
+                                MeasureTheory.Integrable (fun μ => GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ))
                                     (GaussianAGRS.priorMeasure d σ) ∧
-                                  MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ))
+                                  MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogSurv d σ ρ μ (B μ))
                                       (GaussianAGRS.priorMeasure d σ) ∧
-                                    0 ≤ GaussianAGRS.mutualInfoKMu d σ ρ B ∧
-                                      0 ≤
-                                          ∫ (μ : Fin d → ℝ),
-                                            GaussianAGRS.condMutualInfoXK d σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure d σ ∧
-                                        0 <
+                                    MeasureTheory.Integrable (fun μ => GaussianAGRS.expectedNegLogBeta d σ ρ μ (B μ))
+                                        (GaussianAGRS.priorMeasure d σ) ∧
+                                      0 ≤ GaussianAGRS.mutualInfoKMu d σ ρ B ∧
+                                        0 ≤
                                             ∫ (μ : Fin d → ℝ),
-                                              GaussianAGRS.expectedNegLogSurv d σ ρ μ
+                                              GaussianAGRS.condMutualInfoXK d σ ρ μ
                                                 (B μ) ∂GaussianAGRS.priorMeasure d σ ∧
                                           0 <
                                               ∫ (μ : Fin d → ℝ),
-                                                GaussianAGRS.expectedNegLogBeta d σ ρ μ
+                                                GaussianAGRS.expectedNegLogSurv d σ ρ μ
                                                   (B μ) ∂GaussianAGRS.priorMeasure d σ ∧
-                                            GaussianAGRS.margEntropyK d σ ρ B +
-                                                  ∫ (μ : Fin d → ℝ),
-                                                    GaussianAGRS.expectedNegLogMass d σ ρ μ
-                                                      (B μ) ∂GaussianAGRS.priorMeasure d σ -
-                                                GaussianAGRS.mutualInfo d σ ρ =
-                                              GaussianAGRS.mutualInfoKMu d σ ρ B +
-                                                    ∫ (μ : Fin d → ℝ),
-                                                      GaussianAGRS.condMutualInfoXK d σ ρ μ
-                                                        (B μ) ∂GaussianAGRS.priorMeasure d σ +
-                                                  ∫ (μ : Fin d → ℝ),
-                                                    GaussianAGRS.expectedNegLogSurv d σ ρ μ
-                                                      (B μ) ∂GaussianAGRS.priorMeasure d σ +
+                                            0 <
                                                 ∫ (μ : Fin d → ℝ),
                                                   GaussianAGRS.expectedNegLogBeta d σ ρ μ
-                                                    (B μ) ∂GaussianAGRS.priorMeasure d σ) ∧
+                                                    (B μ) ∂GaussianAGRS.priorMeasure d σ ∧
+                                              GaussianAGRS.margEntropyK d σ ρ B +
+                                                    ∫ (μ : Fin d → ℝ),
+                                                      GaussianAGRS.expectedNegLogMass d σ ρ μ
+                                                        (B μ) ∂GaussianAGRS.priorMeasure d σ -
+                                                  GaussianAGRS.mutualInfo d σ ρ =
+                                                GaussianAGRS.mutualInfoKMu d σ ρ B +
+                                                      ∫ (μ : Fin d → ℝ),
+                                                        GaussianAGRS.condMutualInfoXK d σ ρ μ
+                                                          (B μ) ∂GaussianAGRS.priorMeasure d σ +
+                                                    ∫ (μ : Fin d → ℝ),
+                                                      GaussianAGRS.expectedNegLogSurv d σ ρ μ
+                                                        (B μ) ∂GaussianAGRS.priorMeasure d σ +
+                                                  ∫ (μ : Fin d → ℝ),
+                                                    GaussianAGRS.expectedNegLogBeta d σ ρ μ
+                                                      (B μ) ∂GaussianAGRS.priorMeasure d σ) ∧
+                    (∀ (μ : Fin d → ℝ),
+                        (GaussianAGRS.targetMeasure d μ ρ =
+                            (GaussianAGRS.proposalMeasure d σ ρ).withDensity fun x =>
+                              ENNReal.ofReal (GaussianAGRS.densityRatio σ ρ μ x)) ∧
+                          MeasureTheory.Integrable (fun x => Real.log (GaussianAGRS.densityRatio σ ρ μ x))
+                              (GaussianAGRS.targetMeasure d μ ρ) ∧
+                            GaussianAGRS.klGauss d σ ρ μ =
+                                GaussianAGRS.mutualInfo d σ ρ +
+                                  (GaussianAGRS.normSq μ - ↑d * σ ^ 2) / (2 * (σ ^ 2 + ρ ^ 2)) ∧
+                              1 < GaussianAGRS.densityPeak d σ ρ μ ∧
+                                IsGreatest (Set.range (GaussianAGRS.densityRatio σ ρ μ))
+                                  (GaussianAGRS.densityPeak d σ ρ μ)) ∧
+                      (∀ (A : Set (Fin d → ℝ)),
+                          MeasurableSet A →
+                            ∫⁻ (μ : Fin d → ℝ), (GaussianAGRS.targetMeasure d μ ρ) A ∂GaussianAGRS.priorMeasure d σ =
+                              (GaussianAGRS.proposalMeasure d σ ρ) A) ∧
+                        MeasureTheory.Integrable (fun μ => GaussianAGRS.klGauss d σ ρ μ)
+                            (GaussianAGRS.priorMeasure d σ) ∧
+                          ∫ (μ : Fin d → ℝ), GaussianAGRS.klGauss d σ ρ μ ∂GaussianAGRS.priorMeasure d σ =
+                              GaussianAGRS.mutualInfo d σ ρ ∧
+                            (∀ (μ₀ : Fin d → ℝ) (B : ℕ → Set (Fin d → ℝ)),
+                                GaussianAGRS.IsCoveringEqualMass d σ ρ μ₀ B →
+                                  ∀ (j : ℕ),
+                                    (GaussianAGRS.condOutputLaw d σ ρ μ₀ B (j + 1)).AbsolutelyContinuous
+                                        (GaussianAGRS.targetMeasure d μ₀ ρ) ∧
+                                      MeasureTheory.Integrable
+                                        (fun x =>
+                                          Real.log
+                                            ((GaussianAGRS.condOutputLaw d σ ρ μ₀ B (j + 1)).rnDeriv
+                                                (GaussianAGRS.targetMeasure d μ₀ ρ) x).toReal)
+                                        (GaussianAGRS.condOutputLaw d σ ρ μ₀ B (j + 1))) ∧
+                              ∀ (B : (Fin d → ℝ) → ℕ → Set (Fin d → ℝ)),
+                                GaussianAGRS.IsBorelFamily d B →
+                                  (∀ (μ : Fin d → ℝ), GaussianAGRS.IsCoveringEqualMass d σ ρ μ (B μ)) →
+                                    (∀ (j : ℕ),
+                                        MeasureTheory.Integrable (fun μ => GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1))
+                                          (GaussianAGRS.priorMeasure d σ)) ∧
+                                      ∀ᵐ (μ : Fin d → ℝ) ∂GaussianAGRS.priorMeasure d σ,
+                                        Summable fun j =>
+                                          have p := GaussianAGRS.pmfK d σ ρ μ (B μ) (j + 1);
+                                          have q := GaussianAGRS.margPmfK d σ ρ B (j + 1);
+                                          if p ≤ 0 ∨ q ≤ 0 then 0 else p * Real.log (p / q)) ∧
       (∀ (σ ρ : ℝ),
           0 < σ →
             0 < ρ →
@@ -424,8 +524,11 @@ GaussianAGRS.theorem_4_entropy_and_excess_decomposition : ((∀ (σ ρ : ℝ),
                               ∫ (μ : Fin 1 → ℝ),
                                 GaussianAGRS.expectedNegLogMass 1 σ ρ μ (B μ) ∂GaussianAGRS.priorMeasure 1 σ <
                             GaussianAGRS.mutualInfo 1 σ ρ + 98 / 10
-GaussianAGRS.lemma_5_spherical_mgf_riccati : ∀ (d : ℕ),
-  1 ≤ d →
+GaussianAGRS.lemma_5_spherical_mgf_riccati : ∀ (d : ℕ) (hd : 1 ≤ d),
+  (∀ (z : ℝ),
+      MeasureTheory.Integrable (fun s => Real.exp (z * (↑s).ofLp ⟨0, hd⟩)) MeasureTheory.volume.toSphere ∧
+        GaussianAGRS.sphMGF d z =
+          ⨍ (s : ↑(Metric.sphere 0 1)), Real.exp (z * (↑s).ofLp ⟨0, hd⟩) ∂MeasureTheory.volume.toSphere) ∧
     (∀ (z : ℝ),
         0 < z →
           deriv (deriv (GaussianAGRS.sphMGF d)) z + (↑d - 1) / z * deriv (GaussianAGRS.sphMGF d) z =
@@ -526,11 +629,13 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.agrsSurvival_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.agrsSurvival_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.agrsSurvival_two_and_kl_scale_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.agrsSurvival_two_div_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.agrs_large_shift_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.algoLevel_eq_agrsLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.algoSurvival_eq_agrsSurvival' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.alphaDensity_eq_acceptProb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.alphaDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.averaged_runtime_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.ballConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.ballMass_eq_stdBallMass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.ballMass_eq_stdBallMass_normShift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -544,7 +649,10 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.canonBeta_eq_acceptProb_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.closedBallE_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.closedBallE_measurableSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.condMutualInfoXK_le_condEntropyK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.condOutputLaw_ac_and_integrable_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.condOutputLaw_eq_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.condOutputLaw_rnDeriv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.contDiffAt_partial1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.contDiffAt_partial1_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.contDiffAt_partial2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -568,6 +676,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.contDiff_stdBallMassSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.continuous_agrsLevel_and_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.continuous_densityRatio_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.continuous_expectedRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.continuous_normShift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.coupleMeasure_isProb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.coupleMeasure_tildeK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -593,6 +702,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.entropy_le_log_mean_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.exists_agrsLevel_exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.exists_iterLog_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.exists_le_logStar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.exists_refMass_exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.exists_stdBallMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.exp_mutualInfo_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -632,13 +742,17 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.integral_neg_log_Icc_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.integral_normSq_priorMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.integral_pow_four_stdGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_sphere_coord_pow_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.integral_sphere_coord_pow_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.integral_sq_sub_gaussianReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.isGreatest_densityPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.isOpen_posF1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.klGauss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.klGauss_eq_mutualInfo_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.klGauss_ge_zero_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.klGauss_one_eq_noiseRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.klGauss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.klGauss_zero_div_sq_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.layerCake_superlevel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.lemma_3_3_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.lemma_5_spherical_mgf_riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -652,6 +766,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.lintegral_alphaDensity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.lintegral_comp_stopTime_eq_couple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.lintegral_gammaPDF_Ioo_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.lintegral_targetMeasure_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.logStar_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.logStar_eq_succ_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.logStar_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -677,6 +792,8 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.measurable_outputX' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.mul_log_ge_neg_exp_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.mutualInfoKMu_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.mutualInfoKMu_le_margEntropyK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.mutualInfoKMu_series_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.mutualInfo_one_eq_log_inv_noiseRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.neg_mul_log_le_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.neg_sum_pmf_mul_log_survival_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -696,6 +813,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.numInt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.one_add_snrRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.one_add_snrRatio_eq_inv_noiseRatio_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.one_lt_densityPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.one_sub_noiseRatio_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.partial1_eq_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.partial1_partial2_eq_partial2_partial1' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -709,6 +827,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.priorMeasure_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.priorMeasure_eq_targetMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.priorVar_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.prior_prod_target_map_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.proposalCDF1D_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.proposalCDF1D_eq_gaussianReal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.proposalCDF1D_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -768,6 +887,8 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.scaledStep_sq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.scaledStep_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.second_central_moment_log_densityRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.shiftedCDFSet_centered_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.smallKL_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.snrRatio_eq_noiseRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.snrRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.sphCoeff_eq_gamma_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -784,6 +905,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.sphF2_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.sphF2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.sphMGFC_ofReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.sphMGF_eq_average_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.sphMGF_eq_betaIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.sphMGF_eq_sphF1_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.sphMGF_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -823,6 +945,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.superlevelSet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.targetMeasure_apply_eq_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.targetMeasure_closedBallE_eq_stdBallMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.targetMeasure_eq_map_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.targetMeasure_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.targetMeasure_eq_withDensity_proposalMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.targetMeasure_refSuperlevel_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -856,5 +979,7 @@ GaussianAGRS.lemma_8_coupling_and_level_bounds : (∀ (d : ℕ),
 'GaussianAGRS.tildeK_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.tildeK_eq_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.tildeK_eq_succ_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.toSphere_real_univ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianAGRS.transferMap_range_and_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.transferMap_rearrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GaussianAGRS.tsum_alphaDensity_ae_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

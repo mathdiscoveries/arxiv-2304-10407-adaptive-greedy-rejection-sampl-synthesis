@@ -1,1157 +1,1152 @@
 {
   "schema_version": 2,
-  "sources_sha256": "cf35a3f09af1aee1090c102d2a8d7f4a09392aabab7549884a8a6cd8f4df49e4",
+  "sources_sha256": "6165d2ff1d307eb0c5abebad231c08b5f76e46729136310a3c1dcef2056c0332",
   "discipline": "info-coding",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
-    "axiom_reports": 341,
-    "specification_definitions": 66,
+    "axiom_reports": 363,
     "compared_theorems": 8,
-    "supporting": 333,
-    "note": "Verify.lean queries 341 named results including the eight compared statements and 333 other supporting results. Four private RadialIntegral helpers have no standalone axiom queries. The ledger includes four main claims and four supporting claims among the eight comparisons. The 66 source definitions are distinct from the 73 definition entries recorded in the package-local specification comparison in receipt.json (whereas comparator.json selects eight theorems and zero standalone definitions) and the 107 entries on the trusted definition surface. Kernel evidence comes from the staged receipt."
+    "supporting": 355,
+    "note": "GaussianAGRS/Verify.lean runs #print axioms on 363 declarations: the 8 library theorems that prove the statements compared in Challenge.lean and 355 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
       "id": "C1",
-      "claim_id": "C1",
-      "informal_statement": "For every integer `d ≥ 1` and reals `σ > 0`, `ρ > 0`: (1) for every `μ₁, μ₂ ∈ ℝ^d` with `‖μ₁‖ < ‖μ₂‖`, the rearrangement transfer map `ψ_{μ₂, μ₁} = r_{μ₂}^↓ ∘ (r_{μ₁}^↓)⁻¹` is `C^∞`, strictly increasing, and strictly convex (`ψ'' > 0`) on `(0, r_{μ₁}^*)`; (2) the centered reference sequence satisfies `0 = L_0^0 < L_1^0 < L_2^0 < ⋯ < r_0^*`, `1 = w_0 > w_1 > w_2 > ⋯ > 0`, `S_{k+1}^0 > 0`, and for every `k ≥ 1` and `‖μ₁‖ < ‖μ₂‖`, `0 < L_k^μ < r_μ^*`, `S_{k+1}^μ > 0`, and `0 < P(H_k^{μ₂}) < P(H_k^{μ₁}) ≤ P(H_k^0) = w_k`; (3) explicit strictly nested equal-mass spherical bounds `B_k^{ball}(μ)` exist for all `μ ∈ ℝ^d` with continuous radii `R̃_k(μ) > 0`, covering `H_{k-1}^μ ⊆ B_k^{ball}(μ)` (strictly for `k ≥ 2`, `μ ≠ 0`), and Borel-measurable in `(μ, x)`; (4) when `d = 1`, there exist continuous offsets `c_k(μ)` (`c_1(μ) = 0`, `c_k(0) = 0`, `c_k(μ) + Φ_P(H_{k-1}^0) ⊂ (0, 1)` for `k ≥ 2`) defining nested covering Borel-measurable equal-mass shifted-CDF bounds `B_k^{cdf}(μ) = Φ_P⁻¹(c_k(μ) + Φ_P(H_{k-1}^0))` (existence is the compared statement; the library proof in `GaussianAGRS/RadialMonotonicity.lean` supplies a midpoint-offset witness); and (5) for every `d ≥ 1`, `μ ∈ ℝ^d`, and any covering equal-mass Borel sequence `(B_k)_{k ≥ 1}`, Algorithm 1 under fresh independent product draws terminates almost surely (`P[K < ∞] = 1`), satisfies `P[K ≥ k] = S_k^μ` for all `k ≥ 1`, and outputs `X_K ~ Q_μ`.",
-      "lean_theorem": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
-      "lean_statement_sha256": "b06ac406dfece1c247be388a98371f136663538b32fa9079090fb4d767cfecfa",
       "is_main": true,
+      "informal_statement": "For every integer `d ≥ 1` and reals `σ > 0`, `ρ > 0`: (1) for every `μ₁, μ₂ ∈ ℝ^d` with `‖μ₁‖ < ‖μ₂‖`, the rearrangement transfer map `ψ_{μ₂, μ₁} = r_{μ₂}^↓ ∘ (r_{μ₁}^↓)⁻¹` is `C^∞`, strictly increasing, and strictly convex (`ψ'' > 0`) on `(0, r_{μ₁}^*)`, and for all `μ₁, μ₂` the rearrangement `r_{μ₁}^↓` is a bijection from `(0, 1)` onto `(0, r_{μ₁}^*)` and `ψ_{μ₂, μ₁}` has values in `(0, r_{μ₂}^*)` with `ψ_{μ₂, μ₁}(r_{μ₁}^↓(u)) = r_{μ₂}^↓(u)` on `(0, 1)`; (2) the centered reference sequence satisfies `0 = L_0^0 < L_1^0 < L_2^0 < ⋯ < r_0^*`, `1 = w_0 > w_1 > w_2 > ⋯ > 0`, `S_{k+1}^0 > 0`, and for every `k ≥ 1` and `‖μ₁‖ < ‖μ₂‖`, `0 < L_k^μ < r_μ^*`, `S_{k+1}^μ > 0`, and `0 < P(H_k^{μ₂}) < P(H_k^{μ₁}) ≤ P(H_k^0) = w_k`; (3) explicit strictly nested equal-mass spherical bounds `B_k^{ball}(μ)` exist for all `μ ∈ ℝ^d` with continuous radii `R̃_k(μ) > 0`, covering `H_{k-1}^μ ⊆ B_k^{ball}(μ)` (strictly for `k ≥ 2`, `μ ≠ 0`), and Borel-measurable in `(μ, x)`; (4) when `d = 1`, there exist continuous offsets `c_k(μ)` (`c_1(μ) = 0`, `c_k(0) = 0`, `c_k(μ) + Φ_P(H_{k-1}^0) ⊂ (0, 1)` for `k ≥ 2`) defining nested covering Borel-measurable equal-mass shifted-CDF bounds `B_k^{cdf}(μ) = Φ_P⁻¹(c_k(μ) + Φ_P(H_{k-1}^0))` (existence is the compared statement; the library proof in `GaussianAGRS/RadialMonotonicity.lean` supplies a midpoint-offset witness), and for the centered target the inclusion `H_j^0 ⊆ Φ_P⁻¹(c + Φ_P(H_j^0))` forces `c = 0`, for every `j ≥ 0`; and (5) for every `d ≥ 1`, `μ ∈ ℝ^d`, and any covering equal-mass Borel sequence `(B_k)_{k ≥ 1}`, Algorithm 1 under fresh independent product draws terminates almost surely (`P[K < ∞] = 1`), satisfies `P[K ≥ k] = S_k^μ` for all `k ≥ 1`, outputs `X_K ~ Q_μ`, and has the levels `L_k^μ` and survival masses `S_k^μ`.",
+      "lean_theorem": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
+      "lean_statement_sha256": "91af7b5d9c0e2eceeadfac4479c993285cb7c3cc5948992116da40050fd3d8d2",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_theorem_1_rearrangement_and_correctness"
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_theorem_1_rearrangement_and_correctness",
+      "justification": "GaussianAGRS.theorem_1_rearrangement_and_correctness matches every clause of C1 for all d >= 1, sigma > 0, rho > 0: (1) real-analyticity (ContDiffOn over R of order top, stronger than C^infty), strict monotonicity, strict convexity, and positive second derivative of GaussianAGRS.transferMap on (0, GaussianAGRS.densityPeak), plus bijectivity of GaussianAGRS.rearrangement on (0, 1) onto (0, GaussianAGRS.densityPeak) and the transfer composition identity; (2) strict monotonicity of GaussianAGRS.refLevel and GaussianAGRS.refMass, positivity of GaussianAGRS.agrsSurvival, and strict radial monotonicity of superlevel GaussianAGRS.proposalMeasure masses for GaussianAGRS.normSq mu1 < GaussianAGRS.normSq mu2 (with GaussianAGRS.refLevel d sigma rho 0 = 0 by definition and GaussianAGRS.refMass d sigma rho 0 = 1 proved in GaussianAGRS.refMass_zero and implied by Part 3); (3) existence of Borel-measurable nested equal-mass spherical bounds with unique continuous positive radii and strict covering for mu != 0; (4) existence of 1D continuous offsets yielding nested covering Borel-measurable equal-mass GaussianAGRS.shiftedCDFSet bounds together with centered zero-shift forcing; and (5) almost-sure termination, exact survival tail probabilities, exact GaussianAGRS.targetMeasure output law, and equality of GaussianAGRS.algoLevel and GaussianAGRS.algoSurvival with GaussianAGRS.agrsLevel and GaussianAGRS.agrsSurvival for every GaussianAGRS.IsCoveringEqualMass bound sequence."
     },
     {
       "id": "C2",
-      "claim_id": "C2",
-      "informal_statement": "For every `d ≥ 1`, `σ > 0`, `ρ > 0`, with `γ_d = (d/2) ln(1 + 2/d)` and `M_d = (d/2)^{d/2} / Γ(d/2 + 1)`: (1) `H_k^0 = B(0, s_P R_k)` satisfies `R_1^2 = (d/λ) ln(1 + λ) < d`, `R_{k+1}^2 < (d/(d+2)) R_k^2`, `w_k < M_d (ln(1+λ)/λ)^{d/2} e^{-γ_d (k-1)} < M_d e^{-γ_d (k-1)}` for all `k ≥ 1`, and `lim_{k → ∞} e^{γ_d k} w_k = C_*(d, λ) ∈ (0, ∞)`; (2) for every `μ ∈ ℝ^d` and any covering equal-mass sequence `(B_k)`, `E[K | μ] ≤ (1/γ_d) D_KL[Q_μ ‖ P] + 3 + (1 + e^{-1} + ln^+ M_d)/γ_d`, specializing at `d = 1` to `E[K | μ] ≤ (2/ln 3) D_KL[Q_μ ‖ P] + 3 + 2(1 + e^{-1})/ln 3` (yielding both a uniform multiple `C(D_0)` on `{D_KL ≥ D_0}` and a fixed-scale multiple `C_{σ,ρ}` for all `μ ∈ ℝ`); and (3) for fixed `d ≥ 1`, `σ > 0`, `ρ > 0`, `lim_{‖μ‖ → ∞} E[K | μ] / D_KL[Q_μ ‖ P] = 1/γ_d`, which strictly decreases from `2/ln 3` at `d = 1` to `1` as `d → ∞`.",
-      "lean_theorem": "GaussianAGRS.theorem_2_contraction_and_slope",
-      "lean_statement_sha256": "cac8a48b0cfb35994f2c06beb5c4339053c25448f22afe77acdbf76351e627a1",
       "is_main": true,
+      "informal_statement": "For every `d ≥ 1`, `σ > 0`, `ρ > 0`, with `γ_d = (d/2) ln(1 + 2/d)` and `M_d = (d/2)^{d/2} / Γ(d/2 + 1)`: (1) `H_k^0 = B(0, s_P R_k)` satisfies `R_1^2 = (d/λ) ln(1 + λ) < d`, `R_{k+1}^2 < (d/(d+2)) R_k^2`, `w_k < M_d (ln(1+λ)/λ)^{d/2} e^{-γ_d (k-1)} < M_d e^{-γ_d (k-1)}` for all `k ≥ 1`, and `lim_{k → ∞} e^{γ_d k} w_k = C_*(d, λ) ∈ (0, ∞)`; (2) for every `μ ∈ ℝ^d` and any covering equal-mass sequence `(B_k)`, `K` is integrable and `E[K | μ] ≤ (1/γ_d) D_KL[Q_μ ‖ P] + 3 + (1 + e^{-1} + ln^+ M_d)/γ_d`, specializing at `d = 1` to `E[K | μ] ≤ (2/ln 3) D_KL[Q_μ ‖ P] + 3 + 2(1 + e^{-1})/ln 3` (yielding both a uniform multiple `C(D_0)` on `{D_KL ≥ D_0}` and a fixed-scale multiple `C_{σ,ρ}` for all `μ ∈ ℝ`, each stated with the integrability of `K`); and (3) for fixed `d ≥ 1`, `σ > 0`, `ρ > 0`, `lim_{‖μ‖ → ∞} E[K | μ] / D_KL[Q_μ ‖ P] = 1/γ_d`, which strictly decreases from `2/ln 3` at `d = 1` to `1` as `d → ∞`.",
+      "lean_theorem": "GaussianAGRS.theorem_2_contraction_and_slope",
+      "lean_statement_sha256": "0b000cb9f3bb819919286ed0488bd6fc237cde7be210ab8d04d4a5a570168d96",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_theorem_2_contraction_and_slope"
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_theorem_2_contraction_and_slope",
+      "justification": "GaussianAGRS.theorem_2_contraction_and_slope matches every clause of C2 for all d >= 1, sigma > 0, rho > 0: (1) identification of centered GaussianAGRS.superlevelSet with GaussianAGRS.closedBallE of radius GaussianAGRS.proposalStd * GaussianAGRS.refNormRadius, initial squared radius identity and bound < d, strict d/(d+2) squared-radius contraction, two-step exponential upper bound on GaussianAGRS.refMass using GaussianAGRS.ballConst and GaussianAGRS.gammaRate, and existence of a positive asymptotic limit Cstar depending only on d and GaussianAGRS.snrRatio; (2) integrability of GaussianAGRS.stopTime and the general-dimension affine upper bound on GaussianAGRS.expectedRuntime in terms of GaussianAGRS.klGauss, the d = 1 specialization, the scale-uniform multiplicative bound on {D_0 <= GaussianAGRS.klGauss}, and the fixed-scale multiplicative bound for all mu; and (3) the large-shift limit 1 / GaussianAGRS.gammaRate of GaussianAGRS.expectedRuntime / GaussianAGRS.klGauss, together with strict decrease of 1 / GaussianAGRS.gammaRate (n + 1) from 2 / ln 3 at d = 1 to 1 as d -> infty."
     },
     {
       "id": "C3",
-      "claim_id": "C3",
-      "informal_statement": "When `d = 1`, for every `σ > 0`, `ρ > 0`, `μ ∈ ℝ`, and any covering equal-mass sequence `(B_k)`, with `t = ρ / √(σ² + ρ²)`, `m = μ / √(σ² + ρ²)`, `I = ln(1/t)`, and `J(t) = min{j ≥ 1 : R_j ≤ 2t}`: (1) `log*(1/t) - 2 ≤ J(t) ≤ log*(1/t) + 1`; (2) `K` is integrable under `agrsLaw` and `log*(1/t) + m²/ln 3 - 16 < E[K | μ] < log*(1/t) + m²/ln 3 + 7`; (3) under `μ ~ N(0, σ²)` with any Borel-measurable covering equal-mass family, `μ ↦ E[K | μ]` is integrable under `priorMeasure` and `log*(e^{I[X;μ]}) - 16 < E_μ[E[K | μ]] < log*(e^{I[X;μ]}) + 8`; and (4) along any parameter sequence with `D_KL[Q_{μ_n} ‖ P_n] → ∞` and `m_n² / (2 ln(1/t_n)) → θ ∈ [0, ∞]`, `E[K | μ_n] / D_KL[Q_{μ_n} ‖ P_n] → (2/ln 3) · θ/(1 + θ)` (with `1` at `θ = ∞`), whereas as `t ↑ 1` at `μ = 0`, `(E[K | 0] - 1) / D_KL[Q_0 ‖ P] ≥ S_2^0 / D_KL[Q_0 ‖ P] ~ √(2/(π e)) (1 - t)⁻¹ → +∞`, ruling out any uniform bound `E[K | μ] ≤ 1 + C D_KL[Q_μ ‖ P]`.",
-      "lean_theorem": "GaussianAGRS.theorem_3_iterated_log_law",
-      "lean_statement_sha256": "0cd8ecd93103456c1d02ba94b359967cce88ae4f531978b183384f8efc1329ea",
       "is_main": true,
+      "informal_statement": "When `d = 1`, for every `σ > 0`, `ρ > 0`, `μ ∈ ℝ`, and any covering equal-mass sequence `(B_k)`, with `t = ρ / √(σ² + ρ²)`, `m = μ / √(σ² + ρ²)`, `I = ln(1/t)`, and `J(t) = min{j ≥ 1 : R_j ≤ 2t}`: (1) `log*(1/t) - 2 ≤ J(t) ≤ log*(1/t) + 1`; (2) `K` is integrable under `agrsLaw` and `log*(1/t) + m²/ln 3 - 16 < E[K | μ] < log*(1/t) + m²/ln 3 + 7`; (3) under `μ ~ N(0, σ²)` with any Borel-measurable covering equal-mass family, `μ ↦ E[K | μ]` is integrable under `priorMeasure` and `log*(e^{I[X;μ]}) - 16 < E_μ[E[K | μ]] < log*(e^{I[X;μ]}) + 8`, and `E_μ[E[K | μ]] → ∞` as `I[X;μ] → ∞`, uniformly in `(σ, ρ)` and in the family; and (4) along any parameter sequence with `D_KL[Q_{μ_n} ‖ P_n] → ∞` and `m_n² / (2 ln(1/t_n)) → θ ∈ [0, ∞]`, `E[K | μ_n] / D_KL[Q_{μ_n} ‖ P_n] → (2/ln 3) · θ/(1 + θ)` (with `1` at `θ = ∞`), whereas as `t ↑ 1` at `μ = 0`, `D_KL[Q_0 ‖ P] ~ (1/4)(1 - t²)² ~ (1 - t)²`, `S_2^0 ~ √(2/(π e)) (1 - t)` and `(E[K | 0] - 1) / D_KL[Q_0 ‖ P] ≥ S_2^0 / D_KL[Q_0 ‖ P] ~ √(2/(π e)) (1 - t)⁻¹ → +∞`, ruling out any uniform bound `E[K | μ] ≤ 1 + C D_KL[Q_μ ‖ P]`.",
+      "lean_theorem": "GaussianAGRS.theorem_3_iterated_log_law",
+      "lean_statement_sha256": "7d45722c455b7a555f9cb33560ad0a7bbd59f5d3049307a2fee309773c3a9d1e",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "justification": "GaussianAGRS.theorem_3_iterated_log_law matches every clause of C3 in dimension d = 1: (1) two-sided integer bounds pinning GaussianAGRS.crossoverIndex within [-2, +1] of GaussianAGRS.logStar (1 / GaussianAGRS.noiseRatio); (2) integrability of GaussianAGRS.stopTime under GaussianAGRS.agrsLaw and the uniform two-sided pointwise bounds on GaussianAGRS.expectedRuntime with offsets -16 and +7; (3) integrability of GaussianAGRS.expectedRuntime under GaussianAGRS.priorMeasure for every Borel equal-mass covering family, the prior-averaged bounds in terms of GaussianAGRS.logStar (exp (GaussianAGRS.mutualInfo 1 sigma rho)) with offsets -16 and +8, and uniform divergence as GaussianAGRS.mutualInfo 1 sigma rho -> infty; and (4) the limiting ratio (2 / ln 3) * (theta / (1 + theta)) for finite theta >= 0 and 2 / ln 3 for theta = infty along sequences with GaussianAGRS.klGauss -> infty, the mu = 0 lower bound via GaussianAGRS.agrsSurvival 1 sigma rho 0 2 / GaussianAGRS.klGauss 1 sigma rho 0, the near-unit GaussianAGRS.noiseRatio asymptotic sqrt(2 / (pi * e)) / (1 - t), the failure of any uniform linear bound 1 + C * GaussianAGRS.klGauss, and the individual small-SNR asymptotics of GaussianAGRS.klGauss and GaussianAGRS.agrsSurvival."
     },
     {
       "id": "C4",
-      "claim_id": "C4",
-      "informal_statement": "(1) When `d = 1`, for every `σ > 0`, `ρ > 0`, `μ ∈ ℝ`, and covering equal-mass `(B_k)`, `(J(t) - K)_+` and `(K - J(t))_+` are integrable with `E[(J(t) - K)_+ | μ] < 6` and `E[(K - J(t))_+ | μ] < m²/ln 3 + 5.6`, and under `μ ~ N(0, σ²)` with Borel-measurable covering equal-mass bounds, `|K - J(t)|` is pointwise integrable under `agrsLaw`, `μ ↦ E[|K - J(t)| | μ]` is integrable under `priorMeasure`, and `E_μ[E[|K - J(t)| | μ]] < 12.6`; (2) when `d = 1`, the marginal Shannon entropy satisfies `sup_{σ > 0, ρ > 0} H[K] < 4.3` nats; (3) for every `d ≥ 1`, `σ > 0`, `ρ > 0`: at each fixed `μ₀ ∈ ℝ^d`, `p_k(μ₀) > 0` for all `k ≥ 1`, almost surely `r_{μ₀}(X_K) > L_{K-1}^{μ₀}`, `X_K ∈ B_K`, `S_K^{μ₀} ∈ (0, 1]`, `β_K^{μ₀}(X_K) ∈ (0, 1]`, all terms are finite and nonnegative (last two strictly positive), and `H[K | μ = μ₀] + E[-ln P(B_K) | μ = μ₀] - D_KL[Q_{μ₀} ‖ P] = I(X_K; K | μ = μ₀) + E[-ln S_K^{μ₀} | μ = μ₀] + E[-ln β_K^{μ₀}(X_K) | μ = μ₀] > 0`; and under `μ ~ N(0, σ² I_d)` with Borel-measurable covering equal-mass bounds, all four excess terms are finite and nonnegative (last two strictly positive) and `H[K] + E[-ln P(B_K)] - I[X; μ] = I(K; μ) + I(X_K; K | μ) + E[-ln S_K^μ] + E[-ln β_K^μ(X_K)] > 0`; and (4) when `d = 1`, `D_KL[Q_μ ‖ P] - 2.2 < E[-ln P(B_K) | μ] < D_KL[Q_μ ‖ P] + 5.5`, `I[X; μ] - 2.2 < E_μ[-ln P(B_K)] < I[X; μ] + 5.5`, and `I[X; μ] < H[K] + E_μ[-ln P(B_K)] < I[X; μ] + 9.8` for all `σ > 0`, `ρ > 0`.",
-      "lean_theorem": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
-      "lean_statement_sha256": "445912d5d4698f568a53a094534fdf6074ce23a64c549b40e02761a849a0c4a6",
       "is_main": true,
+      "informal_statement": "(1) When `d = 1`, for every `σ > 0`, `ρ > 0`, `μ ∈ ℝ`, and covering equal-mass `(B_k)`, `(J(t) - K)_+` and `(K - J(t))_+` are integrable with `E[(J(t) - K)_+ | μ] < 6` and `E[(K - J(t))_+ | μ] < m²/ln 3 + 5.6`, and under `μ ~ N(0, σ²)` with Borel-measurable covering equal-mass bounds, `|K - J(t)|` is pointwise integrable under `agrsLaw`, `μ ↦ E[|K - J(t)| | μ]` is integrable under `priorMeasure`, and `E_μ[E[|K - J(t)| | μ]] < 12.6`; (2) when `d = 1`, the marginal Shannon entropy satisfies `sup_{σ > 0, ρ > 0} H[K] < 4.3` nats; (3) for every `d ≥ 1`, `σ > 0`, `ρ > 0`: at each fixed `μ₀ ∈ ℝ^d`, `p_k(μ₀) > 0` for all `k ≥ 1`, almost surely `r_{μ₀}(X_K) > L_{K-1}^{μ₀}`, `X_K ∈ B_K`, `S_K^{μ₀} ∈ (0, 1]`, `β_K^{μ₀}(X_K) ∈ (0, 1]`, all terms are finite and nonnegative (last two strictly positive), and `H[K | μ = μ₀] + E[-ln P(B_K) | μ = μ₀] - D_KL[Q_{μ₀} ‖ P] = I(X_K; K | μ = μ₀) + E[-ln S_K^{μ₀} | μ = μ₀] + E[-ln β_K^{μ₀}(X_K) | μ = μ₀] > 0`; and under `μ ~ N(0, σ² I_d)` with Borel-measurable covering equal-mass bounds, all four excess terms are finite and nonnegative (last two strictly positive) and `H[K] + E[-ln P(B_K)] - I[X; μ] = I(K; μ) + I(X_K; K | μ) + E[-ln S_K^μ] + E[-ln β_K^μ(X_K)] > 0`; for the channel, `r_μ = dQ_μ/dP` with maximum `r_μ^* > 1`, `D_KL[Q_μ ‖ P] = I_d + (‖μ‖² - dσ²)/(2(σ² + ρ²))`, `X ~ P` under the prior, `E_μ[D_KL[Q_μ ‖ P]] = I_d`, `Q_{μ₀, k} ≪ Q_{μ₀}`, and the integrals and sums that define `D_KL[Q_μ ‖ P]`, `D_KL[Q_{μ₀, k} ‖ Q_{μ₀}]` and (for almost every `μ`) `I(K; μ)` converge; and (4) when `d = 1`, `D_KL[Q_μ ‖ P] - 2.2 < E[-ln P(B_K) | μ] < D_KL[Q_μ ‖ P] + 5.5`, `I[X; μ] - 2.2 < E_μ[-ln P(B_K)] < I[X; μ] + 5.5`, and `I[X; μ] < H[K] + E_μ[-ln P(B_K)] < I[X; μ] + 9.8` for all `σ > 0`, `ρ > 0`.",
+      "lean_theorem": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
+      "lean_statement_sha256": "2b1c96ce184697b259d8e6630b4978350ee933c792f61fbfd9f25cec0ae9c642",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "justification": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition matches every clause of C4: (1) 1D integrability and bounds on (J - K)_+ (< 6), (K - J)_+ (< m^2 / ln 3 + 56/10), and prior-averaged |K - J| (< 126/10) around GaussianAGRS.crossoverIndex; (2) uniform bound GaussianAGRS.margEntropyK < 43/10 and its supremum over all sigma > 0, rho > 0 strictly below 43/10; (3) general-dimension d >= 1 pointwise positivity of GaussianAGRS.pmfK, almost-sure support and acceptance bounds, summability and integrability of all terms in GaussianAGRS.condEntropyK, GaussianAGRS.expectedNegLogMass, GaussianAGRS.condMutualInfoXK, GaussianAGRS.expectedNegLogSurv, and GaussianAGRS.expectedNegLogBeta with nonnegativity and strict positivity of the last two and the exact 3-term identity; prior-averaged summability, integrability, sign conditions, and exact 4-term identity with GaussianAGRS.margEntropyK and GaussianAGRS.mutualInfoKMu; plus the channel identities (withDensity representation via GaussianAGRS.densityRatio, integrability of its log, closed-form GaussianAGRS.klGauss, attained maximum GaussianAGRS.densityPeak > 1, marginalization to GaussianAGRS.proposalMeasure, prior mean GaussianAGRS.mutualInfo, absolute continuity and log-Radon-Nikodym integrability of GaussianAGRS.condOutputLaw, prior integrability of GaussianAGRS.pmfK, and a.e. summability of the GaussianAGRS.mutualInfoKMu inner series); and (4) 1D pointwise, prior-averaged, and combined ideal bound-mass cost bounds with constants -22/10, +55/10, and +98/10."
     },
     {
       "id": "L5",
-      "claim_id": "L5",
-      "informal_statement": "For every integer `d ≥ 1`: (1) the spherical MGF `M_d` satisfies `M_d''(z) + ((d - 1)/z) M_d'(z) = M_d(z)` for all `z > 0`; (2) `w(x) = x · f₂(x) / f₁(x)` satisfies `w(0) = 0`, `w(z²) = z M_d'(z) / M_d(z)`, real-analyticity of `f₂ / f₁` on `[0, ∞)` with value `1/d` at `0`, `w'(0) = 1/d`, `w''(0) = -2/(d²(d + 2))`, and the Riccati ODE `2 x w'(x) = x - (d - 2) w(x) - w(x)²` for all `x ≥ 0`; and (3) `w(x) > 0`, `w'(x) > 0`, and `w''(x) < 0` for all `x > 0`.",
-      "lean_theorem": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
-      "lean_statement_sha256": "b830816d19a97286f1a597eacb75e9f50e68059ea8b28287cb722a13c48f323a",
       "is_main": false,
+      "informal_statement": "For every integer `d ≥ 1`: (1) the spherical MGF `M_d(z) = E[e^{zT}]`, where `T` is the first coordinate of a uniform point on the unit sphere `S^{d-1}`, is for every real `z` the power series `∑_{n ≥ 0} c_n(d) z^{2n} / (2n)!` with `c_n(d) = ∏_{j<n} (2j + 1)/(d + 2j)`, and satisfies `M_d''(z) + ((d - 1)/z) M_d'(z) = M_d(z)` for all `z > 0`; (2) `w(x) = x · f₂(x) / f₁(x)` satisfies `w(0) = 0`, `w(z²) = z M_d'(z) / M_d(z)`, real-analyticity of `f₂ / f₁` on `[0, ∞)` with value `1/d` at `0`, `w'(0) = 1/d`, `w''(0) = -2/(d²(d + 2))`, and the Riccati ODE `2 x w'(x) = x - (d - 2) w(x) - w(x)²` for all `x ≥ 0`; and (3) `w(x) > 0`, `w'(x) > 0`, and `w''(x) < 0` for all `x > 0`.",
+      "lean_theorem": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
+      "lean_statement_sha256": "64530868a8ab7df745dee02b3f25b96842bab15dd651df39bde0dc07613a822c",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_lemma_5_spherical_mgf_riccati"
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_lemma_5_spherical_mgf_riccati",
+      "justification": "GaussianAGRS.lemma_5_spherical_mgf_riccati matches every clause of L5 for all d >= 1: (1) integrability of exp(z * s_0) on the unit sphere and equality of the power series GaussianAGRS.sphMGF (with coefficients GaussianAGRS.sphCoeff) with the normalized spherical average for every real z, together with the second-order ODE for GaussianAGRS.sphMGF on z > 0; (2) GaussianAGRS.sphW d 0 = 0, GaussianAGRS.sphW d (z^2) = z * deriv (GaussianAGRS.sphMGF d) z / GaussianAGRS.sphMGF d z for all real z, real-analyticity (ContDiffOn over R of order top) of GaussianAGRS.sphF2 / GaussianAGRS.sphF1 on [0, infty) with value 1/d at 0, first and second derivatives of GaussianAGRS.sphW at 0 equal to 1/d and -2/(d^2*(d+2)), and the Riccati ODE on [0, infty); and (3) positivity of GaussianAGRS.sphW, positivity of its first derivative, and negativity of its second derivative for all x > 0."
     },
     {
       "id": "L6",
-      "claim_id": "L6",
-      "informal_statement": "For every integer `d ≥ 1`: (1) for every `a ∈ ℝ`, `R ↦ u_d(a, R)` is a strictly increasing real-analytic bijection `(0, ∞) → (0, 1)`, its inverse `(a, u) ↦ R(a, u)` is `C^∞` on `ℝ × (0, 1)`, and `∂R/∂a (a, u) = M_d'(a R(a, u)) / M_d(a R(a, u))`; and (2) for any `0 ≤ a₁ < a₂`, the squared-radius transfer map `Φ_{a₂, a₁}(y₁) = R(a₂, u_d(a₁, √y₁))²` is real-analytic on `(0, ∞)` with `Φ'_{a₂, a₁}(y₁) > 1` and `Φ''_{a₂, a₁}(y₁) < 0` for all `y₁ > 0`.",
+      "is_main": false,
+      "informal_statement": "For every integer `d ≥ 1`: (1) for every `a ∈ ℝ`, `R ↦ u_d(a, R)` is a strictly increasing real-analytic bijection `(0, ∞) → (0, 1)`, its inverse `(a, u) ↦ R(a, u)` is `C^∞` on `ℝ × (0, 1)`, and `∂R/∂a (a, u) = M_d'(a R(a, u)) / M_d(a R(a, u))` with the `M_d` of L5; and (2) for any `0 ≤ a₁ < a₂`, the squared-radius transfer map `Φ_{a₂, a₁}(y₁) = R(a₂, u_d(a₁, √y₁))²` is real-analytic on `(0, ∞)` with `Φ'_{a₂, a₁}(y₁) > 1` and `Φ''_{a₂, a₁}(y₁) < 0` for all `y₁ > 0`.",
       "lean_theorem": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
       "lean_statement_sha256": "a2c2ba04fc16e68571b232d1b763baeaa57d56c091d6d7930a3b8c6193a2e751",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_lemma_6_radius_flow_and_concavity"
+      "nonvacuous_witness": "GaussianAGRS.Sanity.hyp_satisfiable_lemma_6_radius_flow_and_concavity",
+      "justification": "GaussianAGRS.lemma_6_radius_flow_and_concavity matches every clause of L6 for all d >= 1: (1) for every real a, strict monotonicity, real-analyticity (ContDiffOn over R of order top), and bijectivity of GaussianAGRS.stdBallMass d a from (0, infty) onto (0, 1), left and right inverse identities with GaussianAGRS.stdBallRadius d a, C^infty joint regularity of GaussianAGRS.stdBallRadius on R x (0, 1), and the exact HasDerivAt formula in a equal to deriv (GaussianAGRS.sphMGF d) / GaussianAGRS.sphMGF d evaluated at a * GaussianAGRS.stdBallRadius d a u; and (2) for all 0 <= a1 < a2, real-analyticity of GaussianAGRS.phiTransfer d a2 a1 on (0, infty) with first derivative strictly greater than 1 and second derivative strictly negative for every y1 > 0."
     },
     {
       "id": "L7",
-      "claim_id": "L7",
+      "is_main": false,
       "informal_statement": "(1) For every `t ∈ (0, 1)`, the 1D scaled step map `G_t` is strictly increasing on `(0, ∞)` and satisfies `G_t(y)² ≥ (y²/3)(1 - (2/3) y²)` for every `y ∈ (0, 1]`; and (2) for every `σ, ρ > 0`, `y_{k+1} = G_t(y_k)` for all `k ≥ 1`, `1 ≤ J(t)`, `y_{J(t)} ∈ (1/√2, 2]`, and `(3/20) t · 3^{-n/2} < w_{J(t)+n} < (8/5) t · 3^{-n/2}` for every `n ∈ ℕ`.",
       "lean_theorem": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
       "lean_statement_sha256": "61a7587462f8a0b8ad5ff7c910d15ac59ed64f90b40ef7bee3ae020b1d09df2a",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "justification": "GaussianAGRS.lemma_7_post_crossover_mass_bounds matches every clause of L7: (1) for every t in (0, 1), strict monotonicity of GaussianAGRS.scaledStep t on (0, infty) and the lower bound (y^2 / 3) * (1 - (2/3) * y^2) <= (GaussianAGRS.scaledStep t y)^2 for all y in (0, 1]; and (2) for all sigma > 0, rho > 0, the recursion GaussianAGRS.scaledRad (k + 1) = GaussianAGRS.scaledStep (GaussianAGRS.noiseRatio) (GaussianAGRS.scaledRad k) for all k >= 1, 1 <= GaussianAGRS.crossoverIndex, 1 / sqrt 2 < GaussianAGRS.scaledRad at GaussianAGRS.crossoverIndex <= 2, and the two-sided post-crossover bounds (3/20) * t * 3^(-n/2) < GaussianAGRS.refMass 1 sigma rho (GaussianAGRS.crossoverIndex + n) < (8/5) * t * 3^(-n/2) for all natural numbers n."
     },
     {
       "id": "L8",
-      "claim_id": "L8",
+      "is_main": false,
       "informal_statement": "(1) For every `d ≥ 1`, `σ, ρ > 0`, `μ ∈ ℝ^d`, and covering equal-mass sequence `B`, the coupled pair `(K̃, X)` under `Q_μ × Unif([0, 1])` has the exact same joint distribution as `(K, X_K)` under `agrsLaw` (`K̃ < ∞` almost surely, matching on every layer `k = j + 1` and Borel set `A`); and (2) in 1D, `L_k^μ < (33/10)/w_{k-1}` for all `k ≥ 1`, `t L_k^μ ≤ 6 · 3^{-(J - k)/2}` for `1 ≤ k ≤ J`, and `t L_k^μ ≤ 13 · 3^{(k - J)_+/2}` for all `k ≥ 1`.",
       "lean_theorem": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
       "lean_statement_sha256": "a21f5351320fed67a857d75896e115f2337c68f23448383e86290efc6cd19129",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
+      "justification": "GaussianAGRS.lemma_8_coupling_and_level_bounds matches every clause of L8: (1) for every d >= 1, sigma > 0, rho > 0, mu in R^d, and every B satisfying GaussianAGRS.IsCoveringEqualMass, almost-sure finiteness of GaussianAGRS.tildeK under GaussianAGRS.coupleMeasure and exact joint distribution equality on every layer j + 1 and measurable set A with (GaussianAGRS.stopTime, GaussianAGRS.outputX) under GaussianAGRS.agrsLaw; and (2) in dimension 1, GaussianAGRS.agrsLevel 1 sigma rho mu (j + 1) < (33/10) / GaussianAGRS.refMass 1 sigma rho j for all j, GaussianAGRS.noiseRatio * GaussianAGRS.agrsLevel <= 6 * 3^(-(J - k)/2) for 1 <= k <= GaussianAGRS.crossoverIndex, and GaussianAGRS.noiseRatio * GaussianAGRS.agrsLevel <= 13 * 3^((k - J)_+ / 2) for all k >= 1 (using truncating Nat subtraction for (k - J)_+)."
     }
   ],
-  "external_hypotheses": [],
-  "open_problems": [],
   "footgun_signoffs": [
     {
       "declaration": "GaussianAGRS.IsCoveringEqualMass",
       "kind": "junk_value_api",
-      "justification": "The proposal is a probability measure, so real conversion preserves each B mass. Equality to wⱼ makes every conditioning mass positive by RadialMonotonicity 693."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.proposalMeasure d sigma rho (B (j + 1)); GaussianAGRS.proposalMeasure is a probability measure (total mass 1 < top), so ENNReal.toReal is lossless and never maps top to 0."
     },
     {
       "declaration": "GaussianAGRS.acceptProb",
       "kind": "division_operator",
-      "justification": "Division by S occurs only in the branch 0<S. AlgorithmCore 51–119 also identifies positive survival on admissible runs."
+      "justification": "Real division by S := GaussianAGRS.algoSurvival d sigma rho mu B (j + 1) is explicitly guarded by `if 0 < S then ... else 0`, so division by zero never occurs in the active branch."
     },
     {
       "declaration": "GaussianAGRS.acceptProb",
       "kind": "junk_value_api",
-      "justification": "The converted factor is a proposal probability in [0,1], hence finite even before clipping."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.proposalMeasure d sigma rho (B (j + 1)), a probability measure with mass at most 1, so no top-to-0 truncation occurs."
     },
     {
       "declaration": "GaussianAGRS.acceptProb",
       "kind": "nat_truncating_sub",
-      "justification": "The likelihood and preceding threshold are reals. Negative residuals are removed by the explicit maximum."
+      "justification": "Static-only match on real subtraction GaussianAGRS.densityRatio sigma rho mu x - GaussianAGRS.algoLevel d sigma rho mu B j in R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.agrsLevel",
       "kind": "division_operator",
-      "justification": "The denominator is wⱼ, initially one and positive at every successor by Contraction 104 and RadialMonotonicity 693."
+      "justification": "Real division by GaussianAGRS.refMass d sigma rho k; under 1 <= d, 0 < sigma, 0 < rho, GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.refMass_zero ensure 0 < GaussianAGRS.refMass d sigma rho k for all k."
     },
     {
       "declaration": "GaussianAGRS.algoLevel",
       "kind": "division_operator",
-      "justification": "At the successor step P(B(j+1))=wⱼ>0 by admissibility and C1."
+      "justification": "Real division by (GaussianAGRS.proposalMeasure d sigma rho (B (k + 1))).toReal; under GaussianAGRS.IsCoveringEqualMass this equals GaussianAGRS.refMass d sigma rho k, which is strictly positive by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.refMass_zero."
     },
     {
       "declaration": "GaussianAGRS.algoLevel",
       "kind": "junk_value_api",
-      "justification": "Each converted B mass is bounded by the total proposal mass one."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.proposalMeasure d sigma rho (B (k + 1)), a probability measure with values in [0, 1], so ENNReal.toReal is exact."
     },
     {
       "declaration": "GaussianAGRS.ballConst",
       "kind": "division_operator",
-      "justification": "Division is real by 2 and by Γ(d/2+1), which is strictly positive at this positive argument."
+      "justification": "Real division by 2 and by Real.Gamma ((d : R) / 2 + 1); for 1 <= d (assumed in GaussianAGRS.theorem_2_contraction_and_slope), (d : R) / 2 + 1 > 0 so Real.Gamma ((d : R) / 2 + 1) > 0 (proved in GaussianAGRS.ballConst_pos)."
     },
     {
       "declaration": "GaussianAGRS.ballMass",
       "kind": "junk_value_api",
-      "justification": "A ball has measure at most one under the Gaussian proposal, so the real mass retains its value."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.proposalMeasure, a probability measure (total mass 1), so ENNReal.toReal is lossless."
     },
     {
       "declaration": "GaussianAGRS.closedBallE",
       "kind": "nat_truncating_sub",
-      "justification": "The vector difference is coordinatewise real subtraction before squaring, including when x lies below the center."
+      "justification": "Static-only match on vector subtraction x - c in Fin d -> R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.condEntropyK",
       "kind": "junk_value_api",
-      "justification": "The zero branch implements 0 log 0. C4 proves positive probabilities and summability of the actual entropy series at fixed μ."
+      "justification": "Real.log is guarded by `if p <= 0 then 0 else -p * Real.log p`, and Summable of the tsum series is explicitly proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition for every GaussianAGRS.IsCoveringEqualMass sequence."
     },
     {
       "declaration": "GaussianAGRS.condMutualInfoXK",
       "kind": "junk_value_api",
-      "justification": "C4 explicitly asserts summability of the weighted conditional divergences. EntropyExcess 850 and 1327 justify their density integrals."
+      "justification": "Summable of the tsum series defining GaussianAGRS.condMutualInfoXK is explicitly proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition under GaussianAGRS.IsCoveringEqualMass."
     },
     {
       "declaration": "GaussianAGRS.crossoverIndex",
       "kind": "junk_value_api",
-      "justification": "IteratedLog 632 proves the set contains its least member with index ≥1, excluding the empty-set default."
+      "justification": "InfSet.sInf on Nat is applied to {j : N | 1 <= j and GaussianAGRS.refNormRadius 1 sigma rho j <= 2 * GaussianAGRS.noiseRatio sigma rho}; nonemptiness and membership of the infimum are proved for all 0 < sigma, 0 < rho in GaussianAGRS.crossoverIndex_mem and GaussianAGRS.lemma_7_post_crossover_mass_bounds."
     },
     {
       "declaration": "GaussianAGRS.denInt",
       "kind": "division_operator",
-      "justification": "The Gaussian exponent divides a real square by the nonzero constant 2."
+      "justification": "Real division by constant 2 in -u ^ 2 / 2; the denominator 2 is strictly nonzero."
     },
     {
       "declaration": "GaussianAGRS.denInt",
       "kind": "junk_value_api",
-      "justification": "The integrand is continuous on the finite interval. IteratedLog 96 proves strict positivity for y>0."
+      "justification": "intervalIntegral integrates the continuous function u |-> exp(-u ^ 2 / 2) on [0, y], which is always interval-integrable on every compact interval."
     },
     {
       "declaration": "GaussianAGRS.densityPeak",
       "kind": "division_operator",
-      "justification": "Both 2 and 2σ² are positive. The dimension is cast before real division in the power."
+      "justification": "Real division by 2 and by 2 * sigma ^ 2; under 0 < sigma (assumed in all theorems referencing GaussianAGRS.densityPeak), 2 * sigma ^ 2 > 0."
     },
     {
       "declaration": "GaussianAGRS.densityRatio",
       "kind": "division_operator",
-      "justification": "Positive σ and ρ give σ²>0 and 2ρ²v/σ²>0 in the exponent."
+      "justification": "Real division by sigma ^ 2 and by 2 * (rho ^ 2 * (sigma ^ 2 + rho ^ 2) / sigma ^ 2); under 0 < sigma and 0 < rho, both denominators are strictly positive."
     },
     {
       "declaration": "GaussianAGRS.densityRatio",
       "kind": "nat_truncating_sub",
-      "justification": "The subtraction of the mode is in the real vector space before normSq."
+      "justification": "Static-only match on vector subtraction x - GaussianAGRS.modeCenter sigma rho mu in Fin d -> R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.expectedNegLogBeta",
       "kind": "junk_value_api",
-      "justification": "C4 proves a positive clipped value almost surely at the accepted pair and integrability of its negative log. Zero on rejected regions cannot change this expectation."
+      "justification": "MeasureTheory.integral and Real.log are guarded by GaussianAGRS.theorem_4_entropy_and_excess_decomposition, which explicitly proves Integrable of the integrand and a.s. membership of GaussianAGRS.acceptProb in Set.Ioc 0 1 (and a.s. finiteness of GaussianAGRS.stopTime)."
     },
     {
       "declaration": "GaussianAGRS.expectedNegLogMass",
       "kind": "junk_value_api",
-      "justification": "At finite K the proposal mass is in (0,1] by C1. The infinite-time event is null and C4 proves integrability of this log cost."
+      "justification": "MeasureTheory.integral, Real.log, and ENNReal.toReal are guarded by GaussianAGRS.theorem_4_entropy_and_excess_decomposition and GaussianAGRS.theorem_1_rearrangement_and_correctness: GaussianAGRS.proposalMeasure is a probability measure, GaussianAGRS.stopTime < top a.s., B (j + 1) has positive mass GaussianAGRS.refMass d sigma rho j, and Integrable of the integrand is explicitly proved."
     },
     {
       "declaration": "GaussianAGRS.expectedNegLogSurv",
       "kind": "junk_value_api",
-      "justification": "At the accepted layer survival lies in (0,1] almost surely. C4 supplies the negative-log integrability statement."
+      "justification": "MeasureTheory.integral and Real.log are guarded by GaussianAGRS.theorem_4_entropy_and_excess_decomposition, which explicitly proves Integrable of the integrand and a.s. membership of GaussianAGRS.algoSurvival in Set.Ioc 0 1."
     },
     {
       "declaration": "GaussianAGRS.expectedRuntime",
       "kind": "junk_value_api",
-      "justification": "C1 eliminates infinite time almost surely. AlgorithmCore 979 gives the summable tail identity and EntropyExcess 207 proves integrability in every allowed dimension."
+      "justification": "MeasureTheory.integral is guarded by explicit Integrable conclusions in GaussianAGRS.theorem_2_contraction_and_slope and GaussianAGRS.theorem_3_iterated_log_law (and GaussianAGRS.stopTime < top a.s. in GaussianAGRS.theorem_1_rearrangement_and_correctness ensures ENat.toNat does not drop positive mass)."
     },
     {
       "declaration": "GaussianAGRS.gammaRate",
       "kind": "division_operator",
-      "justification": "The real dimension d≥1 and constant 2 are nonzero denominators."
+      "justification": "Real division by 2 and by (d : R); under 1 <= d (assumed in GaussianAGRS.theorem_2_contraction_and_slope), (d : R) >= 1 > 0."
     },
     {
       "declaration": "GaussianAGRS.gammaRate",
       "kind": "junk_value_api",
-      "justification": "The argument 1+2/d exceeds one, giving a positive rate. See Contraction 78–90."
+      "justification": "Real.log is applied to 1 + 2 / (d : R), which is strictly greater than 1 whenever 1 <= d."
     },
     {
       "declaration": "GaussianAGRS.iterLog",
       "kind": "junk_value_api",
-      "justification": "Each step before stopping takes log of an argument greater than one. Later iterations cannot change the first crossing by IteratedLog 1100–1126."
+      "justification": "Real.log is iterated in GaussianAGRS.iterLog; inside GaussianAGRS.logStar, iteration stops at the first n with GaussianAGRS.iterLog n x <= 1, so for x > 0 every Real.log argument prior to stopping is strictly greater than 1."
     },
     {
       "declaration": "GaussianAGRS.klGauss",
       "kind": "junk_value_api",
-      "justification": "GaussianSetup 175, 295 and 437 give a positive likelihood, change of measure and integrable log under Qμ."
+      "justification": "GaussianAGRS.densityRatio sigma rho mu x > 0 everywhere for 0 < sigma, 0 < rho, and MeasureTheory.Integrable of x |-> Real.log (GaussianAGRS.densityRatio sigma rho mu x) under GaussianAGRS.targetMeasure is explicitly proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
       "declaration": "GaussianAGRS.klMeasures",
       "kind": "junk_value_api",
-      "justification": "EntropyExcess 850 and 1295–1413 establish a finite conditional density relative to Qμ and weighted log integrability. Its zero set is null under the numerator measure."
+      "justification": "Whenever GaussianAGRS.klMeasures is evaluated in GaussianAGRS.condMutualInfoXK and GaussianAGRS.theorem_4_entropy_and_excess_decomposition, GaussianAGRS.condOutputLaw is proved absolutely continuous with respect to GaussianAGRS.targetMeasure, its Radon-Nikodym derivative is bounded a.e. by 1 / GaussianAGRS.pmfK < top (GaussianAGRS.condOutputLaw_rnDeriv_le), and Integrable of Real.log ((rnDeriv).toReal) is explicitly proved."
     },
     {
       "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
       "kind": "division_operator",
-      "justification": "The divided ODE uses z>0. The other denominators d, d²(d+2), f₁(x) for x≥0 and M(z)=f₁(z²) are positive by d≥1 and SphericalMGF 243."
+      "justification": "Real divisions by z (with explicit 0 < z), GaussianAGRS.sphMGF d z (proved >= 1 in GaussianAGRS.sphMGF_ge_one), GaussianAGRS.sphF1 d x (proved >= 1 on [0, infty)), (d : R), and (d : R)^2 * ((d : R) + 2) (all > 0 under 1 <= d); no division by zero occurs."
     },
     {
       "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
       "kind": "junk_value_api",
-      "justification": "SphericalMGF 205–229 and 409–418 give analytic series and regularity on an open set containing the nonnegative axis, including the ordinary derivatives at zero."
+      "justification": "deriv is applied to GaussianAGRS.sphMGF d (entire on R by GaussianAGRS.contDiff_sphMGF) and GaussianAGRS.sphW d (real-analytic on a neighborhood of [0, infty) by GaussianAGRS.contDiffOn_sphW_posF1), so totalized deriv equals the genuine derivative at every evaluation point."
     },
     {
       "declaration": "GaussianAGRS.lemma_5_spherical_mgf_riccati",
       "kind": "nat_truncating_sub",
-      "justification": "Both d−1 and d−2 use real casts first. In dimension one the latter is −1. The Riccati residual is also real."
+      "justification": "Static-only match on real subtractions ((d : R) - 1), ((d : R) - 2), and x - ... in R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
       "kind": "division_operator",
-      "justification": "The MGF in the radius derivative equals f₁ at a square and is at least one even for negative shifts by SphericalMGF 211–249."
+      "justification": "Real division by GaussianAGRS.sphMGF d (a * GaussianAGRS.stdBallRadius d a u), which is >= 1 > 0 for all d >= 1 and real arguments by GaussianAGRS.sphMGF_ge_one."
     },
     {
       "declaration": "GaussianAGRS.lemma_6_radius_flow_and_concavity",
       "kind": "junk_value_api",
-      "justification": "SphericalMGF 292, 1396 and 1444–1457 give the MGF derivative, actual shift derivative and analytic transfer on positive inputs."
+      "justification": "deriv is applied to GaussianAGRS.sphMGF d (entire by GaussianAGRS.contDiff_sphMGF) and GaussianAGRS.phiTransfer d a2 a1 (proved ContDiffOn R top on Set.Ioi 0 in the same conjunct of GaussianAGRS.lemma_6_radius_flow_and_concavity), so deriv agrees with the classical derivative everywhere evaluated."
     },
     {
       "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
       "kind": "division_operator",
-      "justification": "All denominators are positive real constants including √2. The mass exponents divide after casting n to real."
+      "justification": "Real divisions by constants 3, 2, 20, 5 and by Real.sqrt 2 > 0; all denominators are strictly positive."
     },
     {
       "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
       "kind": "junk_value_api",
-      "justification": "The displayed square root has argument 2. IteratedLog 227–235 also establishes the positive step radicand on the open domain."
+      "justification": "Real.sqrt is applied to the positive constant 2."
     },
     {
       "declaration": "GaussianAGRS.lemma_7_post_crossover_mass_bounds",
       "kind": "nat_truncating_sub",
-      "justification": "The polynomial factor 1−(2/3)y² is real, and −n/2 negates the real cast."
+      "justification": "Static-only match on real subtraction 1 - (2 / 3) * y ^ 2 and negation -(n : R) / 2 in R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
       "kind": "division_operator",
-      "justification": "Every wⱼ is positive by C1. The decimal coefficient and both exponents use real division by positive constants."
+      "justification": "Real divisions by constants 10, 2 and by GaussianAGRS.refMass 1 sigma rho j, which is strictly positive for all 0 < sigma, 0 < rho and j : N by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.refMass_zero."
     },
     {
       "declaration": "GaussianAGRS.lemma_8_coupling_and_level_bounds",
       "kind": "nat_truncating_sub",
-      "justification": "At Challenge 714 k≤J so J−k is exact. At 717 natural k−J implements (k−J)₊, with the cast preceding division by two."
+      "justification": "Genuine HSub.hSub at Nat occurs twice: first in GaussianAGRS.crossoverIndex sigma rho - k under the explicit hypothesis k <= GaussianAGRS.crossoverIndex sigma rho (so no underflow occurs), and second in k - GaussianAGRS.crossoverIndex sigma rho for 1 <= k where Nat truncation intentionally implements the nonnegative part (k - J)_+ = max(k - J, 0) matching Lemma 3.2 / L8."
     },
     {
       "declaration": "GaussianAGRS.logStar",
       "kind": "junk_value_api",
-      "justification": "IteratedLog 1080 supplies an iterate ≤1. The minimum is zero precisely for inputs already ≤1 by line 1100."
+      "justification": "InfSet.sInf on Nat is applied to {n : N | GaussianAGRS.iterLog n x <= 1}; nonemptiness for every real x is proved in GaussianAGRS.exists_iterLog_le_one."
     },
     {
       "declaration": "GaussianAGRS.margEntropyK",
       "kind": "junk_value_api",
-      "justification": "EntropyExcess 423 proves positive mixed masses summing to one. C4 gives summability of the marginal entropy series with the usual zero convention."
+      "justification": "Real.log is guarded by `if p <= 0 then 0 else -p * Real.log p`, and Summable of the tsum series is explicitly proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition for every Borel equal-mass covering family."
     },
     {
       "declaration": "GaussianAGRS.margPmfK",
       "kind": "junk_value_api",
-      "justification": "EntropyExcess 423–438 proves continuity and domination by one for the layer probabilities under the prior, ensuring integrability."
+      "justification": "MeasureTheory.Integrable of mu |-> GaussianAGRS.pmfK d sigma rho mu (B mu) (j + 1) under GaussianAGRS.priorMeasure d sigma is explicitly proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition for every j : N."
     },
     {
       "declaration": "GaussianAGRS.modeCenter",
       "kind": "division_operator",
-      "justification": "Positive σ implies σ²>0 for every coordinate scaling."
+      "justification": "Real division by sigma ^ 2; under 0 < sigma (assumed in all theorems referencing GaussianAGRS.modeCenter), sigma ^ 2 > 0."
     },
     {
       "declaration": "GaussianAGRS.mutualInfo",
       "kind": "division_operator",
-      "justification": "The dimension is converted to real and divided by the positive constant 2."
+      "justification": "Real division by constant 2 in (d : R) / 2; denominator is nonzero."
     },
     {
       "declaration": "GaussianAGRS.mutualInfo",
       "kind": "junk_value_api",
-      "justification": "The variance ratio is positive, so ln(1+λ) has argument greater than one."
+      "justification": "Real.log is applied to 1 + GaussianAGRS.snrRatio sigma rho, which is strictly greater than 1 whenever 0 < sigma and 0 < rho."
     },
     {
       "declaration": "GaussianAGRS.mutualInfoKMu",
       "kind": "division_operator",
-      "justification": "EntropyExcess 423 proves qₖ>0 for every positive layer. The ratio is also guarded before division."
+      "justification": "Real division p / q is guarded by `if p <= 0 or q <= 0 then 0 else p * Real.log (p / q)`, so q = 0 never enters the division branch."
     },
     {
       "declaration": "GaussianAGRS.mutualInfoKMu",
       "kind": "junk_value_api",
-      "justification": "The probabilities are positive. EntropyExcess 1962–2099 sums the nonnegative correction p log(p/q)+q−p almost everywhere and cancels the normalized masses. C4 proves prior integrability."
+      "justification": "Real.log is guarded by `if p <= 0 or q <= 0`, a.e. Summable of the inner tsum and MeasureTheory.Integrable of the outer Bochner integral under GaussianAGRS.priorMeasure d sigma are both explicitly proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
       "declaration": "GaussianAGRS.noiseRatio",
       "kind": "division_operator",
-      "justification": "GaussianSetup 129–146 gives s_P>0 and t in (0,1)."
+      "justification": "Real division by GaussianAGRS.proposalStd sigma rho; under 0 < sigma, 0 < rho, sigma ^ 2 + rho ^ 2 > 0 so GaussianAGRS.proposalStd sigma rho > 0."
     },
     {
       "declaration": "GaussianAGRS.numInt",
       "kind": "division_operator",
-      "justification": "The exponent divides the real square (tu)² by the positive constant 2."
+      "justification": "Real division by constant 2 in -(t * u) ^ 2 / 2; denominator is nonzero."
     },
     {
       "declaration": "GaussianAGRS.numInt",
       "kind": "junk_value_api",
-      "justification": "The integrand is continuous on each bounded integration interval. IteratedLog 107–155 proves Nₜ>D>0 at positive y for 0<t<1."
+      "justification": "intervalIntegral integrates the continuous function u |-> exp(-(t * u) ^ 2 / 2) on [0, y], which is always interval-integrable."
     },
     {
       "declaration": "GaussianAGRS.phiTransfer",
       "kind": "junk_value_api",
-      "justification": "L6 uses y>0, so √y is a positive radius whose ball mass lies in (0,1)."
+      "justification": "Real.sqrt is applied to y1; GaussianAGRS.lemma_6_radius_flow_and_concavity quantifies over 0 < y1, where Real.sqrt y1 > 0."
     },
     {
       "declaration": "GaussianAGRS.pmfK",
       "kind": "junk_value_api",
-      "justification": "AlgorithmCore 310 normalizes the path law on admissible bounds. Its layer probabilities are finite."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.agrsLaw d sigma rho B, which is proved to be a probability measure in GaussianAGRS.agrsLaw_isProb under GaussianAGRS.IsCoveringEqualMass, so ENNReal.toReal is lossless."
     },
     {
       "declaration": "GaussianAGRS.proposalCDF1D",
       "kind": "junk_value_api",
-      "justification": "A Gaussian probability of a left ray is finite. RadialMonotonicity 1666 places it strictly between zero and one."
+      "justification": "ENNReal.toReal is applied to ProbabilityTheory.gaussianReal (a probability measure of total mass 1), so ENNReal.toReal is lossless."
     },
     {
       "declaration": "GaussianAGRS.proposalStd",
       "kind": "junk_value_api",
-      "justification": "σ²+ρ² is positive and GaussianSetup 129–132 verifies positivity and the square identity."
+      "justification": "Real.sqrt is applied to sigma ^ 2 + rho ^ 2 >= 0, which is strictly positive whenever 0 < sigma and 0 < rho."
     },
     {
       "declaration": "GaussianAGRS.radiusInv",
       "kind": "junk_value_api",
-      "justification": "Nonnegative radii give a lower bound. SphericalMGF 1256–1296 and RadialMonotonicity 153–216 give attained inverses on (0,1). Zero itself works at u=0."
+      "justification": "InfSet.sInf on R is applied to {R : R | 0 <= R and u <= GaussianAGRS.ballMass d sigma rho mu R}; for u in (0, 1), GaussianAGRS.ballMass_radiusInv and GaussianAGRS.theorem_1_rearrangement_and_correctness prove this is the exact two-sided inverse of GaussianAGRS.ballMass."
     },
     {
       "declaration": "GaussianAGRS.rearrangement",
       "kind": "division_operator",
-      "justification": "The radial exponent uses real λ divided by 2."
+      "justification": "Real division by constant 2 in GaussianAGRS.snrRatio sigma rho / 2; denominator is nonzero."
     },
     {
       "declaration": "GaussianAGRS.refLevel",
       "kind": "division_operator",
-      "justification": "The denominator is the mass of the current centered set, starting at one and remaining positive by RadialMonotonicity 693."
+      "justification": "Real division by (GaussianAGRS.proposalMeasure d sigma rho (GaussianAGRS.superlevelSet d sigma rho 0 L)).toReal = GaussianAGRS.refMass d sigma rho k, which is strictly positive for all k under 1 <= d, 0 < sigma, 0 < rho by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.refMass_zero."
     },
     {
       "declaration": "GaussianAGRS.refLevel",
       "kind": "junk_value_api",
-      "justification": "The centered event has finite proposal probability at every step, so its real conversion is exact."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.proposalMeasure (a probability measure of total mass 1), so ENNReal.toReal is lossless."
     },
     {
       "declaration": "GaussianAGRS.refMass",
       "kind": "junk_value_api",
-      "justification": "The measure is bounded by total proposal mass one and the zeroth set has full mass."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.proposalMeasure (a probability measure of total mass 1), so ENNReal.toReal is lossless."
     },
     {
       "declaration": "GaussianAGRS.refNormRadius",
       "kind": "division_operator",
-      "justification": "Only k≥1 enters the radius assertions. Then λ>0 and the centered level is strictly positive by C1."
+      "justification": "Real divisions by GaussianAGRS.snrRatio sigma rho and GaussianAGRS.refLevel d sigma rho k; for 1 <= d, 0 < sigma, 0 < rho, and 1 <= k (as quantified in GaussianAGRS.theorem_2_contraction_and_slope and GaussianAGRS.lemma_7_post_crossover_mass_bounds), both denominators are strictly positive."
     },
     {
       "declaration": "GaussianAGRS.refNormRadius",
       "kind": "junk_value_api",
-      "justification": "For k≥1 the peak exceeds the positive level. The log and radicand are positive. The whole initial space is handled separately."
+      "justification": "Real.log and Real.sqrt are applied to GaussianAGRS.densityPeak d sigma rho 0 / GaussianAGRS.refLevel d sigma rho k > 1 (since 0 < GaussianAGRS.refLevel d sigma rho k < GaussianAGRS.densityPeak d sigma rho 0 for k >= 1 by GaussianAGRS.theorem_1_rearrangement_and_correctness), so both arguments are strictly positive."
     },
     {
       "declaration": "GaussianAGRS.scaledRad",
       "kind": "division_operator",
-      "justification": "GaussianSetup 139–146 places t strictly between zero and one for the required scales."
+      "justification": "Real division by GaussianAGRS.noiseRatio sigma rho, which lies in (0, 1) (hence strictly positive) for all 0 < sigma, 0 < rho."
     },
     {
       "declaration": "GaussianAGRS.scaledStep",
       "kind": "division_operator",
-      "justification": "0<t<1 ensures 1−t²>0. IteratedLog 96 gives a positive denominator integral on y>0."
+      "justification": "Real divisions by 1 - t ^ 2 and GaussianAGRS.denInt y; for 0 < t < 1 and 0 < y (as assumed in GaussianAGRS.lemma_7_post_crossover_mass_bounds), 1 - t ^ 2 > 0 and GaussianAGRS.denInt y > 0 (GaussianAGRS.denInt_pos)."
     },
     {
       "declaration": "GaussianAGRS.scaledStep",
       "kind": "junk_value_api",
-      "justification": "IteratedLog 107 and 227–235 establish a ratio above one, making the logarithm and radicand positive."
+      "justification": "Real.log and Real.sqrt are applied to GaussianAGRS.numInt t y / GaussianAGRS.denInt y > 1 for 0 < t < 1 and 0 < y, so both arguments are strictly positive."
     },
     {
       "declaration": "GaussianAGRS.snrRatio",
       "kind": "division_operator",
-      "justification": "ρ>0 excludes a zero noise variance."
+      "justification": "Real division by rho ^ 2; under 0 < rho (assumed in all theorems), rho ^ 2 > 0."
     },
     {
       "declaration": "GaussianAGRS.sphCoeff",
       "kind": "division_operator",
-      "justification": "For every product index j the denominator d+2j is at least one, with real arithmetic."
+      "justification": "Real division by (d : R) + 2 * (j : R); under 1 <= d (assumed in GaussianAGRS.lemma_5_spherical_mgf_riccati), (d : R) + 2 * (j : R) >= 1 > 0 for every j : N."
     },
     {
       "declaration": "GaussianAGRS.sphF1",
       "kind": "division_operator",
-      "justification": "The real cast of (2n)! is positive even at n=0."
+      "justification": "Real division by (Nat.factorial (2 * n) : R), which is strictly positive (>= 1) for every n : N."
     },
     {
       "declaration": "GaussianAGRS.sphF1",
       "kind": "junk_value_api",
-      "justification": "SphericalMGF 67 and 189–211 bound the coefficients by a factorial series, giving convergence for every input."
+      "justification": "tsum defines an entire power series on R, proved summable and smooth in GaussianAGRS.contDiff_sphF1."
     },
     {
       "declaration": "GaussianAGRS.sphF2",
       "kind": "division_operator",
-      "justification": "The real cast of (2n+1)! is positive at all indices."
+      "justification": "Real division by (Nat.factorial (2 * n + 1) : R), which is strictly positive (>= 1) for every n : N."
     },
     {
       "declaration": "GaussianAGRS.sphF2",
       "kind": "junk_value_api",
-      "justification": "SphericalMGF 67 and 197–208 give the shifted factorial bound and analytic series, excluding a divergent sum."
+      "justification": "tsum defines an entire power series on R, proved summable and smooth in GaussianAGRS.contDiff_sphF2."
     },
     {
       "declaration": "GaussianAGRS.sphMGF",
       "kind": "division_operator",
-      "justification": "Every factorial (2n)! is positive and stays positive under the real cast."
+      "justification": "Real division by (Nat.factorial (2 * n) : R), which is strictly positive (>= 1) for every n : N."
     },
     {
       "declaration": "GaussianAGRS.sphMGF",
       "kind": "junk_value_api",
-      "justification": "RadialIntegral 108 proves summability for every real argument at d≥1."
+      "justification": "tsum defines an entire power series on R, proved summable in GaussianAGRS.summable_sphMGF_term and equal to the spherical average in GaussianAGRS.lemma_5_spherical_mgf_riccati."
     },
     {
       "declaration": "GaussianAGRS.sphW",
       "kind": "division_operator",
-      "justification": "SphericalMGF 243–249 proves f₁≥1 on x≥0, and continuity preserves nonvanishing near zero."
+      "justification": "Real division by GaussianAGRS.sphF1 d x; for 1 <= d and 0 <= x (as assumed in GaussianAGRS.lemma_5_spherical_mgf_riccati), GaussianAGRS.sphF1 d x >= 1 > 0."
     },
     {
       "declaration": "GaussianAGRS.stdBallMass",
       "kind": "junk_value_api",
-      "justification": "The product standard normal is a probability measure, bounding each converted ball mass by one."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.stdGauss d, a probability measure (total mass 1), so ENNReal.toReal is lossless."
     },
     {
       "declaration": "GaussianAGRS.stdBallRadius",
       "kind": "junk_value_api",
-      "justification": "SphericalMGF 1256–1291 supplies a positive attaining radius for 0<u<1 and the inverse identities. The infimum is bounded below by zero."
+      "justification": "InfSet.sInf on R is applied to {R : R | 0 <= R and u <= GaussianAGRS.stdBallMass d a R}; GaussianAGRS.lemma_6_radius_flow_and_concavity proves exact left and right inverse identities with GaussianAGRS.stdBallMass d a on (0, 1)."
     },
     {
       "declaration": "GaussianAGRS.stopTime",
       "kind": "junk_value_api",
-      "justification": "The extended natural infimum of no acceptances is infinity as intended. C1 proves that event null for every admissible sequence."
+      "justification": "InfSet.sInf on ENat maps the empty set to top, matching the mathematical convention K = infty when never accepted; GaussianAGRS.theorem_1_rearrangement_and_correctness proves GaussianAGRS.stopTime < top almost surely under GaussianAGRS.agrsLaw."
     },
     {
       "declaration": "GaussianAGRS.survivalAt",
       "kind": "junk_value_api",
-      "justification": "Both the proposal and target assign finite probability to every superlevel, so both conversions preserve the masses."
+      "justification": "ENNReal.toReal is applied to GaussianAGRS.targetMeasure and GaussianAGRS.proposalMeasure, both probability measures (total mass 1), so ENNReal.toReal is lossless."
     },
     {
       "declaration": "GaussianAGRS.survivalAt",
       "kind": "nat_truncating_sub",
-      "justification": "The two masses are converted to reals before forming Qμ(H)−L P(H), with no truncation."
+      "justification": "Static-only match on real subtraction in R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.theorem_1_rearrangement_and_correctness",
       "kind": "junk_value_api",
-      "justification": "The proposal and normalized path probabilities are finite. SphericalMGF 1721 gives analytic transfer on the open interval, validating the ordinary second derivative."
+      "justification": "deriv is applied to GaussianAGRS.transferMap on Set.Ioo 0 (GaussianAGRS.densityPeak d sigma rho mu1), where ContDiffOn R top is proved in the same conjunct; ENNReal.toReal is applied only to the probability measures GaussianAGRS.proposalMeasure and GaussianAGRS.agrsLaw."
     },
     {
       "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
       "kind": "division_operator",
-      "justification": "Positive scales and d≥1 ensure λ, d+2, γ and ln 3 are positive. GaussianSetup 508 proves strictly positive KL even at the centered mean."
+      "justification": "Real divisions by GaussianAGRS.snrRatio, (d : R) + 2, GaussianAGRS.gammaRate, Real.log 3, and GaussianAGRS.klGauss; all denominators are strictly positive under 1 <= d, 0 < sigma, 0 < rho (with GaussianAGRS.klGauss > 0 from GaussianAGRS.klGauss_pos)."
     },
     {
       "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
       "kind": "junk_value_api",
-      "justification": "The logarithms use positive 1+λ, 3 and the positive Gamma-based volume constant. The positive part is an explicit maximum."
+      "justification": "Real.log is applied to 1 + GaussianAGRS.snrRatio > 1, GaussianAGRS.ballConst d > 0 (GaussianAGRS.ballConst_pos), and 3 > 1; all arguments are strictly positive."
     },
     {
       "declaration": "GaussianAGRS.theorem_2_contraction_and_slope",
       "kind": "nat_truncating_sub",
-      "justification": "The slope error is a real difference inside an absolute value. Indexing by j+1 avoids predecessor truncation."
+      "justification": "Static-only match on real subtraction inside absolute value and negation -GaussianAGRS.gammaRate d * (j : R) in R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
       "kind": "division_operator",
-      "justification": "The scale variance, t, ln(1/t), ln 3, KL and πe are positive, and 1+θ≥1 for finite θ. Near the left limit 0<t<1 eventually."
+      "justification": "Real divisions by GaussianAGRS.noiseRatio, (sigma^2 + rho^2) * Real.log 3, 2 * Real.log (1 / GaussianAGRS.noiseRatio), GaussianAGRS.klGauss, 1 + theta (theta >= 0), Real.pi * Real.exp 1, (1/4) * (1 - t^2)^2, (1 - t)^2, and (1 - t); all denominators are strictly positive under 0 < sigma, 0 < rho (so 0 < t < 1 and GaussianAGRS.klGauss > 0)."
     },
     {
       "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
       "kind": "junk_value_api",
-      "justification": "Both expectations carry integrability clauses. Positive scales ensure the log arguments are positive. The left limit eventually has 1−t²>0 and the limiting square root has positive argument."
+      "justification": "Real.log is applied to 3 and 1 / GaussianAGRS.noiseRatio > 1; Real.sqrt is applied to 1 - t^2 (for t in (0, 1) in nhdsWithin 1 (Iio 1)) and 2 / (pi * e) > 0; MeasureTheory.Integrable of GaussianAGRS.expectedRuntime under GaussianAGRS.priorMeasure is explicitly proved in the same theorem."
     },
     {
       "declaration": "GaussianAGRS.theorem_3_iterated_log_law",
       "kind": "nat_truncating_sub",
-      "justification": "The crossover lower bound subtracts two in ℤ. Runtime differences, normalized errors and 1−t² are real."
+      "justification": "Static-only match on Int subtraction (GaussianAGRS.logStar _ : Z) - 2 (explicitly cast to Z to prevent Nat underflow) and real subtractions in R; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
       "kind": "division_operator",
-      "justification": "Variance and ln 3 are positive. Constants divide by 10 and the marginal probability in the information ratio is positive by EntropyExcess 423."
+      "justification": "Real divisions by (sigma^2 + rho^2) * Real.log 3, 2 * (sigma^2 + rho^2), and constants 10; all denominators are strictly positive under 0 < sigma, 0 < rho."
     },
     {
       "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
       "kind": "junk_value_api",
-      "justification": "C4 supplies summability, integrability and almost sure positive log arguments for the realized costs. EntropyExcess 1962–2099 controls the inner information sum. Lines 757–774 exhibit scales (1,1) and the common bound ln(26.2)+1<4.3 for the supremum."
+      "justification": "All Bochner integrals and tsum series have explicit MeasureTheory.Integrable and Summable conjuncts in GaussianAGRS.theorem_4_entropy_and_excess_decomposition; Real.log arguments are positive a.e. or explicitly guarded; ENNReal.toReal is applied to probability measures or a.e. bounded Radon-Nikodym derivatives; and the sSup set in Part 2 is nonempty (e.g. sigma = rho = 1) and uniformly bounded above by 43 / 10 (proved in Part 2's first conjunct)."
     },
     {
       "declaration": "GaussianAGRS.theorem_4_entropy_and_excess_decomposition",
       "kind": "nat_truncating_sub",
-      "justification": "Both indices are cast to reals before taking differences, absolute values or positive parts. All cost offsets are real."
+      "justification": "Static-only match on real subtractions after casting Nat to R in max ((GaussianAGRS.crossoverIndex : R) - ((GaussianAGRS.stopTime).toNat : R)) 0 and related real expressions; no Nat truncating subtraction occurs."
     },
     {
       "declaration": "GaussianAGRS.tildeK",
       "kind": "junk_value_api",
-      "justification": "The extended infimum permits infinity on an empty set. L8 proves finite time with probability one under the independent target and uniform law."
+      "justification": "InfSet.sInf on ENat maps the empty set to top; GaussianAGRS.lemma_8_coupling_and_level_bounds explicitly proves GaussianAGRS.coupleMeasure {p | GaussianAGRS.tildeK < top} = 1."
     },
     {
       "declaration": "GaussianAGRS.transferMap",
       "kind": "division_operator",
-      "justification": "The open interval has x>0 and positive scales ensure λ>0."
+      "justification": "Real divisions by GaussianAGRS.snrRatio sigma rho and x; under 0 < sigma, 0 < rho, and x in Set.Ioo 0 (GaussianAGRS.densityPeak d sigma rho mu1) (assumed in GaussianAGRS.theorem_1_rearrangement_and_correctness), both denominators are strictly positive."
     },
     {
       "declaration": "GaussianAGRS.transferMap",
       "kind": "junk_value_api",
-      "justification": "For 0<x<peak the peak-to-input ratio exceeds one. The resulting positive radius has interior mass, so the inverse composition is valid."
+      "justification": "Real.log and Real.sqrt are applied to GaussianAGRS.densityPeak d sigma rho mu1 / x > 1 on Set.Ioo 0 (GaussianAGRS.densityPeak d sigma rho mu1), so both arguments are strictly positive."
     }
   ],
   "domain_model_checks": [
     {
-      "decl": "GaussianAGRS.normSq",
+      "decl": "GaussianAGRS.algoSurvival",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:40",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1); this write-up, Section 2 (Setup and Definitions, Item 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The sum over Fin d squares every coordinate, giving squared Euclidean length even though the ambient function norm can differ."
-    },
-    {
-      "decl": "GaussianAGRS.proposalStd",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:38-39",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The positive square root of the sum of variances is the proposal scale s_P."
-    },
-    {
-      "decl": "GaussianAGRS.snrRatio",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:39",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The ratio uses squared scales σ²/ρ², so λ is a variance ratio."
-    },
-    {
-      "decl": "GaussianAGRS.noiseRatio",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:39",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Dividing ρ by s_P gives t in (0,1). Every such t occurs with ρ=t and σ=√(1−t²)."
-    },
-    {
-      "decl": "GaussianAGRS.proposalMeasure",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:43",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The finite product uses centered Gaussian coordinates of variance σ²+ρ² and hence covariance vI."
-    },
-    {
-      "decl": "GaussianAGRS.targetMeasure",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:43",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Coordinate i has mean μᵢ and variance ρ² independently. The mean ranges over all real vectors."
-    },
-    {
-      "decl": "GaussianAGRS.priorMeasure",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:49",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The law on means has independent centered Gaussian coordinates of variance σ²."
-    },
-    {
-      "decl": "GaussianAGRS.modeCenter",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:46",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Multiplication by v/σ² acts on each coordinate of μ and locates the likelihood maximum."
-    },
-    {
-      "decl": "GaussianAGRS.densityPeak",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:44-46",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The real exponent d/2 and exponential of ‖μ‖²/(2σ²) give the peak attained at ν. See GaussianSetup 169–208."
-    },
-    {
-      "decl": "GaussianAGRS.densityRatio",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:43-46",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The exponent uses κ²=ρ²v/σ² per target line 20. GaussianSetup 295 proves the target equals the proposal weighted by this ratio."
-    },
-    {
-      "decl": "GaussianAGRS.klGauss",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:47-48",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The integral of log r uses Qμ. GaussianSetup 437–508 proves integrability, the closed form and strict positivity."
-    },
-    {
-      "decl": "GaussianAGRS.mutualInfo",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:48-49",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The specified Gaussian channel value is (d/2) ln(1+λ). GaussianSetup 565 identifies it with prior mean KL. A separate marginalization theorem is outside this definition."
-    },
-    {
-      "decl": "GaussianAGRS.closedBallE",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:40",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "On R≥0 the squared distance test includes exactly the closed Euclidean ball, including its boundary."
-    },
-    {
-      "decl": "GaussianAGRS.ballMass",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The proposal measures a ball centered at ν with physical radius s_P R. GaussianSetup 747 verifies the standardization."
-    },
-    {
-      "decl": "GaussianAGRS.radiusInv",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The infimum ranges over nonnegative radii attaining at least u. Strict increase and continuity give the inverse for 0<u<1 and zero is feasible at u=0."
-    },
-    {
-      "decl": "GaussianAGRS.rearrangement",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67-68",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The peak times exp(−λRμ(u)²/2) uses the inverse mass radius on the open probability interval."
-    },
-    {
-      "decl": "GaussianAGRS.transferMap",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:85-87",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Solving the first likelihood for its radius and taking its mass inverts the first rearrangement. The second mean then supplies the output. See RadialMonotonicity 153–279."
-    },
-    {
-      "decl": "GaussianAGRS.superlevelSet",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:56",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The weak inequality includes equality and at level zero covers all points."
-    },
-    {
-      "decl": "GaussianAGRS.survivalAt",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:56",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Both masses use the same superlevel set. The real difference Qμ(H)−L P(H) gives the residual mass."
-    },
-    {
-      "decl": "GaussianAGRS.refLevel",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:60-61",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The initial level is zero. The successor adds centered survival divided by the current centered proposal mass."
-    },
-    {
-      "decl": "GaussianAGRS.refMass",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:60-61",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "This is P evaluated on the centered superlevel at its own threshold. In particular w₀=1 by Contraction 104."
-    },
-    {
-      "decl": "GaussianAGRS.agrsLevel",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:62-63",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The translated update starts at zero and divides its residual by centered wⱼ, independently of the translated set size."
-    },
-    {
-      "decl": "GaussianAGRS.agrsSurvival",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:62-63",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Index j+1 evaluates the translated residual at Lⱼ. Thus step one uses the full initial mass. Step zero is unused."
-    },
-    {
-      "decl": "GaussianAGRS.proposalCDF1D",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:49",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The left ray ending at x includes x and is measured under the scalar proposal of variance v."
-    },
-    {
-      "decl": "GaussianAGRS.shiftedCDFSet",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:91",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Equality with a translated CDF value at some member of the reference set implements the full preimage in the single coordinate."
+      "notes": "Defines GaussianAGRS.algoSurvival d sigma rho mu B on Nat by the placeholder 1 at index 0 and GaussianAGRS.survivalAt d sigma rho mu (GaussianAGRS.algoLevel d sigma rho mu B k) at index k + 1. It imposes no parameter or bound-sequence hypotheses; those hypotheses are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
     },
     {
       "decl": "GaussianAGRS.algoLevel",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:52-56",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1); this write-up, Section 2 (Setup and Definitions, Item 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The update from j to j+1 uses the actual mass of B(j+1). AlgorithmCore 51 derives agreement with the centered mass schedule on admissible bounds."
+      "notes": "Defines GaussianAGRS.algoLevel d sigma rho mu B recursively on Nat by 0 at 0 and L + GaussianAGRS.survivalAt d sigma rho mu L / (GaussianAGRS.proposalMeasure d sigma rho (B (k + 1))).toReal at k + 1, leaving B 0 unconstrained. It assumes no parameter or bound-sequence hypotheses, applying Lean's real division (a / 0 = 0) and ENNReal.toReal (top |-> 0) conventions; parameter and bound-sequence hypotheses are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
     },
     {
-      "decl": "GaussianAGRS.algoSurvival",
+      "decl": "GaussianAGRS.proposalMeasure",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:52-56",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 29 (Multivariate Normal Distributions); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 1).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "At step j+1 the survival is evaluated at the preceding algorithm level. At j=0 this yields one."
+      "notes": "Defines GaussianAGRS.proposalMeasure d sigma rho on Fin d -> R as the finite product MeasureTheory.Measure.pi of identical 1D ProbabilityTheory.gaussianReal measures with mean 0 and variance sigma^2 + rho^2. It assumes no bounds on d, sigma, or rho (allowing d = 0 or degenerate variance 0 when sigma = rho = 0); 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
     },
     {
-      "decl": "GaussianAGRS.acceptProb",
+      "decl": "GaussianAGRS.survivalAt",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:54",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1); this write-up, Section 2 (Setup and Definitions, Item 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "At positive steps the code clips mass times the real likelihood residual divided by survival. It returns zero for nonpositive survival and accepts ties through stopTime."
+      "notes": "Defines GaussianAGRS.survivalAt d sigma rho mu L as (GaussianAGRS.targetMeasure d mu rho (GaussianAGRS.superlevelSet d sigma rho mu L)).toReal - L * (GaussianAGRS.proposalMeasure d sigma rho (GaussianAGRS.superlevelSet d sigma rho mu L)).toReal for arbitrary d, sigma, rho, mu, L. It assumes no parameter bounds and applies ENNReal.toReal (which maps top to 0); 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
     },
     {
-      "decl": "GaussianAGRS.agrsLaw",
+      "decl": "GaussianAGRS.superlevelSet",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:52-53",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1) and Section III; this write-up, Section 2 (Setup and Definitions, Item 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Each coordinate combines normalized restriction to B(j+1) with unit interval volume. The infinite product gives independence across all steps."
+      "notes": "Defines GaussianAGRS.superlevelSet d sigma rho mu L as {x : Fin d -> R | L <= GaussianAGRS.densityRatio sigma rho mu x} for arbitrary d, sigma, rho, mu, and threshold L : R. It imposes no hypotheses on its parameters; 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
     },
     {
-      "decl": "GaussianAGRS.stopTime",
+      "decl": "GaussianAGRS.densityRatio",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:54-57",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation, with exact variance kappa^2 = rho^2*(sigma^2 + rho^2)/sigma^2); this write-up, Section 1.2 (Item 3) and Section 2 (Setup and Definitions, Item 1).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The infimum in extended naturals selects the first positive index with U≤β. The empty case is infinity."
+      "notes": "Defines GaussianAGRS.densityRatio sigma rho mu x as GaussianAGRS.densityPeak d sigma rho mu * Real.exp (-GaussianAGRS.normSq (x - GaussianAGRS.modeCenter sigma rho mu) / (2 * (rho^2 * (sigma^2 + rho^2) / sigma^2))) for arbitrary real sigma, rho and x, mu : Fin d -> R. It assumes no parameter bounds (using Lean's real division convention if sigma = 0 or rho = 0); 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
+    },
+    {
+      "decl": "GaussianAGRS.modeCenter",
+      "discipline": "info-coding",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.modeCenter sigma rho mu as the coordinatewise scaling ((sigma^2 + rho^2) / sigma^2) * mu i for arbitrary real sigma, rho and mu : Fin d -> R, with no nonvanishing hypothesis on sigma (giving the zero vector when sigma = 0 by Lean's real division convention); 0 < sigma and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.normSq",
+      "discipline": "info-coding",
+      "canonical_reference": "Walter Rudin, Principles of Mathematical Analysis, 3rd ed., McGraw-Hill, 1976, Chapter 1 (Euclidean spaces); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.normSq x for x : Fin d -> R as the finite sum of squares (x i)^2 over i : Fin d. It imposes no hypothesis on d (returning 0 when d = 0); 1 <= d is assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.theorem_2_contraction_and_slope."
+    },
+    {
+      "decl": "GaussianAGRS.densityPeak",
+      "discipline": "info-coding",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.densityPeak d sigma rho mu as (1 + GaussianAGRS.snrRatio sigma rho)^((d : R) / 2) * Real.exp (GaussianAGRS.normSq mu / (2 * sigma^2)) for arbitrary d : N, sigma, rho : R, and mu : Fin d -> R. It assumes nothing about parameter signs (applying Lean's x / 0 = 0 when sigma = 0 or rho = 0); 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
+    },
+    {
+      "decl": "GaussianAGRS.snrRatio",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.snrRatio sigma rho as sigma^2 / rho^2 for arbitrary real sigma and rho, imposing no positivity or nonvanishing hypotheses (returning 0 when rho = 0 by Lean's real division convention); 0 < sigma and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.theorem_2_contraction_and_slope."
+    },
+    {
+      "decl": "GaussianAGRS.targetMeasure",
+      "discipline": "info-coding",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 29 (Multivariate Normal Distributions); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.targetMeasure d mu rho on Fin d -> R as the product MeasureTheory.Measure.pi across i : Fin d of ProbabilityTheory.gaussianReal (mu i) with variance rho^2. It imposes no hypotheses on d or rho (allowing d = 0 or Dirac marginals at rho = 0); 1 <= d and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
     },
     {
       "decl": "GaussianAGRS.outputX",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:54-57",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1); this write-up, Section 2 (Setup and Definitions, Item 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "On K=j+1 the output is proposal coordinate j. C1 excludes infinite time almost surely and no candidate has index zero."
+      "notes": "Defines GaussianAGRS.outputX d sigma rho mu B omega by pattern-matching on GaussianAGRS.stopTime d sigma rho mu B omega: returning (omega j).1 when the stopping time is (j + 1 : N), and returning 0 when the stopping time is 0 or top. It imposes no hypotheses; its output distribution is proved in GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.stopTime",
+      "discipline": "info-coding",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1); this write-up, Section 2 (Setup and Definitions, Item 2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.stopTime d sigma rho mu B omega in ENat as sInf {k : ENat | exists j : N, k = ((j + 1 : N) : ENat) and (omega j).2 <= GaussianAGRS.acceptProb d sigma rho mu B (j + 1) (omega j).1}. It imposes no parameter or bound-sequence hypotheses and maps an empty acceptance set to top in ENat; almost-sure finiteness is proved in GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.acceptProb",
+      "discipline": "info-coding",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1); this write-up, Section 2 (Setup and Definitions, Item 2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.acceptProb d sigma rho mu B k x as 0 at k = 0, and at k = j + 1 as min (max ((GaussianAGRS.proposalMeasure d sigma rho (B (j + 1))).toReal * (GaussianAGRS.densityRatio sigma rho mu x - GaussianAGRS.algoLevel d sigma rho mu B j) / S) 0) 1 when 0 < S := GaussianAGRS.algoSurvival d sigma rho mu B (j + 1), else 0. It imposes no parameter or bound-sequence hypotheses and applies ENNReal.toReal (top |-> 0); parameter and bound-sequence hypotheses are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
+    },
+    {
+      "decl": "GaussianAGRS.agrsLaw",
+      "discipline": "info-coding",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 33 (Conditional Probability) and Section 36 (Kolmogorov Extension); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1); this write-up, Section 1.2 (Item 5) and Section 2 (Setup and Definitions, Item 2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.agrsLaw d sigma rho B on N -> (Fin d -> R) x R as MeasureTheory.Measure.infinitePi over j : N of the product of ProbabilityTheory.cond (GaussianAGRS.proposalMeasure d sigma rho) (B (j + 1)) with volume restricted to Set.Icc 0 1, leaving B 0 unconstrained. It assumes no parameter or measurability hypotheses (conditioning on a measure-zero set yields the zero measure); parameter and bound-sequence hypotheses are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.shiftedCDFSet",
+      "discipline": "info-coding",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 1.2 (Item 1) and Section 3 (Theorem 1, Part 4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.shiftedCDFSet sigma rho c A as {x : Fin 1 -> R | exists y in A, GaussianAGRS.proposalCDF1D sigma rho (x 0) = c + GaussianAGRS.proposalCDF1D sigma rho (y 0)} for arbitrary real sigma, rho, c and A : Set (Fin 1 -> R). It imposes no hypotheses on sigma, rho, c, or A; 0 < sigma and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.proposalCDF1D",
+      "discipline": "info-coding",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 20 (Distribution Functions); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.proposalCDF1D sigma rho x as (ProbabilityTheory.gaussianReal 0 (sigma^2 + rho^2) (Set.Iic x)).toReal for arbitrary real sigma, rho, x. It imposes no sign hypotheses (yielding a point-mass CDF at 0 when sigma = rho = 0) and applies ENNReal.toReal (mapping top to 0); 0 < sigma and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.closedBallE",
+      "discipline": "info-coding",
+      "canonical_reference": "Walter Rudin, Principles of Mathematical Analysis, 3rd ed., McGraw-Hill, 1976, Chapter 2 (Basic Topology); this write-up, Section 2 (Setup and Definitions).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.closedBallE c R as {x : Fin d -> R | GaussianAGRS.normSq (x - c) <= R^2} for arbitrary center c and real radius R. Because R is squared, the definition assumes no sign restriction on R and gives the same set for -R as for R; 0 < R is assumed in GaussianAGRS.theorem_1_rearrangement_and_correctness and nonnegativity of the radius holds in GaussianAGRS.theorem_2_contraction_and_slope."
     },
     {
       "decl": "GaussianAGRS.IsCoveringEqualMass",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:90-92",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions, Items 2-3), formalizing the covering equal-mass bound condition for Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Sections III-IV.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For each positive step the predicate requires measurability, exact reference mass and coverage. Positivity follows from C1 and nesting is absent from the general guarantee."
+      "notes": "Defines the proposition GaussianAGRS.IsCoveringEqualMass d sigma rho mu B asserting that for every j : N, B (j + 1) is MeasurableSet, (GaussianAGRS.proposalMeasure d sigma rho (B (j + 1))).toReal = GaussianAGRS.refMass d sigma rho j, and GaussianAGRS.superlevelSet d sigma rho mu (GaussianAGRS.agrsLevel d sigma rho mu j) is a subset of B (j + 1), leaving B 0 unconstrained and using ENNReal.toReal. It imposes no hypotheses on d, sigma, or rho; those are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.agrsLevel",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions, Item 3), specializing Algorithm 1 of Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Sections I and IV.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.agrsLevel d sigma rho mu recursively on Nat by 0 at 0 and L + GaussianAGRS.survivalAt d sigma rho mu L / GaussianAGRS.refMass d sigma rho k at k + 1. It imposes no parameter hypotheses and uses Lean's real division convention (a / 0 = 0) if GaussianAGRS.refMass d sigma rho k = 0; 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.refMass",
+      "discipline": "info-coding",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.refMass d sigma rho k as (GaussianAGRS.proposalMeasure d sigma rho (GaussianAGRS.superlevelSet d sigma rho 0 (GaussianAGRS.refLevel d sigma rho k))).toReal for arbitrary d, sigma, rho, k. It imposes no parameter bounds and applies ENNReal.toReal (which maps top to 0); 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.theorem_2_contraction_and_slope."
+    },
+    {
+      "decl": "GaussianAGRS.refLevel",
+      "discipline": "info-coding",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section I (Algorithm 1) and Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.refLevel d sigma rho recursively on Nat by value 0 at 0 and L + GaussianAGRS.survivalAt d sigma rho 0 L / (GaussianAGRS.proposalMeasure d sigma rho (GaussianAGRS.superlevelSet d sigma rho 0 L)).toReal at k + 1. It imposes no hypotheses on d, sigma, or rho and uses Lean's real division (a / 0 = 0) and ENNReal.toReal conventions; 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
     },
     {
       "decl": "GaussianAGRS.IsBorelFamily",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:57",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions, Item 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The joint graph in mean and point must be measurable separately at every positive step. No condition is added on the unused zero index."
+      "notes": "Defines the proposition GaussianAGRS.IsBorelFamily d B asserting that for every j : N, the graph set {p : (Fin d -> R) x (Fin d -> R) | p.2 in B p.1 (j + 1)} is MeasurableSet in the product Borel sigma-algebra, leaving B _ 0 unconstrained. It assumes no hypothesis on d; 1 <= d is assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
+    },
+    {
+      "decl": "GaussianAGRS.agrsSurvival",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions, Item 3), specializing Algorithm 1 of Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Sections I and IV.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.agrsSurvival d sigma rho mu on Nat by the placeholder 1 at index 0 and GaussianAGRS.survivalAt d sigma rho mu (GaussianAGRS.agrsLevel d sigma rho mu k) at index k + 1, matching one-based indexing at k + 1. It assumes no parameter bounds; 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.rearrangement",
+      "discipline": "info-coding",
+      "canonical_reference": "Elliott H. Lieb and Michael Loss, Analysis, 2nd ed., American Mathematical Society, 2001, Chapter 3 (Rearrangement Inequalities); this write-up, Section 2 (Setup and Definitions, Item 4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.rearrangement d sigma rho mu u as GaussianAGRS.densityPeak d sigma rho mu * Real.exp (-(GaussianAGRS.snrRatio sigma rho / 2) * (GaussianAGRS.radiusInv d sigma rho mu u)^2) for arbitrary d, sigma, rho, mu, u. It imposes no parameter or range hypotheses (inheriting Lean's division and sInf conventions); 1 <= d, 0 < sigma, 0 < rho, and u in (0, 1) are assumed in GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.radiusInv",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions, Item 4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.radiusInv d sigma rho mu u as sInf {R : R | 0 <= R and u <= GaussianAGRS.ballMass d sigma rho mu R} for arbitrary d, sigma, rho, mu, u. It imposes no hypotheses on parameters or on u, so real sInf returns 0 if the set is empty or unbounded below; exact bijectivity on u in (0, 1) under 1 <= d, 0 < sigma, 0 < rho is proved via GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.ballMass",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions, Item 4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.ballMass d sigma rho mu R as (GaussianAGRS.proposalMeasure d sigma rho (GaussianAGRS.closedBallE (GaussianAGRS.modeCenter sigma rho mu) (GaussianAGRS.proposalStd sigma rho * R))).toReal for arbitrary d, sigma, rho, mu, R. It imposes no parameter hypotheses and applies ENNReal.toReal (which maps top to 0); 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.proposalStd",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.proposalStd sigma rho as Real.sqrt (sigma^2 + rho^2) for arbitrary real parameters sigma and rho, assuming no positivity hypotheses in the definition (returning 0 when sigma = rho = 0); 0 < sigma and 0 < rho are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness and GaussianAGRS.theorem_2_contraction_and_slope."
+    },
+    {
+      "decl": "GaussianAGRS.transferMap",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 3 (Theorem 1, Part 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.transferMap d sigma rho mu2 mu1 x as GaussianAGRS.rearrangement d sigma rho mu2 (GaussianAGRS.ballMass d sigma rho mu1 (Real.sqrt ((2 / GaussianAGRS.snrRatio sigma rho) * Real.log (GaussianAGRS.densityPeak d sigma rho mu1 / x)))) for arbitrary d, sigma, rho, mu2, mu1, x. It assumes no bounds on parameters or x (applying Lean's real division, Real.log, and Real.sqrt conventions when arguments are zero or negative); 1 <= d, 0 < sigma, 0 < rho, and x in (0, GaussianAGRS.densityPeak d sigma rho mu1) are assumed by GaussianAGRS.theorem_1_rearrangement_and_correctness."
+    },
+    {
+      "decl": "GaussianAGRS.klGauss",
+      "discipline": "info-coding",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 2 (Relative Entropy); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section II (Preliminaries); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.klGauss d sigma rho mu as the Bochner integral of x |-> Real.log (GaussianAGRS.densityRatio sigma rho mu x) with respect to GaussianAGRS.targetMeasure d mu rho. The definition imposes no parameter bounds and inherits Lean's Bochner integral convention (0 if not integrable) and Real.log convention (Real.log 0 = 0, Real.log (-a) = Real.log a); integrability under 1 <= d, 0 < sigma, 0 < rho is proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
       "decl": "GaussianAGRS.expectedRuntime",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:23-25",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section III (Theorem 3.3); this write-up, Section 1.2 (Item 6) and Section 3 (Theorems 2-3).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The path integral counts the successful proposal. Almost sure termination and EntropyExcess 207 justify using the finite natural projection."
+      "notes": "Defines GaussianAGRS.expectedRuntime d sigma rho mu B as the Bochner integral of omega |-> ((GaussianAGRS.stopTime d sigma rho mu B omega).toNat : R) with respect to GaussianAGRS.agrsLaw d sigma rho B. It imposes no parameter or integrability hypotheses (mapping top to 0 via ENat.toNat and returning 0 if not integrable); almost-sure finiteness and integrability are proved in GaussianAGRS.theorem_1_rearrangement_and_correctness, GaussianAGRS.theorem_2_contraction_and_slope, and GaussianAGRS.theorem_3_iterated_log_law."
     },
     {
       "decl": "GaussianAGRS.gammaRate",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:98",
+      "canonical_reference": "Defined by this work, Section 3 (Theorem 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The dimension is cast to real before the divisions in (d/2) ln(1+2/d)."
+      "notes": "Defines GaussianAGRS.gammaRate d as ((d : R) / 2) * Real.log (1 + 2 / (d : R)) for any natural number d. It imposes no lower bound on d (returning 0 at d = 0 by Lean's real division and Real.log conventions); 1 <= d is assumed by GaussianAGRS.theorem_2_contraction_and_slope."
     },
     {
       "decl": "GaussianAGRS.ballConst",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:98",
+      "canonical_reference": "Defined by this work, Section 3 (Theorem 2).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The volume prefactor uses a real power and Γ(d/2+1). Its M symbol in the target is distinct from the function in L5."
+      "notes": "Defines GaussianAGRS.ballConst d as ((d : R) / 2)^((d : R) / 2) / Real.Gamma ((d : R) / 2 + 1) for any natural number d. It imposes no lower bound on d (returning 1 at d = 0 since 0^0 = 1 and Gamma 1 = 1); 1 <= d is assumed by GaussianAGRS.theorem_2_contraction_and_slope."
     },
     {
       "decl": "GaussianAGRS.refNormRadius",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:99",
+      "canonical_reference": "Defined by this work, Section 3 (Theorem 2, Part 1).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Inversion of the centered density gives radius in proposal units for k≥1. The initial whole space needs no finite radius."
+      "notes": "Defines GaussianAGRS.refNormRadius d sigma rho k as Real.sqrt ((2 / GaussianAGRS.snrRatio sigma rho) * Real.log (GaussianAGRS.densityPeak d sigma rho 0 / GaussianAGRS.refLevel d sigma rho k)) for arbitrary d, sigma, rho, k. It imposes no parameter or index hypotheses (returning 0 at k = 0 since GaussianAGRS.refLevel d sigma rho 0 = 0 and using Lean's real division, Real.log, and Real.sqrt conventions); 1 <= d, 0 < sigma, 0 < rho, and 1 <= k are assumed by GaussianAGRS.theorem_2_contraction_and_slope and GaussianAGRS.lemma_7_post_crossover_mass_bounds."
+    },
+    {
+      "decl": "GaussianAGRS.mutualInfo",
+      "discipline": "info-coding",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 9 (Gaussian Channel); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.mutualInfo d sigma rho as ((d : R) / 2) * Real.log (1 + GaussianAGRS.snrRatio sigma rho) for arbitrary d : N and real sigma, rho. It imposes no parameter hypotheses (using Lean's real division and Real.log conventions when rho = 0); 1 <= d, 0 < sigma, and 0 < rho are assumed by GaussianAGRS.theorem_3_iterated_log_law and GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
+    },
+    {
+      "decl": "GaussianAGRS.priorMeasure",
+      "discipline": "info-coding",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 29 (Multivariate Normal Distributions); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section IV (Gaussian Channel Simulation); this write-up, Section 2 (Setup and Definitions, Item 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.priorMeasure d sigma on Fin d -> R as the product MeasureTheory.Measure.pi of ProbabilityTheory.gaussianReal 0 with variance sigma^2. It imposes no hypotheses on d or sigma (allowing d = 0 or Dirac mass at sigma = 0); 1 <= d and 0 < sigma are assumed by GaussianAGRS.theorem_3_iterated_log_law and GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
       "decl": "GaussianAGRS.crossoverIndex",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:113-117",
+      "canonical_reference": "Defined by this work, Section 3 (Theorem 3).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The minimum begins at one and includes equality at 2t. IteratedLog 632 proves attainment and minimality."
+      "notes": "Defines GaussianAGRS.crossoverIndex sigma rho as sInf {j : N | 1 <= j and GaussianAGRS.refNormRadius 1 sigma rho j <= 2 * GaussianAGRS.noiseRatio sigma rho} for arbitrary real sigma and rho. It imposes no positivity hypotheses (returning 0 if the set is empty by Nat sInf); 0 < sigma and 0 < rho are assumed by GaussianAGRS.lemma_7_post_crossover_mass_bounds and GaussianAGRS.theorem_3_iterated_log_law."
     },
     {
-      "decl": "GaussianAGRS.iterLog",
+      "decl": "GaussianAGRS.noiseRatio",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:70-71",
+      "canonical_reference": "Defined by this work, Section 2 (Setup and Definitions).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Zero iterations return x. The recursion applies a natural logarithm before the remaining iterations, with only pre-crossing arguments relevant."
+      "notes": "Defines GaussianAGRS.noiseRatio sigma rho as rho / GaussianAGRS.proposalStd sigma rho for arbitrary real sigma and rho, imposing no sign hypotheses (yielding 0 when GaussianAGRS.proposalStd sigma rho = 0 by Lean's real division convention); 0 < sigma and 0 < rho are assumed by GaussianAGRS.theorem_3_iterated_log_law and GaussianAGRS.lemma_7_post_crossover_mass_bounds."
     },
     {
       "decl": "GaussianAGRS.logStar",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:70-71",
+      "canonical_reference": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, Introduction to Algorithms, 3rd ed., MIT Press, 2009, Section 3.2 (Standard notations and common functions, iterated logarithm lg*, adapted to natural logarithm); this write-up, Section 2 (Setup and Definitions, Item 5).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The minimum includes n=0 and uses ≤1. IteratedLog 1080–1126 proves existence and the recursive characterization."
+      "notes": "Defines GaussianAGRS.logStar x as sInf {n : N | GaussianAGRS.iterLog n x <= 1} for arbitrary real x. It assumes no positivity hypothesis on x (returning 0 whenever x <= 1, or if the set were empty under Nat sInf); positivity of the evaluated arguments is supplied by GaussianAGRS.theorem_3_iterated_log_law."
     },
     {
-      "decl": "GaussianAGRS.pmfK",
+      "decl": "GaussianAGRS.iterLog",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:74",
+      "canonical_reference": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, Introduction to Algorithms, 3rd ed., MIT Press, 2009, Section 3.2 (Standard notations and common functions, iterated logarithm, adapted to natural logarithm); this write-up, Section 2 (Setup and Definitions, Item 5).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Each entry is the probability of an actual finite stopping layer under the product law. EntropyExcess 207 proves normalization on positive indices."
-    },
-    {
-      "decl": "GaussianAGRS.condEntropyK",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:74",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The series starts at layer one for a fixed mean and implements the zero entropy contribution at zero probability."
-    },
-    {
-      "decl": "GaussianAGRS.margPmfK",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:76",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Each layer probability is integrated over the specified mean prior before computing entropy. EntropyExcess 423 establishes positive normalized masses."
-    },
-    {
-      "decl": "GaussianAGRS.margEntropyK",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:74-76",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Shannon entropy uses the mixed masses and natural logs before any conditioning on shared randomness."
+      "notes": "Defines GaussianAGRS.iterLog recursively on Nat by GaussianAGRS.iterLog 0 x = x and GaussianAGRS.iterLog (n + 1) x = GaussianAGRS.iterLog n (Real.log x) for arbitrary real x. It imposes no domain bound on x, so Real.log follows Lean's totalized convention (Real.log 0 = 0 and Real.log (-a) = Real.log a)."
     },
     {
       "decl": "GaussianAGRS.mutualInfoKMu",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:76-77",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 2 (Mutual Information); this write-up, Section 2 (Setup and Definitions, Item 6).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The Gaussian prior averages the layer sum of pμ log(pμ/p). EntropyExcess 1962–2099 verifies the positive denominators and almost everywhere convergence."
+      "notes": "Defines GaussianAGRS.mutualInfoKMu d sigma rho B as the Bochner integral over GaussianAGRS.priorMeasure d sigma of the tsum over j : N of (if p <= 0 or q <= 0 then 0 else p * Real.log (p / q)) with p := GaussianAGRS.pmfK d sigma rho mu (B mu) (j + 1) and q := GaussianAGRS.margPmfK d sigma rho B (j + 1). It assumes no parameter or convergence hypotheses (defaulting to 0 under tsum and Bochner integral if not summable or integrable); parameter hypotheses, a.e. Summable, and Integrable are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
-      "decl": "GaussianAGRS.klMeasures",
+      "decl": "GaussianAGRS.margPmfK",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:7",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section III; this write-up, Section 2 (Setup and Definitions, Item 6).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "On the conditional output laws of target lines 74–75 the numerator has a density relative to the target and an integrable log. This real formula makes no general claim for singular measures."
+      "notes": "Defines GaussianAGRS.margPmfK d sigma rho B k as the Bochner integral of mu |-> GaussianAGRS.pmfK d sigma rho mu (B mu) k with respect to GaussianAGRS.priorMeasure d sigma. It imposes no parameter or measurability hypotheses, so the Bochner integral returns 0 if the integrand is not integrable; parameter hypotheses and Integrable at k = j + 1 are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
-      "decl": "GaussianAGRS.condOutputLaw",
+      "decl": "GaussianAGRS.pmfK",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:74-75",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section III; this write-up, Section 2 (Setup and Definitions, Item 6).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Conditioning on K=k precedes pushing forward by the accepted proposal. EntropyExcess 778 and 850 establish measurability and the conditional density."
-    },
-    {
-      "decl": "GaussianAGRS.condMutualInfoXK",
-      "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:74-75",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "The sum weights KL of each conditional output relative to Qμ by its layer probability. C4 establishes positivity of all layers and summability."
+      "notes": "Defines GaussianAGRS.pmfK d sigma rho mu B k as (GaussianAGRS.agrsLaw d sigma rho B {omega | GaussianAGRS.stopTime d sigma rho mu B omega = (k : ENat)}).toReal for arbitrary d, sigma, rho, mu, B, k. It imposes no parameter or bound-sequence hypotheses and applies ENNReal.toReal (which maps top to 0); parameter and bound-sequence hypotheses are assumed by GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
       "decl": "GaussianAGRS.expectedNegLogMass",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:142-146",
+      "canonical_reference": "Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section III (Equation (3)); this write-up, Section 3 (Theorem 4, Parts 3-4).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The cost is the negative natural log of the actual proposal mass at the accepted index. It measures ideal information only, as specified on line 154."
+      "notes": "Defines GaussianAGRS.expectedNegLogMass d sigma rho mu B as the Bochner integral over GaussianAGRS.agrsLaw d sigma rho B of omega |-> -Real.log (GaussianAGRS.proposalMeasure d sigma rho (B (GaussianAGRS.stopTime d sigma rho mu B omega).toNat)).toReal. It assumes no parameter or finiteness hypotheses (mapping top to 0 via ENat.toNat, top to 0 via ENNReal.toReal, 0 to 0 via Real.log, and non-integrable functions to 0 via Bochner integral); a.s. finiteness and integrability are proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
-      "decl": "GaussianAGRS.expectedNegLogSurv",
+      "decl": "GaussianAGRS.condEntropyK",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:142-146",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 2 (Entropy); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section II; this write-up, Section 2 (Setup and Definitions, Item 6).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The path integral uses algorithm survival at K. Agreement with the deterministic survival follows from AlgorithmCore 60."
+      "notes": "Defines GaussianAGRS.condEntropyK d sigma rho mu B as the tsum over j : N of (let p := GaussianAGRS.pmfK d sigma rho mu B (j + 1); if p <= 0 then 0 else -p * Real.log p). It imposes no parameter or summability hypotheses, so tsum returns 0 if the series is not summable; parameter hypotheses and Summable are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
       "decl": "GaussianAGRS.expectedNegLogBeta",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:142-146",
+      "canonical_reference": "Defined by this work, Section 3 (Theorem 4, Part 3).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The realized clipped probability uses both K and X_K from the same sample path. C4 places it in (0,1] almost surely."
+      "notes": "Defines GaussianAGRS.expectedNegLogBeta d sigma rho mu B as the Bochner integral over GaussianAGRS.agrsLaw d sigma rho B of omega |-> -Real.log (GaussianAGRS.acceptProb d sigma rho mu B (GaussianAGRS.stopTime d sigma rho mu B omega).toNat (GaussianAGRS.outputX d sigma rho mu B omega)). It assumes no parameter or integrability hypotheses (inheriting Lean's ENat.toNat, Real.log, and Bochner integral conventions); parameter hypotheses, a.s. membership in Set.Ioc 0 1, and integrability are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
-      "decl": "GaussianAGRS.stdGauss",
+      "decl": "GaussianAGRS.expectedNegLogSurv",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:39-43",
+      "canonical_reference": "Defined by this work, Section 3 (Theorem 4, Part 3).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Scaling the proposal coordinates by 1/s_P gives independent standard normals as in GaussianSetup 579."
+      "notes": "Defines GaussianAGRS.expectedNegLogSurv d sigma rho mu B as the Bochner integral over GaussianAGRS.agrsLaw d sigma rho B of omega |-> -Real.log (GaussianAGRS.algoSurvival d sigma rho mu B (GaussianAGRS.stopTime d sigma rho mu B omega).toNat). It assumes no parameter or integrability hypotheses (inheriting Lean's ENat.toNat, Real.log, and Bochner integral conventions); parameter hypotheses, a.s. membership in Set.Ioc 0 1, and integrability are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
-      "decl": "GaussianAGRS.stdBallMass",
+      "decl": "GaussianAGRS.condMutualInfoXK",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 2 (Conditional Mutual Information); this write-up, Section 2 (Setup and Definitions, Item 6).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The first coordinate carries the real center shift a. Rotational invariance and scaling in GaussianSetup 682–784 justify this axis reduction for L6 in claims line 14."
+      "notes": "Defines GaussianAGRS.condMutualInfoXK d sigma rho mu B as the tsum over j : N of GaussianAGRS.pmfK d sigma rho mu B (j + 1) * GaussianAGRS.klMeasures (GaussianAGRS.condOutputLaw d sigma rho mu B (j + 1)) (GaussianAGRS.targetMeasure d mu rho). It imposes no parameter or summability hypotheses, so tsum returns 0 if not summable; parameter hypotheses and Summable are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
-      "decl": "GaussianAGRS.sphCoeff",
+      "decl": "GaussianAGRS.condOutputLaw",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:40",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 33 (Conditional Probability); this write-up, Section 2 (Setup and Definitions, Item 6).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For the angular calculation behind Euclidean ball mass, the product is the even coordinate moment from the Beta(1/2,(d−1)/2) ratio for d≥2 and equals one for d=1. See claims line 13 and RadialIntegral 714."
+      "notes": "Defines GaussianAGRS.condOutputLaw d sigma rho mu B k as the pushforward by GaussianAGRS.outputX d sigma rho mu B of ProbabilityTheory.cond (GaussianAGRS.agrsLaw d sigma rho B) {omega | GaussianAGRS.stopTime d sigma rho mu B omega = (k : ENat)}. It assumes no parameter or positive-measure hypotheses (yielding the zero measure if the conditioning event has measure 0); parameter hypotheses and absolute continuity at k = j + 1 are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
-      "decl": "GaussianAGRS.sphMGF",
+      "decl": "GaussianAGRS.klMeasures",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 2 (Relative Entropy) and Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 32 (Radon-Nikodym Derivatives); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section II; this write-up, Section 2 (Setup and Definitions, Item 6).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The angular factor in the radial integral is the even exponential series of L5 (claims line 13). RadialIntegral 141 and 714 identify cosh in dimension one and the normalized angular integral otherwise."
+      "notes": "Defines GaussianAGRS.klMeasures nu mu for arbitrary measures nu, mu on Fin d -> R as the Bochner integral of x |-> Real.log ((nu.rnDeriv mu x).toReal) with respect to nu. It imposes no absolute-continuity or integrability hypotheses, inheriting Lean's ENNReal.toReal (top |-> 0), Real.log (0 |-> 0), and Bochner integral (0 if not integrable) conventions; absolute continuity and integrability in the theorem setting are proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
+    },
+    {
+      "decl": "GaussianAGRS.margEntropyK",
+      "discipline": "info-coding",
+      "canonical_reference": "Thomas M. Cover and Joy A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006, Chapter 2 (Entropy); Gergely Flamich and Lucas Theis, Adaptive Greedy Rejection Sampling, arXiv:2304.10407v1, IEEE ISIT 2023, Section III (Equation (3)); this write-up, Section 2 (Setup and Definitions, Item 6).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.margEntropyK d sigma rho B as the tsum over j : N of (let p := GaussianAGRS.margPmfK d sigma rho B (j + 1); if p <= 0 then 0 else -p * Real.log p). It imposes no parameter or summability hypotheses, so tsum returns 0 if not summable; parameter hypotheses and Summable are assumed and proved in GaussianAGRS.theorem_4_entropy_and_excess_decomposition."
     },
     {
       "decl": "GaussianAGRS.sphF1",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
+      "canonical_reference": "Defined by this work, Proof Section 1.2 (Lemma 1.1).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For L5 in claims line 13, replacing z² by x in the angular series gives coefficients cₙ/(2n)!. SphericalMGF 211 checks the substitution."
+      "notes": "Defines GaussianAGRS.sphF1 d x as the tsum over n : N of GaussianAGRS.sphCoeff d n / (Nat.factorial (2 * n) : R) * x^n for arbitrary d : N and real x. It imposes no hypothesis on d or x (returning 0 under tsum if not summable); 1 <= d and 0 <= x are assumed in GaussianAGRS.lemma_5_spherical_mgf_riccati."
+    },
+    {
+      "decl": "GaussianAGRS.sphCoeff",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 1.1) and Proof Section 1.2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.sphCoeff d n as the finite product over j in Finset.range n of (2 * (j : R) + 1) / ((d : R) + 2 * (j : R)) (empty product 1 at n = 0). It imposes no lower bound on d (applying Lean's x / 0 = 0 at d = 0, j = 0); 1 <= d is assumed by GaussianAGRS.lemma_5_spherical_mgf_riccati."
     },
     {
       "decl": "GaussianAGRS.sphF2",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
+      "canonical_reference": "Defined by this work, Proof Section 1.2 (Lemma 1.1).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Differentiating the angular series gives z times this series at z² with coefficients cₙ₊₁/(2n+1)!. See claims line 13 and SphericalMGF 292–301."
+      "notes": "Defines GaussianAGRS.sphF2 d x as the tsum over n : N of GaussianAGRS.sphCoeff d (n + 1) / (Nat.factorial (2 * n + 1) : R) * x^n for arbitrary d : N and real x. It imposes no hypothesis on d or x (returning 0 under tsum if not summable); 1 <= d and 0 <= x are assumed in GaussianAGRS.lemma_5_spherical_mgf_riccati."
     },
     {
       "decl": "GaussianAGRS.sphW",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 1.1) and Proof Section 1.2.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For the radial calculation, x f₂/f₁ gives z M′(z)/M(z) at x=z² and extends to zero. See claims line 13 and SphericalMGF 400–418."
+      "notes": "Defines GaussianAGRS.sphW d x as x * (GaussianAGRS.sphF2 d x / GaussianAGRS.sphF1 d x) for arbitrary d : N and real x. It imposes no hypothesis on d or x (returning 0 via Lean's real division convention if GaussianAGRS.sphF1 d x = 0); 1 <= d and 0 <= x (or 0 < x) are assumed by GaussianAGRS.lemma_5_spherical_mgf_riccati."
     },
     {
-      "decl": "GaussianAGRS.stdBallRadius",
+      "decl": "GaussianAGRS.sphMGF",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 1.1) and Proof Section 1.2.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The standard Gaussian inverse takes the least nonnegative radius reaching u. L6 in claims line 14 verifies both identities for each real a and interior mass."
+      "notes": "Defines GaussianAGRS.sphMGF d z as the tsum over n : N of GaussianAGRS.sphCoeff d n / (Nat.factorial (2 * n) : R) * z^(2 * n) for arbitrary d : N and real z. It imposes no lower bound on d or summability hypothesis in the definition (tsum returns 0 if not summable); for 1 <= d, GaussianAGRS.lemma_5_spherical_mgf_riccati proves it equals the normalized unit-sphere average of exp(z * s_0)."
     },
     {
       "decl": "GaussianAGRS.phiTransfer",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:67-68",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 1.2) and Proof Section 1.3.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "As in claims line 14, this transports the mass at radius √y from a₁ to a₂ and squares the new radius. The shift order is preserved."
+      "notes": "Defines GaussianAGRS.phiTransfer d a2 a1 y1 as (GaussianAGRS.stdBallRadius d a2 (GaussianAGRS.stdBallMass d a1 (Real.sqrt y1)))^2 for arbitrary d : N and real a2, a1, y1. It assumes no ordering or positivity hypotheses (mapping y1 <= 0 via Real.sqrt y1 = 0); 1 <= d, 0 <= a1 < a2, and 0 < y1 are assumed by GaussianAGRS.lemma_6_radius_flow_and_concavity."
     },
     {
-      "decl": "GaussianAGRS.numInt",
+      "decl": "GaussianAGRS.stdBallMass",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:113-114",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 1.2) and Proof Section 1.3.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "In the scaled recursion of claims line 15 the centered proposal kernel at tu is integrated from zero to y. IteratedLog 89 and 288 connect this normalization to the original masses."
+      "notes": "Defines GaussianAGRS.stdBallMass d a R as (GaussianAGRS.stdGauss d (GaussianAGRS.closedBallE (fun i : Fin d => if i.1 = 0 then a else 0) R)).toReal for arbitrary d : N and real a, R. It imposes no hypotheses on d or R (squaring R inside GaussianAGRS.closedBallE and applying ENNReal.toReal); 1 <= d and 0 < R are assumed in GaussianAGRS.lemma_6_radius_flow_and_concavity."
     },
     {
-      "decl": "GaussianAGRS.denInt",
+      "decl": "GaussianAGRS.stdGauss",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:113-114",
+      "canonical_reference": "Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 29 (Multivariate Normal Distributions); this write-up, Proof Section 1.1.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For L7 in claims line 15 the corresponding unit-scale Gaussian kernel is integrated on the same interval. Common normalization cancels in the ratio."
+      "notes": "Defines GaussianAGRS.stdGauss d on Fin d -> R as MeasureTheory.Measure.pi of identical standard normal measures ProbabilityTheory.gaussianReal 0 1. It imposes no lower bound on d (giving the point-mass measure on the unique empty tuple when d = 0); 1 <= d is assumed by GaussianAGRS.lemma_6_radius_flow_and_concavity."
     },
     {
-      "decl": "GaussianAGRS.scaledStep",
+      "decl": "GaussianAGRS.stdBallRadius",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:113-114",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 1.2) and Proof Section 1.3.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The square root uses 2 ln(Nₜ/D)/(1−t²). IteratedLog 288 derives the L7 update in claims line 15 from the centered recursion, fixing the meaning of Gₜ."
+      "notes": "Defines GaussianAGRS.stdBallRadius d a u as sInf {R : R | 0 <= R and u <= GaussianAGRS.stdBallMass d a R} for arbitrary d : N and real a, u. It imposes no hypotheses on d or u (returning 0 under real sInf if the set is empty or unbounded below); 1 <= d and u in (0, 1) are assumed by GaussianAGRS.lemma_6_radius_flow_and_concavity."
     },
     {
       "decl": "GaussianAGRS.scaledRad",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:113-114",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 3.1) and Proof Section 3.1.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Dividing Rₖ by t sends the crossover threshold to 2, giving the yₖ of claims line 15."
+      "notes": "Defines GaussianAGRS.scaledRad sigma rho k as GaussianAGRS.refNormRadius 1 sigma rho k / GaussianAGRS.noiseRatio sigma rho for arbitrary real sigma, rho and k : N. It assumes no parameter or index bounds (returning 0 by Lean's real division convention if GaussianAGRS.noiseRatio sigma rho = 0); 0 < sigma, 0 < rho, and 1 <= k are assumed by GaussianAGRS.lemma_7_post_crossover_mass_bounds."
     },
     {
-      "decl": "GaussianAGRS.coupleMeasure",
+      "decl": "GaussianAGRS.scaledStep",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:43-44",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 3.1) and Proof Section 3.1.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The L8 experiment in claims line 16 uses a target sample and independent unit uniform. IteratedLog 1773 relates the resulting layers to the full sampler."
+      "notes": "Defines GaussianAGRS.scaledStep t y as Real.sqrt ((2 / (1 - t^2)) * Real.log (GaussianAGRS.numInt t y / GaussianAGRS.denInt y)) for arbitrary real t and y. It imposes no bounds on t or y, so Lean's real division (x / 0 = 0), Real.log, and Real.sqrt conventions apply when t^2 = 1, GaussianAGRS.denInt y = 0, or the radicand is negative; 0 < t < 1 and 0 < y are assumed by GaussianAGRS.lemma_7_post_crossover_mass_bounds."
+    },
+    {
+      "decl": "GaussianAGRS.denInt",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Proof Section 3.1 (Equation (3.2), Lemma 3.1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.denInt y as the interval integral from 0 to y of u |-> Real.exp (-u^2 / 2) for arbitrary real y. It imposes no sign hypothesis on y (reversing sign when y < 0 by intervalIntegral convention); 0 < y is assumed in GaussianAGRS.lemma_7_post_crossover_mass_bounds."
+    },
+    {
+      "decl": "GaussianAGRS.numInt",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Proof Section 3.1 (Equation (3.2), Lemma 3.1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.numInt t y as the interval integral from 0 to y of u |-> Real.exp (-(t * u)^2 / 2) for arbitrary real t and y. It imposes no bounds on t or y (reversing sign when y < 0 by intervalIntegral convention); 0 < t < 1 and 0 < y are assumed in GaussianAGRS.lemma_7_post_crossover_mass_bounds."
     },
     {
       "decl": "GaussianAGRS.tildeK",
       "discipline": "info-coding",
-      "canonical_reference": "sources/target.md:62-63",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 3.2) and Proof Section 3.2.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "For L8 in claims line 16 the first positive level at least U rμ(X) defines the coupled index. The exact joint layer identity and finiteness establish its law."
+      "notes": "Defines GaussianAGRS.tildeK d sigma rho mu p in ENat as sInf {k : ENat | exists j : N, k = ((j + 1 : N) : ENat) and p.2 * GaussianAGRS.densityRatio sigma rho mu p.1 <= GaussianAGRS.agrsLevel d sigma rho mu (j + 1)} for arbitrary d, sigma, rho, mu, p. It imposes no parameter hypotheses and maps an empty set to top in ENat; parameter hypotheses and almost-sure finiteness are assumed and proved in GaussianAGRS.lemma_8_coupling_and_level_bounds."
+    },
+    {
+      "decl": "GaussianAGRS.coupleMeasure",
+      "discipline": "info-coding",
+      "canonical_reference": "Defined by this work, Section 3 (Supporting Lemmas, Lemma 3.2) and Proof Section 3.2 (using product measures as in Patrick Billingsley, Probability and Measure, 3rd ed., Wiley, 1995, Section 18).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines GaussianAGRS.coupleMeasure d mu rho on (Fin d -> R) x R as the product measure of GaussianAGRS.targetMeasure d mu rho with volume restricted to Set.Icc 0 1. It imposes no hypotheses on d or rho; 1 <= d and 0 < rho are assumed by GaussianAGRS.lemma_8_coupling_and_level_bounds."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0
+  "external_hypotheses": [],
+  "open_problems": []
 }

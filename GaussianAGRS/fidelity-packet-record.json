@@ -1,13 +1,13 @@
 {
   "inputs_sha256": {
-    "Challenge.lean": "00c7b63c5ed8e4baacfdc9f20b2b931df35f0361f726c547a785840b987ab107",
+    "Challenge.lean": "dc4ad35c32d6584e1c887e61712f2c8fa8cd8f793a7a6f7c4e72e64175eeeedc",
     "lake-manifest.json": "80b2652b03368c740d620fb412cb6861cb20f68535c8ff5f9f3114e8bfdaea6e",
     "lakefile.toml": "8d34108e2fab2c5577a92e915311b3b90fca77e8a7ee45a1ae2c5c8ec9a5cd2d",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
   },
   "kind": "fidelity-packet-record",
   "open_problems": [],
-  "packet_file_sha256": "b9b5acf79c2c18134f49ceac01044af595eb3a78a310fa0290116692003927e3",
+  "packet_file_sha256": "2165674ed4fb64660292bdaad56479970d744689ce738d633930b472a51f53ac",
   "rec": {
     "footguns": [
       {
@@ -591,14 +591,14 @@
     },
     "spec_module": "Challenge",
     "statement_sha256": {
-      "GaussianAGRS.lemma_5_spherical_mgf_riccati": "b830816d19a97286f1a597eacb75e9f50e68059ea8b28287cb722a13c48f323a",
+      "GaussianAGRS.lemma_5_spherical_mgf_riccati": "64530868a8ab7df745dee02b3f25b96842bab15dd651df39bde0dc07613a822c",
       "GaussianAGRS.lemma_6_radius_flow_and_concavity": "a2c2ba04fc16e68571b232d1b763baeaa57d56c091d6d7930a3b8c6193a2e751",
       "GaussianAGRS.lemma_7_post_crossover_mass_bounds": "61a7587462f8a0b8ad5ff7c910d15ac59ed64f90b40ef7bee3ae020b1d09df2a",
       "GaussianAGRS.lemma_8_coupling_and_level_bounds": "a21f5351320fed67a857d75896e115f2337c68f23448383e86290efc6cd19129",
-      "GaussianAGRS.theorem_1_rearrangement_and_correctness": "b06ac406dfece1c247be388a98371f136663538b32fa9079090fb4d767cfecfa",
-      "GaussianAGRS.theorem_2_contraction_and_slope": "cac8a48b0cfb35994f2c06beb5c4339053c25448f22afe77acdbf76351e627a1",
-      "GaussianAGRS.theorem_3_iterated_log_law": "0cd8ecd93103456c1d02ba94b359967cce88ae4f531978b183384f8efc1329ea",
-      "GaussianAGRS.theorem_4_entropy_and_excess_decomposition": "445912d5d4698f568a53a094534fdf6074ce23a64c549b40e02761a849a0c4a6"
+      "GaussianAGRS.theorem_1_rearrangement_and_correctness": "91af7b5d9c0e2eceeadfac4479c993285cb7c3cc5948992116da40050fd3d8d2",
+      "GaussianAGRS.theorem_2_contraction_and_slope": "0b000cb9f3bb819919286ed0488bd6fc237cde7be210ab8d04d4a5a570168d96",
+      "GaussianAGRS.theorem_3_iterated_log_law": "7d45722c455b7a555f9cb33560ad0a7bbd59f5d3049307a2fee309773c3a9d1e",
+      "GaussianAGRS.theorem_4_entropy_and_excess_decomposition": "2b1c96ce184697b259d8e6630b4978350ee933c792f61fbfd9f25cec0ae9c642"
     },
     "status": "PASS"
   },

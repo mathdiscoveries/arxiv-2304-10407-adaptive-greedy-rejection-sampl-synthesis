@@ -22,10 +22,11 @@ import Mathlib.Tactic.Ring
 
 Proves:
 1. Scaled 1D recursion `y_{k+1} = G_t(y_k)` (Eqs. 3.1–3.2), Lemma 3.1 (monotonicity of `G_t`,
-   quadratic lower bound, crossover `y_J ∈ (1/√2, 2]`, and uniform post-crossover mass bounds Eq. 3.3).
+   quadratic lower bound for `0 < y ≤ 1`, crossover `y_J ∈ (1/√2, 2]`, and uniform
+   post-crossover mass bounds Eq. 3.3).
 2. **Theorem 3(1):** `log*(1/t) - 2 ≤ J(t) ≤ log*(1/t) + 1`.
 3. Lemma 3.2 (exact accepted-layer `(X, U)` coupling and universal level bounds Eqs. 3.4–3.5).
-4. Lemma 3.3 (uniform two-sided concentration of `K` around `J(t)`, Eq. 3.6).
+4. Lemma 3.3 (fixed-mean two-sided concentration of `K` around `J(t)`, Eq. 3.6).
 5. **Theorem 3(2)–(4):** pointwise iterated-logarithm runtime law, Gaussian-prior average-case
    `log*(e^I)` law, exact `E[K|μ]/D_KL` ratio classification, and small-KL lower barrier as `t ↑ 1`.
 -/
@@ -659,7 +660,7 @@ lemma crossoverIndex_mem {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 < ρ) :
   have hj_mem : j ∈ S := ⟨hj, (div_le_iff₀ ht0).mp (not_lt.mp hle)⟩
   exact not_lt_of_ge (Nat.sInf_le hj_mem) hlt
 
-/-- Lemma 3.1(3): `y_J ∈ (1 / √2, 2]`. -/
+/-- Lemma 3.1(3), lower half: `1 / √2 < y_J` (`y_J ≤ 2` is in `crossoverIndex_mem`). -/
 lemma scaledRad_crossover_gt {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 < ρ) :
     1 / Real.sqrt 2 < scaledRad σ ρ (crossoverIndex σ ρ) := by
   set t := noiseRatio σ ρ
@@ -1972,7 +1973,8 @@ theorem coupleMeasure_tildeK_eq {d : ℕ} (hd : 1 ≤ d) {σ ρ : ℝ} (hσ : 0 
     exact hae_u.and hae_fin
   exact ⟨hmatch, fun j => by rw [hmatch j]; rfl, hfin, hae⟩
 
-/-- General transfer of `lintegral` and nonnegative Bochner `integral` between `stopTime` and `tildeK`. -/
+/-- General transfer of `lintegral` between `stopTime` and `tildeK`, through one series over `pmfK`.
+The version for the Bochner `integral` is `integral_comp_stopTime_eq_couple`. -/
 lemma lintegral_comp_stopTime_eq_couple {d : ℕ} (hd : 1 ≤ d) {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 < ρ)
     (μ : Fin d → ℝ) {B : ℕ → Set (Fin d → ℝ)} (hB : IsCoveringEqualMass d σ ρ μ B)
     (f : ℕ → ℝ≥0∞) :
@@ -2750,9 +2752,9 @@ lemma log_noiseRatio_mul_densityRatio_one {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 
   field_simp [hσ2, hρ2, hv]
   ring
 
-/-! ### Lemma 3.3: Uniform Two-Sided Concentration of `K` Around `J(t)` (Eq. 3.6) -/
+/-! ### Lemma 3.3: Fixed-Mean Two-Sided Concentration of `K` Around `J(t)` (Eq. 3.6) -/
 
-/-- **Lemma 3.3 (Eq. 3.6):** Uniform two-sided concentration of `K` around `J(t)`. -/
+/-- **Lemma 3.3 (Eq. 3.6):** Two-sided concentration of `K` around `J(t)` at each fixed mean `μ`. -/
 theorem lemma_3_3_concentration {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 < ρ)
     (μ : Fin 1 → ℝ) {B : ℕ → Set (Fin 1 → ℝ)} (hB : IsCoveringEqualMass 1 σ ρ μ B) :
     (∫ ω, max ((crossoverIndex σ ρ : ℝ) - ((stopTime 1 σ ρ μ B ω).toNat : ℝ)) 0
@@ -3350,6 +3352,273 @@ lemma agrsSurvival_two_and_kl_scale_inv {σ₁ ρ₁ σ₂ ρ₂ : ℝ}
         normSq_zero, zero_div, zero_div]
   exact ⟨hS, hKL⟩
 
+/-- As `t ↑ 1` at the scales `σ = √(1 - t²)`, `ρ = t`, `D_KL[Q₀ ‖ P] / (1 - t)² → 1`. -/
+lemma klGauss_zero_div_sq_tendsto :
+    Tendsto (fun t : ℝ => klGauss 1 (Real.sqrt (1 - t ^ 2)) t 0 / (1 - t) ^ 2)
+      (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+  have hev_Ioo : ∀ᶠ t : ℝ in nhdsWithin 1 (Iio 1), t ∈ Ioo (1 / 2 : ℝ) 1 :=
+    Filter.inter_mem (nhdsWithin_le_nhds (Ioi_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))) self_mem_nhdsWithin
+  have hKL_deriv : ∀ u : ℝ, 0 < u → u < 1 → ∀ s ∈ uIcc (0 : ℝ) u,
+      HasDerivAt (fun r => -Real.log (1 - r) - (2 * r - r ^ 2) / 2)
+        (s * (2 - s) / (1 - s)) s := by
+    intro u hu0 hu1 s hs
+    rw [uIcc_of_le hu0.le] at hs
+    have h1s : 0 < 1 - s := by linarith [hs.2]
+    have h1 : HasDerivAt (fun r : ℝ => -Real.log (1 - r)) (-((1 - s)⁻¹ * (-1))) s := by
+      have ha : HasDerivAt (fun r : ℝ => 1 - r) (0 - 1) s :=
+        (hasDerivAt_const s (1 : ℝ)).sub (hasDerivAt_id' s)
+      rw [zero_sub] at ha
+      exact ((Real.hasDerivAt_log h1s.ne').comp s ha).neg
+    have h2 : HasDerivAt (fun r : ℝ => (2 * r - r ^ 2) / 2) ((2 * 1 - (2 : ℕ) * s ^ (2 - 1)) / 2) s :=
+      (((hasDerivAt_id' s).const_mul 2).sub (hasDerivAt_pow 2 s)).div_const 2
+    convert h1.sub h2 using 1
+    norm_num; field_simp [h1s.ne']; ring
+  have hhi_inv : Tendsto (fun t : ℝ => 1 / t) (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+    have h : Tendsto (fun t : ℝ => 1 / t) (nhdsWithin 1 (Iio 1)) (nhds (1 / 1)) :=
+      (tendsto_const_nhds (x := (1 : ℝ))).div (tendsto_id.mono_left nhdsWithin_le_nhds) one_ne_zero
+    rw [div_one] at h; exact h
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hhi_inv ?_ ?_
+  · filter_upwards [hev_Ioo] with t ht
+    have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+    have hρ : 0 < t := by linarith [ht.1]
+    have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
+      unfold noiseRatio proposalStd
+      rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
+    have hkl_eq : klGauss 1 (Real.sqrt (1 - t ^ 2)) t 0 = -Real.log t - (1 - t ^ 2) / 2 := by
+      rw [klGauss_one_eq_noiseRatio hσ hρ 0, hnr, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub]
+      simp [normSq]; ring
+    rw [hkl_eq, le_div_iff₀ (sq_pos_of_pos (sub_pos.mpr ht.2)), one_mul]
+    set u := 1 - t
+    have hu0 : 0 < u := by dsimp [u]; linarith [ht.2]
+    have hu1 : u < 1 := by dsimp [u]; linarith [ht.1]
+    have hcont : ContinuousOn (fun s => s * (2 - s) / (1 - s)) (Icc 0 u) := by
+      refine ContinuousOn.div (by fun_prop) (by fun_prop) fun s hs => by linarith [hs.2]
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt (hKL_deriv u hu0 hu1)
+      (hcont.intervalIntegrable_of_Icc hu0.le)
+    have hlo_int : u ^ 2 ≤ ∫ s in (0 : ℝ)..u, s * (2 - s) / (1 - s) := by
+      have h2s : ∫ s in (0 : ℝ)..u, (2 * s) = u ^ 2 := by
+        rw [intervalIntegral.integral_const_mul, integral_id]; ring
+      rw [← h2s]
+      refine intervalIntegral.integral_mono_on hu0.le (Continuous.intervalIntegrable (by fun_prop) _ _)
+        (hcont.intervalIntegrable_of_Icc hu0.le) fun s hs => ?_
+      rw [le_div_iff₀ (by linarith [hs.2] : 0 < 1 - s)]; nlinarith [hs.1, hs.2]
+    have hrew_u : 1 - u = t := by dsimp [u]; ring
+    have hrew_u2 : 2 * u - u ^ 2 = 1 - t ^ 2 := by dsimp [u]; ring
+    simp only [sub_zero, Real.log_one, neg_zero, mul_zero, zero_pow two_ne_zero, zero_div] at hftc
+    rw [hrew_u, hrew_u2] at hftc
+    linarith
+  · filter_upwards [hev_Ioo] with t ht
+    have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+    have hρ : 0 < t := by linarith [ht.1]
+    have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
+      unfold noiseRatio proposalStd
+      rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
+    have hkl_eq : klGauss 1 (Real.sqrt (1 - t ^ 2)) t 0 = -Real.log t - (1 - t ^ 2) / 2 := by
+      rw [klGauss_one_eq_noiseRatio hσ hρ 0, hnr, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub]
+      simp [normSq]; ring
+    rw [hkl_eq, div_le_iff₀ (sq_pos_of_pos (sub_pos.mpr ht.2))]
+    set u := 1 - t
+    have hu0 : 0 < u := by dsimp [u]; linarith [ht.2]
+    have hu1 : u < 1 := by dsimp [u]; linarith [ht.1]
+    have hcont : ContinuousOn (fun s => s * (2 - s) / (1 - s)) (Icc 0 u) := by
+      refine ContinuousOn.div (by fun_prop) (by fun_prop) fun s hs => by linarith [hs.2]
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt (hKL_deriv u hu0 hu1)
+      (hcont.intervalIntegrable_of_Icc hu0.le)
+    have hhi_int : ∫ s in (0 : ℝ)..u, s * (2 - s) / (1 - s) ≤ (1 / t) * u ^ 2 := by
+      have h2s : ∫ s in (0 : ℝ)..u, ((2 / t) * s) = (1 / t) * u ^ 2 := by
+        rw [intervalIntegral.integral_const_mul, integral_id]; ring
+      rw [← h2s]
+      refine intervalIntegral.integral_mono_on hu0.le (hcont.intervalIntegrable_of_Icc hu0.le)
+        (Continuous.intervalIntegrable (by fun_prop) _ _) fun s hs => ?_
+      rw [div_le_iff₀ (by linarith [hs.2] : 0 < 1 - s)]
+      have h1s_ge : t ≤ 1 - s := by dsimp [u] at hs; linarith [hs.2]
+      have : s * (2 - s) ≤ 2 * s := by nlinarith [hs.1]
+      have hmul := mul_le_mul_of_nonneg_left h1s_ge (mul_nonneg (div_nonneg zero_le_two hρ.le) hs.1)
+      have hsimp : 2 / t * s * t = 2 * s := by field_simp [hρ.ne']
+      linarith
+    have hrew_u : 1 - u = t := by dsimp [u]; ring
+    have hrew_u2 : 2 * u - u ^ 2 = 1 - t ^ 2 := by dsimp [u]; ring
+    simp only [sub_zero, Real.log_one, neg_zero, mul_zero, zero_pow two_ne_zero, zero_div] at hftc
+    rw [hrew_u, hrew_u2] at hftc
+    linarith
+
+/-- As `t ↑ 1` at the scales `σ = √(1 - t²)`, `ρ = t`, `S₂⁰ / (1 - t) → √(2 / (π e))`. -/
+lemma agrsSurvival_two_div_tendsto :
+    Tendsto (fun t : ℝ => agrsSurvival 1 (Real.sqrt (1 - t ^ 2)) t 0 2 / (1 - t))
+      (nhdsWithin 1 (Iio 1)) (nhds (Real.sqrt (2 / (Real.pi * Real.exp 1)))) := by
+  have hev_Ioo : ∀ᶠ t : ℝ in nhdsWithin 1 (Iio 1), t ∈ Ioo (1 / 2 : ℝ) 1 :=
+    Filter.inter_mem (nhdsWithin_le_nhds (Ioi_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))) self_mem_nhdsWithin
+  -- R₁(t) → 1 as t → 1⁻
+  have hR1_tend : Tendsto (fun t : ℝ => refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1)
+      (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+    have hsq_tend : Tendsto (fun t : ℝ => (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2)
+        (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+      have hlo_lim : Tendsto (fun t : ℝ => 2 * t ^ 2 / (1 + t)) (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+        have h : Tendsto (fun t : ℝ => 2 * t ^ 2 / (1 + t)) (𝓝 (1 : ℝ)) (𝓝 (2 * (1 : ℝ) ^ 2 / (1 + 1))) :=
+          ((tendsto_id.pow 2).const_mul 2).div (tendsto_const_nhds.add tendsto_id) (by norm_num)
+        norm_num at h
+        exact h.mono_left nhdsWithin_le_nhds
+      have hhi_lim : Tendsto (fun t : ℝ => 2 * t / (1 + t)) (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+        have h : Tendsto (fun t : ℝ => 2 * t / (1 + t)) (𝓝 (1 : ℝ)) (𝓝 (2 * (1 : ℝ) / (1 + 1))) :=
+          (tendsto_id.const_mul 2).div (tendsto_const_nhds.add tendsto_id) (by norm_num)
+        norm_num at h
+        exact h.mono_left nhdsWithin_le_nhds
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo_lim hhi_lim ?_ ?_
+      · filter_upwards [hev_Ioo] with t ht
+        have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+        have hρ : 0 < t := by linarith [ht.1]
+        have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
+          unfold noiseRatio proposalStd; rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
+        have hR1 := (scaledRad_one_sq hσ hρ).1
+        unfold scaledRad at hR1
+        rw [hnr, div_pow, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub] at hR1
+        have hR1_eq : (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2 =
+            2 * t ^ 2 * (-Real.log t) / (1 - t ^ 2) := by
+          have := congrArg (· * t ^ 2) hR1
+          field_simp [hρ.ne', (by nlinarith [ht.1, ht.2] : 1 - t ^ 2 ≠ 0)] at this ⊢
+          linarith
+        rw [hR1_eq]
+        have hlog : 1 - t ≤ -Real.log t := by linarith [Real.log_le_sub_one_of_pos hρ]
+        have h1 : 2 * t ^ 2 / (1 + t) = 2 * t ^ 2 * (1 - t) / (1 - t ^ 2) := by
+          have : 1 - t ^ 2 = (1 - t) * (1 + t) := by ring
+          rw [this]; field_simp [(by linarith [ht.2] : 1 - t ≠ 0), (by linarith [ht.1] : 1 + t ≠ 0)]
+        rw [h1]
+        exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hlog (by positivity)) (by nlinarith [ht.1, ht.2])
+      · filter_upwards [hev_Ioo] with t ht
+        have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+        have hρ : 0 < t := by linarith [ht.1]
+        have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
+          unfold noiseRatio proposalStd; rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
+        have hR1 := (scaledRad_one_sq hσ hρ).1
+        unfold scaledRad at hR1
+        rw [hnr, div_pow, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub] at hR1
+        have hR1_eq : (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2 =
+            2 * t ^ 2 * (-Real.log t) / (1 - t ^ 2) := by
+          have := congrArg (· * t ^ 2) hR1
+          field_simp [hρ.ne', (by nlinarith [ht.1, ht.2] : 1 - t ^ 2 ≠ 0)] at this ⊢
+          linarith
+        rw [hR1_eq]
+        have hlog : -Real.log t ≤ (1 - t) / t := by
+          have h := Real.log_le_sub_one_of_pos (div_pos one_pos hρ)
+          rw [Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub] at h
+          have hrew : 1 / t - 1 = (1 - t) / t := by field_simp [hρ.ne']
+          linarith
+        have h1 : 2 * t / (1 + t) = 2 * t ^ 2 * ((1 - t) / t) / (1 - t ^ 2) := by
+          have : 1 - t ^ 2 = (1 - t) * (1 + t) := by ring
+          rw [this]; field_simp [hρ.ne', (by linarith [ht.2] : 1 - t ≠ 0), (by linarith [ht.1] : 1 + t ≠ 0)]
+        rw [h1]
+        exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hlog (by positivity)) (by nlinarith [ht.1, ht.2])
+    have hsqrt := (Real.continuous_sqrt.tendsto 1).comp hsq_tend
+    rw [Real.sqrt_one] at hsqrt
+    refine hsqrt.congr' ?_
+    filter_upwards [hev_Ioo] with t ht
+    have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+    exact Real.sqrt_sq (refNormRadius_pos le_rfl hσ (by linarith [ht.1]) le_rfl).le
+  have hlim_val : Real.sqrt (2 / Real.pi) * Real.exp (-(1 : ℝ) ^ 2 / 2) * 1 =
+      Real.sqrt (2 / (Real.pi * Real.exp 1)) := by
+    rw [mul_one, one_pow, Real.sqrt_div zero_le_two, Real.sqrt_div zero_le_two,
+      Real.sqrt_mul Real.pi_pos.le]
+    have he : Real.exp (-(1 : ℝ) / 2) = (Real.sqrt (Real.exp 1))⁻¹ := by
+      rw [Real.sqrt_eq_rpow, ← Real.exp_mul, one_mul, ← Real.exp_neg]
+      congr 1; ring
+    rw [he]; ring
+  have hRt : Tendsto (fun t : ℝ => refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t)
+      (nhdsWithin 1 (Iio 1)) (nhds 1) := by
+    have h := hR1_tend.div (tendsto_id.mono_left nhdsWithin_le_nhds) one_ne_zero
+    rw [div_one] at h; exact h
+  have hlo_t : Tendsto (fun t : ℝ => Real.sqrt (2 / Real.pi) *
+      Real.exp (-(refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t) ^ 2 / 2) *
+      (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t))
+      (nhdsWithin 1 (Iio 1)) (nhds (Real.sqrt (2 / (Real.pi * Real.exp 1)))) := by
+    rw [← hlim_val]
+    exact (tendsto_const_nhds.mul (Real.continuous_exp.tendsto _ |>.comp ((hRt.pow 2).neg.div_const 2))).mul hRt
+  have hhi_t : Tendsto (fun t : ℝ => Real.sqrt (2 / Real.pi) *
+      Real.exp (-(refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2 / 2) *
+      (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t))
+      (nhdsWithin 1 (Iio 1)) (nhds (Real.sqrt (2 / (Real.pi * Real.exp 1)))) := by
+    rw [← hlim_val]
+    exact (tendsto_const_nhds.mul (Real.continuous_exp.tendsto _ |>.comp ((hR1_tend.pow 2).neg.div_const 2))).mul hRt
+  have hS2_eq : ∀ t ∈ Ioo (1 / 2 : ℝ) 1,
+      agrsSurvival 1 (Real.sqrt (1 - t ^ 2)) t 0 2 =
+        Real.sqrt (2 / Real.pi) *
+          ∫ u in (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1)..(refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t),
+            Real.exp (-u ^ 2 / 2) := by
+    intro t ht
+    have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+    have hρ : 0 < t := by linarith [ht.1]
+    have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
+      unfold noiseRatio proposalStd; rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
+    have h1lam : 1 + snrRatio (Real.sqrt (1 - t ^ 2)) t = 1 / t ^ 2 := by
+      rw [one_add_snrRatio_eq_inv_noiseRatio_sq hσ hρ, hnr, inv_pow, one_div]
+    have hS2 : agrsSurvival 1 (Real.sqrt (1 - t ^ 2)) t 0 2 =
+        (targetMeasure 1 0 t (superlevelSet 1 (Real.sqrt (1 - t ^ 2)) t 0 (refLevel 1 (Real.sqrt (1 - t ^ 2)) t 1))).toReal -
+          refMass 1 (Real.sqrt (1 - t ^ 2)) t 1 := by
+      simp only [agrsSurvival, survivalAt, refMass]
+      rw [← refLevel_eq_agrsLevel_zero, refLevel_one 1 hσ hρ, one_mul]
+    rw [hS2, targetMeasure_refSuperlevel_eq_integral le_rfl hσ hρ le_rfl, refMass_one_eq_integral hσ hρ le_rfl,
+      radialPrefactor_one, h1lam]
+    simp only [Nat.sub_self, pow_zero, one_mul, Nat.cast_one]
+    have hpow : (1 / t ^ 2 : ℝ) ^ (1 / 2 : ℝ) = 1 / t := by
+      rw [← Real.sqrt_eq_rpow, Real.sqrt_div zero_le_one, Real.sqrt_one, Real.sqrt_sq hρ.le]
+    rw [hpow]
+    set R₁ := refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1
+    have hsub : (1 / t) * ∫ r in (0 : ℝ)..R₁, Real.exp (-(1 / t ^ 2) * r ^ 2 / 2) =
+        ∫ u in (0 : ℝ)..(R₁ / t), Real.exp (-u ^ 2 / 2) := by
+      have h := intervalIntegral.integral_comp_mul_left (fun u => Real.exp (-u ^ 2 / 2))
+        (inv_ne_zero hρ.ne') (a := 0) (b := R₁)
+      simp only [mul_zero, inv_inv, smul_eq_mul] at h
+      have h2 := congrArg ((1 / t) * ·) h
+      simp only [one_div, inv_mul_cancel_left₀ hρ.ne'] at h2
+      rw [show R₁ / t = t⁻¹ * R₁ by ring, ← h2, one_div]
+      exact congrArg (t⁻¹ * ·) (intervalIntegral.integral_congr fun r _ => by congr 1; ring)
+    rw [mul_assoc, hsub, ← mul_sub]
+    congr 1
+    have hc_exp : Continuous (fun u : ℝ => Real.exp (-u ^ 2 / 2)) := by fun_prop
+    have hadj := intervalIntegral.integral_add_adjacent_intervals (μ := volume) (a := (0 : ℝ)) (b := R₁) (c := R₁ / t)
+      (hc_exp.intervalIntegrable _ _) (hc_exp.intervalIntegrable _ _)
+    linarith
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo_t hhi_t ?_ ?_
+  · filter_upwards [hev_Ioo] with t ht
+    have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+    have hρ : 0 < t := by linarith [ht.1]
+    set R₁ := refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1
+    have hR₁ : 0 < R₁ := refNormRadius_pos le_rfl hσ hρ le_rfl
+    have hle : R₁ ≤ R₁ / t := (le_div_iff₀ hρ).mpr (by nlinarith [ht.2])
+    rw [hS2_eq t ht, le_div_iff₀ (sub_pos.mpr ht.2)]
+    have hint_ge : (R₁ / t - R₁) * Real.exp (-(R₁ / t) ^ 2 / 2) ≤
+        ∫ u in R₁..(R₁ / t), Real.exp (-u ^ 2 / 2) := by
+      have hc : ∫ _u in R₁..(R₁ / t), Real.exp (-(R₁ / t) ^ 2 / 2) =
+          (R₁ / t - R₁) * Real.exp (-(R₁ / t) ^ 2 / 2) := by
+        rw [intervalIntegral.integral_const, smul_eq_mul]
+      rw [← hc]
+      exact intervalIntegral.integral_mono_on hle (continuous_const.intervalIntegrable _ _)
+        (Continuous.intervalIntegrable (by fun_prop) _ _) fun u hu =>
+          Real.exp_le_exp.mpr (by nlinarith [hu.1, hu.2])
+    have hdiff : R₁ / t - R₁ = (R₁ / t) * (1 - t) := by field_simp [hρ.ne']
+    rw [hdiff] at hint_ge
+    have hmul := mul_le_mul_of_nonneg_left hint_ge (Real.sqrt_nonneg (2 / Real.pi))
+    linarith
+  · filter_upwards [hev_Ioo] with t ht
+    have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
+    have hρ : 0 < t := by linarith [ht.1]
+    set R₁ := refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1
+    have hR₁ : 0 < R₁ := refNormRadius_pos le_rfl hσ hρ le_rfl
+    have hle : R₁ ≤ R₁ / t := (le_div_iff₀ hρ).mpr (by nlinarith [ht.2])
+    rw [hS2_eq t ht, div_le_iff₀ (sub_pos.mpr ht.2)]
+    have hint_le : ∫ u in R₁..(R₁ / t), Real.exp (-u ^ 2 / 2) ≤
+        (R₁ / t - R₁) * Real.exp (-R₁ ^ 2 / 2) := by
+      have hc : ∫ _u in R₁..(R₁ / t), Real.exp (-R₁ ^ 2 / 2) =
+          (R₁ / t - R₁) * Real.exp (-R₁ ^ 2 / 2) := by
+        rw [intervalIntegral.integral_const, smul_eq_mul]
+      rw [← hc]
+      exact intervalIntegral.integral_mono_on hle (Continuous.intervalIntegrable (by fun_prop) _ _)
+        (continuous_const.intervalIntegrable _ _) fun u hu =>
+          Real.exp_le_exp.mpr (by nlinarith [hu.1, hu.2])
+    have hdiff : R₁ / t - R₁ = (R₁ / t) * (1 - t) := by field_simp [hρ.ne']
+    rw [hdiff] at hint_le
+    have hmul := mul_le_mul_of_nonneg_left hint_le (Real.sqrt_nonneg (2 / Real.pi))
+    linarith
+
 /-- **Theorem 3(4):** Exact `E[K|μ]/D_KL` ratio classification and small-KL lower barrier as `t ↑ 1`. -/
 theorem theorem_3_part4 :
     ((∀ (σ ρ : ℕ → ℝ) (μ : ℕ → Fin 1 → ℝ) (B : ℕ → ℕ → Set (Fin 1 → ℝ)),
@@ -3557,268 +3826,7 @@ theorem theorem_3_part4 :
       (nhds (Real.sqrt (2 / (Real.pi * Real.exp 1)))) := by
     have hev_Ioo : ∀ᶠ t : ℝ in nhdsWithin 1 (Iio 1), t ∈ Ioo (1 / 2 : ℝ) 1 :=
       Filter.inter_mem (nhdsWithin_le_nhds (Ioi_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))) self_mem_nhdsWithin
-    -- Helper bounds on KL / (1 - t)² and S₂ / (1 - t) for t ∈ (1/2, 1)
-    have hKL_deriv : ∀ u : ℝ, 0 < u → u < 1 → ∀ s ∈ uIcc (0 : ℝ) u,
-        HasDerivAt (fun r => -Real.log (1 - r) - (2 * r - r ^ 2) / 2)
-          (s * (2 - s) / (1 - s)) s := by
-      intro u hu0 hu1 s hs
-      rw [uIcc_of_le hu0.le] at hs
-      have h1s : 0 < 1 - s := by linarith [hs.2]
-      have h1 : HasDerivAt (fun r : ℝ => -Real.log (1 - r)) (-((1 - s)⁻¹ * (-1))) s := by
-        have ha : HasDerivAt (fun r : ℝ => 1 - r) (0 - 1) s :=
-          (hasDerivAt_const s (1 : ℝ)).sub (hasDerivAt_id' s)
-        rw [zero_sub] at ha
-        exact ((Real.hasDerivAt_log h1s.ne').comp s ha).neg
-      have h2 : HasDerivAt (fun r : ℝ => (2 * r - r ^ 2) / 2) ((2 * 1 - (2 : ℕ) * s ^ (2 - 1)) / 2) s :=
-        (((hasDerivAt_id' s).const_mul 2).sub (hasDerivAt_pow 2 s)).div_const 2
-      convert h1.sub h2 using 1
-      norm_num; field_simp [h1s.ne']; ring
-    have hKL_tend : Tendsto
-        (fun t : ℝ => klGauss 1 (Real.sqrt (1 - t ^ 2)) t 0 / (1 - t) ^ 2)
-        (nhdsWithin 1 (Iio 1)) (nhds 1) := by
-      have hhi_inv : Tendsto (fun t : ℝ => 1 / t) (nhdsWithin 1 (Iio 1)) (nhds 1) := by
-        have h : Tendsto (fun t : ℝ => 1 / t) (nhdsWithin 1 (Iio 1)) (nhds (1 / 1)) :=
-          (tendsto_const_nhds (x := (1 : ℝ))).div (tendsto_id.mono_left nhdsWithin_le_nhds) one_ne_zero
-        rw [div_one] at h; exact h
-      refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hhi_inv ?_ ?_
-      · filter_upwards [hev_Ioo] with t ht
-        have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-        have hρ : 0 < t := by linarith [ht.1]
-        have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
-          unfold noiseRatio proposalStd
-          rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
-        have hkl_eq : klGauss 1 (Real.sqrt (1 - t ^ 2)) t 0 = -Real.log t - (1 - t ^ 2) / 2 := by
-          rw [klGauss_one_eq_noiseRatio hσ hρ 0, hnr, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub]
-          simp [normSq]; ring
-        rw [hkl_eq, le_div_iff₀ (sq_pos_of_pos (sub_pos.mpr ht.2)), one_mul]
-        set u := 1 - t
-        have hu0 : 0 < u := by dsimp [u]; linarith [ht.2]
-        have hu1 : u < 1 := by dsimp [u]; linarith [ht.1]
-        have hcont : ContinuousOn (fun s => s * (2 - s) / (1 - s)) (Icc 0 u) := by
-          refine ContinuousOn.div (by fun_prop) (by fun_prop) fun s hs => by linarith [hs.2]
-        have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt (hKL_deriv u hu0 hu1)
-          (hcont.intervalIntegrable_of_Icc hu0.le)
-        have hlo_int : u ^ 2 ≤ ∫ s in (0 : ℝ)..u, s * (2 - s) / (1 - s) := by
-          have h2s : ∫ s in (0 : ℝ)..u, (2 * s) = u ^ 2 := by
-            rw [intervalIntegral.integral_const_mul, integral_id]; ring
-          rw [← h2s]
-          refine intervalIntegral.integral_mono_on hu0.le (Continuous.intervalIntegrable (by fun_prop) _ _)
-            (hcont.intervalIntegrable_of_Icc hu0.le) fun s hs => ?_
-          rw [le_div_iff₀ (by linarith [hs.2] : 0 < 1 - s)]; nlinarith [hs.1, hs.2]
-        have hrew_u : 1 - u = t := by dsimp [u]; ring
-        have hrew_u2 : 2 * u - u ^ 2 = 1 - t ^ 2 := by dsimp [u]; ring
-        simp only [sub_zero, Real.log_one, neg_zero, mul_zero, zero_pow two_ne_zero, zero_div] at hftc
-        rw [hrew_u, hrew_u2] at hftc
-        linarith
-      · filter_upwards [hev_Ioo] with t ht
-        have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-        have hρ : 0 < t := by linarith [ht.1]
-        have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
-          unfold noiseRatio proposalStd
-          rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
-        have hkl_eq : klGauss 1 (Real.sqrt (1 - t ^ 2)) t 0 = -Real.log t - (1 - t ^ 2) / 2 := by
-          rw [klGauss_one_eq_noiseRatio hσ hρ 0, hnr, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub]
-          simp [normSq]; ring
-        rw [hkl_eq, div_le_iff₀ (sq_pos_of_pos (sub_pos.mpr ht.2))]
-        set u := 1 - t
-        have hu0 : 0 < u := by dsimp [u]; linarith [ht.2]
-        have hu1 : u < 1 := by dsimp [u]; linarith [ht.1]
-        have hcont : ContinuousOn (fun s => s * (2 - s) / (1 - s)) (Icc 0 u) := by
-          refine ContinuousOn.div (by fun_prop) (by fun_prop) fun s hs => by linarith [hs.2]
-        have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt (hKL_deriv u hu0 hu1)
-          (hcont.intervalIntegrable_of_Icc hu0.le)
-        have hhi_int : ∫ s in (0 : ℝ)..u, s * (2 - s) / (1 - s) ≤ (1 / t) * u ^ 2 := by
-          have h2s : ∫ s in (0 : ℝ)..u, ((2 / t) * s) = (1 / t) * u ^ 2 := by
-            rw [intervalIntegral.integral_const_mul, integral_id]; ring
-          rw [← h2s]
-          refine intervalIntegral.integral_mono_on hu0.le (hcont.intervalIntegrable_of_Icc hu0.le)
-            (Continuous.intervalIntegrable (by fun_prop) _ _) fun s hs => ?_
-          rw [div_le_iff₀ (by linarith [hs.2] : 0 < 1 - s)]
-          have h1s_ge : t ≤ 1 - s := by dsimp [u] at hs; linarith [hs.2]
-          have : s * (2 - s) ≤ 2 * s := by nlinarith [hs.1]
-          have hmul := mul_le_mul_of_nonneg_left h1s_ge (mul_nonneg (div_nonneg zero_le_two hρ.le) hs.1)
-          have hsimp : 2 / t * s * t = 2 * s := by field_simp [hρ.ne']
-          linarith
-        have hrew_u : 1 - u = t := by dsimp [u]; ring
-        have hrew_u2 : 2 * u - u ^ 2 = 1 - t ^ 2 := by dsimp [u]; ring
-        simp only [sub_zero, Real.log_one, neg_zero, mul_zero, zero_pow two_ne_zero, zero_div] at hftc
-        rw [hrew_u, hrew_u2] at hftc
-        linarith
-    -- R₁(t) → 1 as t → 1⁻
-    have hR1_tend : Tendsto (fun t : ℝ => refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1)
-        (nhdsWithin 1 (Iio 1)) (nhds 1) := by
-      have hsq_tend : Tendsto (fun t : ℝ => (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2)
-          (nhdsWithin 1 (Iio 1)) (nhds 1) := by
-        have hlo_lim : Tendsto (fun t : ℝ => 2 * t ^ 2 / (1 + t)) (nhdsWithin 1 (Iio 1)) (nhds 1) := by
-          have h : Tendsto (fun t : ℝ => 2 * t ^ 2 / (1 + t)) (𝓝 (1 : ℝ)) (𝓝 (2 * (1 : ℝ) ^ 2 / (1 + 1))) :=
-            ((tendsto_id.pow 2).const_mul 2).div (tendsto_const_nhds.add tendsto_id) (by norm_num)
-          norm_num at h
-          exact h.mono_left nhdsWithin_le_nhds
-        have hhi_lim : Tendsto (fun t : ℝ => 2 * t / (1 + t)) (nhdsWithin 1 (Iio 1)) (nhds 1) := by
-          have h : Tendsto (fun t : ℝ => 2 * t / (1 + t)) (𝓝 (1 : ℝ)) (𝓝 (2 * (1 : ℝ) / (1 + 1))) :=
-            (tendsto_id.const_mul 2).div (tendsto_const_nhds.add tendsto_id) (by norm_num)
-          norm_num at h
-          exact h.mono_left nhdsWithin_le_nhds
-        refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo_lim hhi_lim ?_ ?_
-        · filter_upwards [hev_Ioo] with t ht
-          have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-          have hρ : 0 < t := by linarith [ht.1]
-          have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
-            unfold noiseRatio proposalStd; rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
-          have hR1 := (scaledRad_one_sq hσ hρ).1
-          unfold scaledRad at hR1
-          rw [hnr, div_pow, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub] at hR1
-          have hR1_eq : (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2 =
-              2 * t ^ 2 * (-Real.log t) / (1 - t ^ 2) := by
-            have := congrArg (· * t ^ 2) hR1
-            field_simp [hρ.ne', (by nlinarith [ht.1, ht.2] : 1 - t ^ 2 ≠ 0)] at this ⊢
-            linarith
-          rw [hR1_eq]
-          have hlog : 1 - t ≤ -Real.log t := by linarith [Real.log_le_sub_one_of_pos hρ]
-          have h1 : 2 * t ^ 2 / (1 + t) = 2 * t ^ 2 * (1 - t) / (1 - t ^ 2) := by
-            have : 1 - t ^ 2 = (1 - t) * (1 + t) := by ring
-            rw [this]; field_simp [(by linarith [ht.2] : 1 - t ≠ 0), (by linarith [ht.1] : 1 + t ≠ 0)]
-          rw [h1]
-          exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hlog (by positivity)) (by nlinarith [ht.1, ht.2])
-        · filter_upwards [hev_Ioo] with t ht
-          have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-          have hρ : 0 < t := by linarith [ht.1]
-          have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
-            unfold noiseRatio proposalStd; rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
-          have hR1 := (scaledRad_one_sq hσ hρ).1
-          unfold scaledRad at hR1
-          rw [hnr, div_pow, Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub] at hR1
-          have hR1_eq : (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2 =
-              2 * t ^ 2 * (-Real.log t) / (1 - t ^ 2) := by
-            have := congrArg (· * t ^ 2) hR1
-            field_simp [hρ.ne', (by nlinarith [ht.1, ht.2] : 1 - t ^ 2 ≠ 0)] at this ⊢
-            linarith
-          rw [hR1_eq]
-          have hlog : -Real.log t ≤ (1 - t) / t := by
-            have h := Real.log_le_sub_one_of_pos (div_pos one_pos hρ)
-            rw [Real.log_div one_ne_zero hρ.ne', Real.log_one, zero_sub] at h
-            have hrew : 1 / t - 1 = (1 - t) / t := by field_simp [hρ.ne']
-            linarith
-          have h1 : 2 * t / (1 + t) = 2 * t ^ 2 * ((1 - t) / t) / (1 - t ^ 2) := by
-            have : 1 - t ^ 2 = (1 - t) * (1 + t) := by ring
-            rw [this]; field_simp [hρ.ne', (by linarith [ht.2] : 1 - t ≠ 0), (by linarith [ht.1] : 1 + t ≠ 0)]
-          rw [h1]
-          exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hlog (by positivity)) (by nlinarith [ht.1, ht.2])
-      have hsqrt := (Real.continuous_sqrt.tendsto 1).comp hsq_tend
-      rw [Real.sqrt_one] at hsqrt
-      refine hsqrt.congr' ?_
-      filter_upwards [hev_Ioo] with t ht
-      have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-      exact Real.sqrt_sq (refNormRadius_pos le_rfl hσ (by linarith [ht.1]) le_rfl).le
-    -- S₂(t) / (1 - t) → √(2 / (π e)) as t → 1⁻
-    have hS2_tend : Tendsto
-        (fun t : ℝ => agrsSurvival 1 (Real.sqrt (1 - t ^ 2)) t 0 2 / (1 - t))
-        (nhdsWithin 1 (Iio 1)) (nhds (Real.sqrt (2 / (Real.pi * Real.exp 1)))) := by
-      have hlim_val : Real.sqrt (2 / Real.pi) * Real.exp (-(1 : ℝ) ^ 2 / 2) * 1 =
-          Real.sqrt (2 / (Real.pi * Real.exp 1)) := by
-        rw [mul_one, one_pow, Real.sqrt_div zero_le_two, Real.sqrt_div zero_le_two,
-          Real.sqrt_mul Real.pi_pos.le]
-        have he : Real.exp (-(1 : ℝ) / 2) = (Real.sqrt (Real.exp 1))⁻¹ := by
-          rw [Real.sqrt_eq_rpow, ← Real.exp_mul, one_mul, ← Real.exp_neg]
-          congr 1; ring
-        rw [he]; ring
-      have hRt : Tendsto (fun t : ℝ => refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t)
-          (nhdsWithin 1 (Iio 1)) (nhds 1) := by
-        have h := hR1_tend.div (tendsto_id.mono_left nhdsWithin_le_nhds) one_ne_zero
-        rw [div_one] at h; exact h
-      have hlo_t : Tendsto (fun t : ℝ => Real.sqrt (2 / Real.pi) *
-          Real.exp (-(refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t) ^ 2 / 2) *
-          (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t))
-          (nhdsWithin 1 (Iio 1)) (nhds (Real.sqrt (2 / (Real.pi * Real.exp 1)))) := by
-        rw [← hlim_val]
-        exact (tendsto_const_nhds.mul (Real.continuous_exp.tendsto _ |>.comp ((hRt.pow 2).neg.div_const 2))).mul hRt
-      have hhi_t : Tendsto (fun t : ℝ => Real.sqrt (2 / Real.pi) *
-          Real.exp (-(refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1) ^ 2 / 2) *
-          (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t))
-          (nhdsWithin 1 (Iio 1)) (nhds (Real.sqrt (2 / (Real.pi * Real.exp 1)))) := by
-        rw [← hlim_val]
-        exact (tendsto_const_nhds.mul (Real.continuous_exp.tendsto _ |>.comp ((hR1_tend.pow 2).neg.div_const 2))).mul hRt
-      have hS2_eq : ∀ t ∈ Ioo (1 / 2 : ℝ) 1,
-          agrsSurvival 1 (Real.sqrt (1 - t ^ 2)) t 0 2 =
-            Real.sqrt (2 / Real.pi) *
-              ∫ u in (refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1)..(refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1 / t),
-                Real.exp (-u ^ 2 / 2) := by
-        intro t ht
-        have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-        have hρ : 0 < t := by linarith [ht.1]
-        have hnr : noiseRatio (Real.sqrt (1 - t ^ 2)) t = t := by
-          unfold noiseRatio proposalStd; rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; simp
-        have h1lam : 1 + snrRatio (Real.sqrt (1 - t ^ 2)) t = 1 / t ^ 2 := by
-          rw [one_add_snrRatio_eq_inv_noiseRatio_sq hσ hρ, hnr, inv_pow, one_div]
-        have hS2 : agrsSurvival 1 (Real.sqrt (1 - t ^ 2)) t 0 2 =
-            (targetMeasure 1 0 t (superlevelSet 1 (Real.sqrt (1 - t ^ 2)) t 0 (refLevel 1 (Real.sqrt (1 - t ^ 2)) t 1))).toReal -
-              refMass 1 (Real.sqrt (1 - t ^ 2)) t 1 := by
-          simp only [agrsSurvival, survivalAt, refMass]
-          rw [← refLevel_eq_agrsLevel_zero, refLevel_one 1 hσ hρ, one_mul]
-        rw [hS2, targetMeasure_refSuperlevel_eq_integral le_rfl hσ hρ le_rfl, refMass_one_eq_integral hσ hρ le_rfl,
-          radialPrefactor_one, h1lam]
-        simp only [Nat.sub_self, pow_zero, one_mul, Nat.cast_one]
-        have hpow : (1 / t ^ 2 : ℝ) ^ (1 / 2 : ℝ) = 1 / t := by
-          rw [← Real.sqrt_eq_rpow, Real.sqrt_div zero_le_one, Real.sqrt_one, Real.sqrt_sq hρ.le]
-        rw [hpow]
-        set R₁ := refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1
-        have hsub : (1 / t) * ∫ r in (0 : ℝ)..R₁, Real.exp (-(1 / t ^ 2) * r ^ 2 / 2) =
-            ∫ u in (0 : ℝ)..(R₁ / t), Real.exp (-u ^ 2 / 2) := by
-          have h := intervalIntegral.integral_comp_mul_left (fun u => Real.exp (-u ^ 2 / 2))
-            (inv_ne_zero hρ.ne') (a := 0) (b := R₁)
-          simp only [mul_zero, inv_inv, smul_eq_mul] at h
-          have h2 := congrArg ((1 / t) * ·) h
-          simp only [one_div, inv_mul_cancel_left₀ hρ.ne'] at h2
-          rw [show R₁ / t = t⁻¹ * R₁ by ring, ← h2, one_div]
-          exact congrArg (t⁻¹ * ·) (intervalIntegral.integral_congr fun r _ => by congr 1; ring)
-        rw [mul_assoc, hsub, ← mul_sub]
-        congr 1
-        have hc_exp : Continuous (fun u : ℝ => Real.exp (-u ^ 2 / 2)) := by fun_prop
-        have hadj := intervalIntegral.integral_add_adjacent_intervals (μ := volume) (a := (0 : ℝ)) (b := R₁) (c := R₁ / t)
-          (hc_exp.intervalIntegrable _ _) (hc_exp.intervalIntegrable _ _)
-        linarith
-      refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo_t hhi_t ?_ ?_
-      · filter_upwards [hev_Ioo] with t ht
-        have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-        have hρ : 0 < t := by linarith [ht.1]
-        set R₁ := refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1
-        have hR₁ : 0 < R₁ := refNormRadius_pos le_rfl hσ hρ le_rfl
-        have hle : R₁ ≤ R₁ / t := (le_div_iff₀ hρ).mpr (by nlinarith [ht.2])
-        rw [hS2_eq t ht, le_div_iff₀ (sub_pos.mpr ht.2)]
-        have hint_ge : (R₁ / t - R₁) * Real.exp (-(R₁ / t) ^ 2 / 2) ≤
-            ∫ u in R₁..(R₁ / t), Real.exp (-u ^ 2 / 2) := by
-          have hc : ∫ _u in R₁..(R₁ / t), Real.exp (-(R₁ / t) ^ 2 / 2) =
-              (R₁ / t - R₁) * Real.exp (-(R₁ / t) ^ 2 / 2) := by
-            rw [intervalIntegral.integral_const, smul_eq_mul]
-          rw [← hc]
-          exact intervalIntegral.integral_mono_on hle (continuous_const.intervalIntegrable _ _)
-            (Continuous.intervalIntegrable (by fun_prop) _ _) fun u hu =>
-              Real.exp_le_exp.mpr (by nlinarith [hu.1, hu.2])
-        have hdiff : R₁ / t - R₁ = (R₁ / t) * (1 - t) := by field_simp [hρ.ne']
-        rw [hdiff] at hint_ge
-        have hmul := mul_le_mul_of_nonneg_left hint_ge (Real.sqrt_nonneg (2 / Real.pi))
-        linarith
-      · filter_upwards [hev_Ioo] with t ht
-        have hσ : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos.mpr (by nlinarith [ht.1, ht.2])
-        have hρ : 0 < t := by linarith [ht.1]
-        set R₁ := refNormRadius 1 (Real.sqrt (1 - t ^ 2)) t 1
-        have hR₁ : 0 < R₁ := refNormRadius_pos le_rfl hσ hρ le_rfl
-        have hle : R₁ ≤ R₁ / t := (le_div_iff₀ hρ).mpr (by nlinarith [ht.2])
-        rw [hS2_eq t ht, div_le_iff₀ (sub_pos.mpr ht.2)]
-        have hint_le : ∫ u in R₁..(R₁ / t), Real.exp (-u ^ 2 / 2) ≤
-            (R₁ / t - R₁) * Real.exp (-R₁ ^ 2 / 2) := by
-          have hc : ∫ _u in R₁..(R₁ / t), Real.exp (-R₁ ^ 2 / 2) =
-              (R₁ / t - R₁) * Real.exp (-R₁ ^ 2 / 2) := by
-            rw [intervalIntegral.integral_const, smul_eq_mul]
-          rw [← hc]
-          exact intervalIntegral.integral_mono_on hle (Continuous.intervalIntegrable (by fun_prop) _ _)
-            (continuous_const.intervalIntegrable _ _) fun u hu =>
-              Real.exp_le_exp.mpr (by nlinarith [hu.1, hu.2])
-        have hdiff : R₁ / t - R₁ = (R₁ / t) * (1 - t) := by field_simp [hρ.ne']
-        rw [hdiff] at hint_le
-        have hmul := mul_le_mul_of_nonneg_left hint_le (Real.sqrt_nonneg (2 / Real.pi))
-        linarith
-    have hdiv := hS2_tend.div hKL_tend one_ne_zero
+    have hdiv := agrsSurvival_two_div_tendsto.div klGauss_zero_div_sq_tendsto one_ne_zero
     rw [div_one] at hdiv
     refine hdiv.congr' ?_
     filter_upwards [hev_Ioo] with t ht
@@ -3896,7 +3904,9 @@ theorem theorem_3_part4 :
     simpa [Real.dist_eq] using hdist ht1 hdt
   exact ⟨hratio, hS2_le, ⟨hlimit, hlimit_all⟩, hno_C⟩
 
-/-- **C3 (Theorem 3):** Complete assembly matching `Challenge.lean` signature verbatim. -/
+/-- **C3 (Theorem 3):** The four parts as proved in this file. The compared statement in `Main.lean`
+adds the divergence of the prior-averaged runtime and the asymptotics as `t ↑ 1`, both proved in
+`ChannelFacts.lean`. -/
 theorem theorem_3_iterated_log_law_proved :
     (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ →
       (logStar (1 / noiseRatio σ ρ) : ℤ) - 2 ≤ (crossoverIndex σ ρ : ℤ) ∧

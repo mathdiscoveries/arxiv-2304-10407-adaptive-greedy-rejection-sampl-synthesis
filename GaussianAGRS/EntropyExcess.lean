@@ -23,8 +23,10 @@ import Mathlib.Tactic.Ring
 # Section 4: Bounded Marginal Index Entropy, Exact Excess Decomposition, and Ideal Bound-Mass Cost
 
 Proves:
-1. **Theorem 4(1):** Uniform 1D concentration `E[|K - J(t)|] < 12.6`.
-2. **Theorem 4(2):** Translation-invariant two-sided geometric Gibbs bound `H[K] < 4.3` and
+1. **Theorem 4(1):** 1D concentration of `K` around `J(t)`: `E[(J(t) - K)_+ | μ] < 6` and
+   `E[(K - J(t))_+ | μ] < m²/ln 3 + 5.6` with `m² = μ²/(σ² + ρ²)`, and, averaged over the prior
+   `μ ~ N(0, σ²)`, `E[|K - J(t)|] < 12.6` uniformly in `σ, ρ > 0`.
+2. **Theorem 4(2):** Translation-invariant two-sided geometric Gibbs bound `H[K] < 4.3` in 1D and
    uniform `sSup < 4.3` over all `σ > 0, ρ > 0`.
 3. **Theorem 4(3):** Exact pointwise 3-term and Gaussian-prior 4-term nonnegative excess
    decomposition in EVERY dimension `d ≥ 1`.
@@ -285,9 +287,10 @@ lemma continuous_densityRatio_joint {d : ℕ} (σ ρ : ℝ) :
     (Real.continuous_exp.comp
       (((hnorm.comp (continuous_snd.sub (hmode.comp continuous_fst))).neg).div_const _))
 
-/-! ### Theorem 4(1) & 4(2): Uniform 1D Concentration and Bounded Marginal Index Entropy -/
+/-! ### Theorem 4(1) & 4(2): 1D Concentration and Bounded Marginal Index Entropy -/
 
-/-- **Theorem 4(1):** Uniform concentration of `K` around `J(t)` (`E[|K - J(t)|] < 12.6`). -/
+/-- **Theorem 4(1):** 1D concentration of `K` around `J(t)`: one-sided bounds at each fixed mean, and
+`E[|K - J(t)|] < 12.6` averaged over the prior `μ ~ N(0, σ²)`. -/
 theorem theorem_4_part1 :
     (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
       IsCoveringEqualMass 1 σ ρ μ B →
@@ -482,8 +485,8 @@ lemma margPmfK_props {d : ℕ} (hd : 1 ≤ d) {σ ρ : ℝ} (hσ : 0 < σ) (hρ 
     exact (ENNReal.ofReal_eq_ofReal_iff (tsum_nonneg fun j => (hpos j).le) zero_le_one).mp h
   exact ⟨hcont, hpos, htsum_eq ▸ hs_marg.hasSum⟩
 
-/-- **Theorem 4(2):** Uniformly bounded marginal index entropy `margEntropyK 1 σ ρ B ≤ log(26.2) + 1 < 4.3`
-and strict `sSup < 4.3` over all `(σ, ρ) ∈ (0, ∞)²`. -/
+/-- Main step for **Theorem 4(2):** 1D marginal index entropy bound `margEntropyK 1 σ ρ B ≤ log(26.2) + 1`.
+`theorem_4_part2` deduces `< 4.3` and `sSup < 4.3` over all `(σ, ρ) ∈ (0, ∞)²`. -/
 lemma margEntropyK_le_log_262 {σ ρ : ℝ} (hσ : 0 < σ) (hρ : 0 < ρ)
     (B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ)) (hBFam : IsBorelFamily 1 B)
     (hB : ∀ μ, IsCoveringEqualMass 1 σ ρ μ (B μ)) :
@@ -753,7 +756,7 @@ lemma log_262_add_one_lt : Real.log (262 / 10 : ℝ) + 1 < 43 / 10 := by
   rw [Real.log_exp] at hlog
   linarith
 
-/-- **Theorem 4(2):** Marginal index entropy `< 4.3` and `sSup < 4.3`. -/
+/-- **Theorem 4(2):** 1D marginal index entropy `< 4.3` and `sSup < 4.3`. -/
 theorem theorem_4_part2 :
     (∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ B : (Fin 1 → ℝ) → ℕ → Set (Fin 1 → ℝ),
       IsBorelFamily 1 B → (∀ μ, IsCoveringEqualMass 1 σ ρ μ (B μ)) →
@@ -2785,7 +2788,8 @@ theorem theorem_4_part4 :
       mutualInfo 1 σ ρ + 98 / 10 := by linarith
   exact ⟨hlo, hhi, hcomb_lo, hcomb_hi⟩
 
-/-- **C4 (Theorem 4):** Complete assembly matching `Challenge.lean` signature verbatim. -/
+/-- **C4 (Theorem 4):** The four parts as proved in this file. The compared statement in `Main.lean`
+adds to Part 3 the facts on the Gaussian channel that `ChannelFacts.lean` collects. -/
 theorem theorem_4_entropy_and_excess_decomposition_proved :
     ((∀ (σ ρ : ℝ), 0 < σ → 0 < ρ → ∀ (μ : Fin 1 → ℝ) (B : ℕ → Set (Fin 1 → ℝ)),
         IsCoveringEqualMass 1 σ ρ μ B →
