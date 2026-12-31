@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic pure-stdlib computation and verification script for Gaussian AGRS. | Sections 5, 7 | 5 s |
+| `paper/compute.py` | Hermetic pure-stdlib computation and verification script for Gaussian AGRS. | Sections 5, 7 | 6 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## How to run
@@ -14,7 +14,9 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
-These files belong to the edition 2026-12-30-v6 of the paper.
+These files belong to the edition 2026-12-31-v5 of the paper.
+<!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
+<!-- edition folder 2026-12-31-v7 -->
 
 ## Checksums
 

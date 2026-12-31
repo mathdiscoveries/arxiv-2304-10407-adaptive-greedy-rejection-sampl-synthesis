@@ -1,11 +1,8 @@
 """Hermetic pure-stdlib computation and verification script for Gaussian AGRS.
 
-Verifies Theorems 1-4 (multivariate rearrangement convexity and radial
-monotonicity, exact d-dimensional contraction rate gamma_d and sharp slope
-1/gamma_d, 1D crossover index J(t) and uniform two-sided iterated-logarithm
-runtime law, bounded marginal index entropy H[K] < 4.3 nats, exact four-term
-excess decomposition, and sharpened ideal bound-mass cost bounds) using only
-Python's standard library.
+Checks selected rational inequalities and numerical examples related to
+Theorems 1-4 using Python's standard library. The Lean library proves the
+general statements.
 """
 
 from bisect import bisect_right
@@ -107,7 +104,10 @@ def erf_accurate(z: float) -> float:
 
 
 def log_star_from_I(i_val: float) -> int:
-    """Exact log*(exp(I)) = 1 + log*(I) for I > 0."""
+    """Uses the identity log*(exp(I)) = 1 + log*(I) for I > 0.
+
+    Floating-point logarithms can round across a threshold.
+    """
     c = 1
     x = i_val
     while x > 1.0:
@@ -119,8 +119,9 @@ def log_star_from_I(i_val: float) -> int:
 def centered_d_sequence(d: int, lam: float, steps: int):
     """Centered d-dimensional Gaussian AGRS sequence (w_k, R_k^2).
 
-    Uses a cancellation-free series for 1 - exp(-lam * R_{k+1}^2 / 2) whenever
-    (1 + lam) * R_k^2 / 2 < 2.0 so float64 retains full precision at large k.
+    For (1 + lam) * R_k^2 / 2 < 2, use a series for the numerator difference
+    D - N to reduce cancellation at small radii. Corresponding terms can
+    still nearly cancel when lam is small.
     """
     a = 0.5 * d
     r2 = d * math.log1p(lam) / lam
@@ -176,7 +177,8 @@ def centered_1d_sequence(i_val: float, max_k: int = 80):
         w_list.append(wk)
         y_list.append(y)
         if y < 1.2:
-            # Cancellation-free series for 1 - D(y) / N_t(y)
+            # This series for 1 - D(y) / N_t(y) reduces cancellation for small y.
+            # Subtracting terms can still lose precision when t is near 1.
             # N_t(y)/y = sum_{n>=0} (-(t*y)^2/2)^n / (n! (2n+1))
             # D(y)/y   = sum_{n>=0} (-y^2/2)^n / (n! (2n+1))
             nt_val = 0.0
@@ -211,11 +213,17 @@ def centered_1d_sequence(i_val: float, max_k: int = 80):
 
 
 def phi_interval(center: float, radius: float) -> float:
-    """Cancellation-free P(|Z - center| <= radius) for Z ~ N(0, 1)."""
+    """Approximate P(|Z - center| <= radius) for Z ~ N(0, 1).
+
+    Use a small-radius series or an erfc difference for the nonnegative
+    centers used here. Callers should reflect negative centers before
+    using the erfc difference.
+    """
     if radius <= 0.0:
         return 0.0
     if radius < 1e-3:
-        # Exact Taylor expansion of int_{-r}^{r} phi(a + u) du
+        # Taylor expansion of int_{-r}^{r} phi(a + u) du through r^7.
+        # Terms of order r^9 and higher are omitted.
         a = center
         a2 = a * a
         r2 = radius * radius
@@ -551,7 +559,8 @@ def main() -> None:
     c1_intercept = 3.0 + 2.0 * (1.0 + math.exp(-1.0)) / LN3
     e.emit('affine_intercept_d1', c1_intercept, fmt='.5f', note='1D affine bound intercept 3 + 2(1 + e^-1)/ln 3')
 
-    # Verify Theorem 2(1) centered contraction and C_*(d, lambda) convergence
+    # Check centered contraction and the mass upper bound through step 22
+    # on the test grid, then check that the last rescaled mass is positive.
     cstar_checks = True
     cstar_vals = {}
     for d in [1, 2, 3, 5]:
