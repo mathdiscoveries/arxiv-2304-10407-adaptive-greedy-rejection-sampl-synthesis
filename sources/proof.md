@@ -2,7 +2,7 @@
 
 This document proves Theorems 1–4 of `target.md`. The $d = 1$ cases of Theorems 1(4)–(5) and 2(2) address the two open problems of Flamich and Theis (*Adaptive Greedy Rejection Sampling*, arXiv:2304.10407v1, IEEE ISIT 2023, Sections IV–V) for the exact-mass 1D Gaussian AGRS variant, with one-based Algorithm 1, fresh independent product draws and $\kappa^2 = \rho^2(\sigma^2 + \rho^2)/\sigma^2$ as fixed in §1.2 of `target.md`. Section 1 proves Theorem 1, Section 2 Theorem 2, Section 3 Theorem 3 and Section 4 Theorem 4. Theorems 3 and 4 use the crossover index $J(t)$: the geometric contraction of the centered widths after $J(t)$ and the coupling of $(K, X_K)$ with $(X, U)$ bound both $(J(t) - K)_+$ and $(K - J(t))_+$.
 
-The symbol $M_d$ has two uses, told apart by the argument: $M_d(z)$ is the spherical moment generating function (1.2), and $M_d$ alone is the constant $(d/2)^{d/2}/\Gamma(d/2+1)$ of Theorem 2.
+The symbol $M_d$ has two uses, separated by section: in Sections 1.2–1.3 (including Lemmas 1.1 and 1.2), $M_d$ denotes the spherical moment generating function $M_d(z)$ defined in (1.2); from the proof of Theorem 1(5) onward (including Sections 2 and 4), $M_d$ denotes the constant $(d/2)^{d/2}/\Gamma(d/2+1)$ of Theorem 2.
 
 ---
 
@@ -331,16 +331,16 @@ Combining these with $W_j > 4$ gives the two shift-invariant comparisons for eve
 ### 3.2 Coupling Representation, Uniform Level Bounds, and Proof of Theorem 3(2)–(4)
 
 **Lemma 3.2 (Exact Accepted-Layer $(X, U)$ Coupling and Universal Level Bounds).**
-1. *Let $X \sim Q_\mu$ and $U \sim \mathrm{Unif}([0, 1])$ be independent, and define $\widetilde{K} \coloneqq \min\{k \ge 1 : L_k^\mu \ge U\, r_\mu(X)\}$. Under any covering equal-mass bounds $(B_k)_{k \ge 1}$ with $P(B_k) = w_{k-1}$ and $\mathcal{H}_{k-1}^\mu \subseteq B_k$, the pair $(\widetilde{K}, X)$ has the exact same joint distribution as $(K, X_K)$.*
-2. *For every $t \in (0, 1)$, $\mu \in \mathbb{R}$, and $k \ge 1$,*
+1. *For every integer $d \ge 1$, reals $\sigma > 0$, $\rho > 0$, and $\mu \in \mathbb{R}^d$ (in arbitrary dimension, relaxing the $d = 1$ and normalization conventions of Section 3 for this part), let $X \sim Q_\mu$ and $U \sim \mathrm{Unif}([0, 1])$ be independent, and define $\widetilde{K} \coloneqq \min\{k \ge 1 : L_k^\mu \ge U\, r_\mu(X)\}$ (with $\min \emptyset \coloneqq \infty$). Under any covering equal-mass bounds $(B_k)_{k \ge 1}$ in $\mathbb{R}^d$ with $P(B_k) = w_{k-1}$ and $\mathcal{H}_{k-1}^\mu \subseteq B_k$, we have $\mathbb{P}[\widetilde{K} < \infty] = 1$ and the pair $(\widetilde{K}, X)$ has the exact same joint distribution on $\mathbb{Z}_{\ge 1} \times \mathbb{R}^d$ as $(K, X_K)$.*
+2. *For $d = 1$, every $t \in (0, 1)$, $\mu \in \mathbb{R}$, and $k \ge 1$,*
    $$L_k^\mu < \frac{33}{10\, w_{k-1}}. \tag{3.4}$$
-3. *Consequently, for every $t \in (0, 1)$ and $\mu \in \mathbb{R}$:*
+3. *Consequently, for $d = 1$, every $t \in (0, 1)$, and $\mu \in \mathbb{R}$:*
    $$t L_k^\mu \le 6 \cdot 3^{-(J - k)/2} \quad (1 \le k \le J), \qquad t L_k^\mu \le 13 \cdot 3^{(k - J)_+ / 2} \quad (\forall k \ge 1). \tag{3.5}$$
 
 *Proof.*
-1. For every $k \ge 0$ and every Borel set $A \subseteq \mathbb{R}$, using (1.10) and $dP = r_\mu^{-1}\, dQ_\mu$:
+1. Fix any $d \ge 1$, $\sigma > 0$, $\rho > 0$, and $\mu \in \mathbb{R}^d$. By Theorem 1(2), $0 = L_0^\mu < L_1^\mu < L_2^\mu < \cdots$ is strictly increasing, and $r_\mu(x) > 0$ for every $x \in \mathbb{R}^d$. Thus for every $k \ge 1$, $\{\widetilde{K} > k\} = \{U\, r_\mu(X) > L_k^\mu\} = \{U > L_k^\mu / r_\mu(X)\}$, while at $k = 0$ both $\{\widetilde{K} > 0\}$ and $\{U > 0\}$ hold almost surely. By Theorem 1(5), $\mathbb{P}[K < \infty] = 1$, $X_K \sim Q_\mu$, and (1.10) holds for every $k \ge 0$ and every Borel set $A \subseteq \mathbb{R}^d$. Using $\mathbb{P}[K > k,\, X_K \in A] = Q_\mu(A) - \mathbb{P}[K \le k,\, X_K \in A] = \Delta_k(A)$, $dP = r_\mu^{-1}\, dQ_\mu$, and independence of $X \sim Q_\mu$ and $U \sim \mathrm{Unif}([0, 1])$:
    $$\mathbb{P}[K > k,\, X_K \in A] = Q_\mu(\mathcal{H}_k^\mu \cap A) - L_k^\mu P(\mathcal{H}_k^\mu \cap A) = \int_A \left(1 - \frac{L_k^\mu}{r_\mu(x)}\right)_+ dQ_\mu(x) = \mathbb{P}\!\left[U > \frac{L_k^\mu}{r_\mu(X)},\, X \in A\right] = \mathbb{P}[\widetilde{K} > k,\, X \in A].$$
-   Subtracting at $k - 1$ and $k$ gives $\mathbb{P}[K = k, X_K \in A] = \mathbb{P}[\widetilde{K} = k, X \in A]$ for all $k \ge 1$ and all Borel $A$.
+   Taking $A = \mathbb{R}^d$ and letting $k \to \infty$ gives $\mathbb{P}[\widetilde{K} = \infty] = \lim_{k \to \infty} \mathbb{P}[K > k] = \lim_{k \to \infty} S_{k+1}^\mu = 0$, so $\mathbb{P}[\widetilde{K} < \infty] = 1$. Subtracting the identity at $k$ from the identity at $k - 1$ gives $\mathbb{P}[K = k,\, X_K \in A] = \mathbb{P}[\widetilde{K} = k,\, X \in A]$ for every $k \ge 1$ and every Borel set $A \subseteq \mathbb{R}^d$. Since every measurable set $E \subseteq \mathbb{Z}_{\ge 1} \times \mathbb{R}^d$ is the countable disjoint union $\bigsqcup_{k=1}^\infty (\{k\} \times E_k)$ of its Borel sections $E_k$, countable additivity gives $\mathbb{P}[(K, X_K) \in E] = \mathbb{P}[(\widetilde{K}, X) \in E]$, so $(\widetilde{K}, X)$ and $(K, X_K)$ have the same joint distribution.
 
 2. At $k = 1$, $L_1^\mu = 1 < \frac{33}{10\, w_0}$. For $k \ge 2$, since $R_j < 1$ for all $j \ge 1$, we have $\sqrt{\frac{2}{\pi e}} R_j \le w_j \le \sqrt{\frac{2}{\pi}} R_j$. For every $1 \le j \le k - 2$, (2.2) gives $R_{k-1} \le R_j\, 3^{-(k-1-j)/2}$, so $w_{k-1} / w_j \le \sqrt{e}\, 3^{-(k-1-j)/2}$. For $j = 0$, $w_0 = 1$ and $w_{k-1} < \sqrt{\frac{2}{\pi}} R_{k-1} < \sqrt{\frac{2}{\pi}} 3^{-(k-2)/2} = \sqrt{\frac{6}{\pi}} 3^{-(k-1)/2} < \sqrt{e}\, 3^{-(k-1)/2}$ (since $\pi > 3 \implies \frac{6}{\pi} < 2 < e$). Using $S_j^\mu \le 1$:
    $$w_{k-1} L_k^\mu \le w_{k-1}\sum_{j=0}^{k-1} \frac{1}{w_j} < 1 + \sqrt{e}\sum_{i=1}^{\infty} 3^{-i/2} = 1 + \frac{\sqrt{e}}{\sqrt{3} - 1} < \frac{33}{10},$$
