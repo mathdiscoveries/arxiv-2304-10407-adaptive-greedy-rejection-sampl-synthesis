@@ -808,10 +808,10 @@
     },
     {
       "path": "GaussianAGRS/receipt.json",
-      "source_sha256": "135bcd90020ae387b48061f1a4dac8c9f550d7eac39ab9dc3f571386d8146256",
-      "source_lines": 8085,
-      "reader_sha256": "5cbc1f5bae03f9608b3a3790635b9b6de6d345525f24ce88f92d93e9d53d4334",
-      "reader_lines": 7363,
+      "source_sha256": "951e785664af917e442566383d25e8dd7d4a4bbc11edb74719dbbc18c9589591",
+      "source_lines": 8088,
+      "reader_sha256": "2deec91ab444f35cf8dce199f9ef983309bfcd4064d640265d769dc516833017",
+      "reader_lines": 7364,
       "summary": "standalone reader metadata export"
     },
     {
